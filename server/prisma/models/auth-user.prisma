@@ -1,0 +1,14 @@
+model AuthUser {
+    id           String   @id @default(uuid()) @db.Uuid
+    fullname     String?  @map("full_name")
+    mobileNumber String?  @map("mobile_number")
+    email        String   @unique
+    password     String   @db.VarChar(256)
+    avatarUrl    String?  @map("avatar_url") @db.VarChar(256)
+    createdAt    DateTime @default(now()) @map("created_at")
+    updatedAt    DateTime @updatedAt @map("updated_at")
+
+    careerProfile CareerProfile[]
+
+    @@map("auth_users")
+}

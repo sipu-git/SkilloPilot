@@ -1,0 +1,12 @@
+model CareerProfile {
+    id              String   @id @default(uuid()) @db.Uuid
+    userId          String   @unique @map("user_id") @db.Uuid
+    displayName     String?  @map("display_name") @db.VarChar(120)
+    targetRole      String?  @map("target_role") @db.VarChar(160)
+    experienceYears Int?     @map("experience_years")
+    createdAt       DateTime @default(now()) @map("created_at")
+    updatedAt       DateTime @updatedAt @map("updated_at")
+    authUsers       AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("career_profiles")
+}

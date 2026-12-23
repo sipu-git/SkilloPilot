@@ -1,0 +1,46 @@
+import { env } from "../../../core/config/env.js";
+import type { GraphQLContext } from "../../../core/graphql/schema.js";
+import { authService } from "../auth.controller.js";
+import type { SignInInput, SignUpInput } from "../auth.schema.js";
+
+export const authResolver = {
+    Mutation: {
+        signUp: async (_parent: unknown, args: { input: SignUpInput }, context: GraphQLContext) => {
+            const result = await authService.signUp(args.input);
+
+            context.res.cookie("skillpilot_session", result.token, {
+                httpOnly: true,
+                secure: env.NODE_ENV === "production",
+                sameSite: "lax",
+                path: "/graphql",
+                maxAge: 15 * 60 * 1000,
+            });
+
+            return { user: result.user };
+        },
+
+        signIn: async (_parent: unknown, args: { input: SignInInput }, context: GraphQLContext) => {
+            const result = await authService.signIn(args.input);
+
+            context.res.cookie("skillpilot_session", result.token, {
+                httpOnly: true,
+                secure: env.NODE_ENV === "production",
+                sameSite: "lax",
+                path: "/graphql",
+                maxAge: 15 * 60 * 1000,
+            });
+
+            return { user: result.user };
+        },
+
+    },
+    Query: {
+        me: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
+            const token = context.req.cookies["skillpilot_session"];
+            if (!token) {
+                return null;
+            }
+            return authService.getUserFromSession(token);
+        },
+    },
+}
