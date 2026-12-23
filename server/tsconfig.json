@@ -6,10 +6,11 @@
     "rootDir": ".",
     "outDir": "dist",
     "strict": true,
+    "types": ["node"],
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["src/**/*.ts", "server.ts", "app.ts"]
+  "include": ["src/**/*.ts", "scripts/**/*.ts", "server.ts", "app.ts"]
 }

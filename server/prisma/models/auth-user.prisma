@@ -9,6 +9,7 @@ model AuthUser {
     updatedAt    DateTime @updatedAt @map("updated_at")
 
     careerProfile CareerProfile[]
+    resumes       Resume[]
 
     @@map("auth_users")
 }

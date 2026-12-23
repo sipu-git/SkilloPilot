@@ -7,6 +7,11 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   WEB_ORIGIN: z.string().url().default("http://localhost:3000"),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
+  AWS_REGION: z.string().min(1).default("ap-south-1"),
+  S3_BUCKET_NAME: z.string().min(3, "S3_BUCKET_NAME is required"),
+  S3_UPLOAD_URL_TTL_SECONDS: z.coerce.number().int().min(60).max(600).default(300),
+  MAX_RESUME_SIZE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
+  GOOGLE_API_KEY: z.string().min(1, "GOOGLE_API_KEY is required"),
 });
 
 export const env = envSchema.parse(process.env);

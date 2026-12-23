@@ -1,0 +1,14 @@
+model ResumeChunk {
+    id         String                      @id @default(uuid()) @db.Uuid
+    resumeId   String                      @map("resume_id") @db.Uuid
+    chunkIndex Int                         @map("chunk_index")
+    embedding  Unsupported("vector(1536)")?
+    pageNumber Int?                        @map("page_number")
+    content    String                      @db.Text
+    createdAt  DateTime                    @default(now()) @map("created_at")
+    resume     Resume                      @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+    @@unique([resumeId, chunkIndex])
+    @@index([resumeId, pageNumber])
+    @@map("resume_chunks")
+}

@@ -51,3 +51,13 @@ export type AuthUser = Prisma.AuthUserModel
  * 
  */
 export type CareerProfile = Prisma.CareerProfileModel
+/**
+ * Model ResumeChunk
+ * 
+ */
+export type ResumeChunk = Prisma.ResumeChunkModel
+/**
+ * Model Resume
+ * 
+ */
+export type Resume = Prisma.ResumeModel
