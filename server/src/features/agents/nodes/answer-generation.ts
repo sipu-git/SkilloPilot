@@ -1,5 +1,5 @@
 import { chatModel } from "../../rag-integration/generations/chat-model.service.js";
-import { CareerAssistantState } from "../annotation.types.js";
+import { CareerAssistantState } from "../states/embed-chunks.state.js";
 
 export const generateAnswer = async (state: typeof CareerAssistantState.State) => {
     const context = state.chunks.map((chunk) => {

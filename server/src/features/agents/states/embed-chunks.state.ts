@@ -1,5 +1,5 @@
 import { Annotation } from "@langchain/langgraph";
-import { RetrievedResumeChunk } from "../rag-integration/retrieval/resume-retrieval.service.js";
+import { RetrievedResumeChunk } from "../../rag-integration/retrieval/resume-retrieval.service.js";
 
 export const CareerAssistantState = Annotation.Root({
     resumeId: Annotation<string>,

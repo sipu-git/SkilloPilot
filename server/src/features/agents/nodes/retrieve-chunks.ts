@@ -1,5 +1,5 @@
 import { searchResumeChunks } from "../../rag-integration/retrieval/resume-retrieval.service.js";
-import { CareerAssistantState } from "../annotation.types.js";
+import { CareerAssistantState } from "../states/embed-chunks.state.js";
 
 const minimumSimilarity = Number(process.env.RAG_MIN_SIMILARITY ?? "0.60");
 

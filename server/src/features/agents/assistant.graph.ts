@@ -1,5 +1,5 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
-import { CareerAssistantState } from "./annotation.types.js";
+import { CareerAssistantState } from "./states/embed-chunks.state.js";
 import { retrieveChunks } from "./nodes/retrieve-chunks.js";
 import { generateAnswer } from "./nodes/answer-generation.js";
 
@@ -10,7 +10,7 @@ if (!Number.isFinite(minimumSimilarity) || minimumSimilarity < 0 || minimumSimil
 }
 
 const abstain = () => ({
-    answer: "I couldn’t find enough relevant information in this resume to answer that.",
+    answer: "I couldn't find enough relevant information in this resume to answer that.",
     sources: [],
 });
 
