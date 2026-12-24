@@ -24,3 +24,18 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
 
     return vectors;
 }
+
+export async function embedQueryText(text: string): Promise<number[]> {
+    const query = text.trim();
+    if (!query) {
+        throw new Error("Query text cannot be empty.");
+    }
+    const vector = await embeddings.embedQuery(query);
+    if (vector.length !== EMBEDDING_DIMENSIONS) {
+        throw new Error(`Expected ${EMBEDDING_DIMENSIONS} dimensions for query embedding.`);
+    }
+    if (vector.some((val) => !Number.isFinite(val))) {
+        throw new Error("Query embedding contains non-finite values.");
+    }
+    return vector;
+}

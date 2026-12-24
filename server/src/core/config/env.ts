@@ -12,6 +12,8 @@ const envSchema = z.object({
   S3_UPLOAD_URL_TTL_SECONDS: z.coerce.number().int().min(60).max(600).default(300),
   MAX_RESUME_SIZE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
   GOOGLE_API_KEY: z.string().min(1, "GOOGLE_API_KEY is required"),
+  EMBEDDING_DIMENSION: z.coerce.number().int().positive().default(1536),
+  GEMINI_CHAT_MODEL: z.string().min(1, "GEMINI_CHAT_MODEL is required"),
 });
 
 export const env = envSchema.parse(process.env);
