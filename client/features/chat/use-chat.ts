@@ -1,0 +1,82 @@
+"use client";
+
+import { nanoid } from "@reduxjs/toolkit";
+import { useCallback } from "react";
+import { useAppDispatch, useAppSelector } from "@/lib/redux/hooks";
+import {
+  createNewThread as createNewThreadAction,
+  jobDescriptionChanged,
+  messageAdded,
+  messageUpdated,
+  resumeChanged,
+  threadCreated,
+  threadDeleted,
+  threadSelected,
+  type AttachedResumeMeta,
+  type ChatMessage,
+  type NewChatMessage,
+} from "@/features/chat/chat-slice";
+
+export type { AttachedResumeMeta, ChatMessage, ChatThread, NewChatMessage } from "@/features/chat/chat-slice";
+
+export function useChat() {
+  const dispatch = useAppDispatch();
+  const { threads, activeThreadId } = useAppSelector((state) => state.chat);
+  const activeThread = threads.find((thread) => thread.id === activeThreadId) ?? null;
+
+  const createNewThread = useCallback(() => {
+    dispatch(createNewThreadAction());
+  }, [dispatch]);
+
+  const getOrCreateThread = useCallback((initialTitle: string) => {
+    if (activeThreadId) return activeThreadId;
+    const id = `chat-${nanoid()}`;
+    dispatch(threadCreated({ id, title: initialTitle }));
+    return id;
+  }, [activeThreadId, dispatch]);
+
+  const selectThread = useCallback((id: string) => dispatch(threadSelected(id)), [dispatch]);
+  const deleteThread = useCallback((id: string) => dispatch(threadDeleted(id)), [dispatch]);
+
+  const setActiveAttachedResume = useCallback((file: AttachedResumeMeta | null) => {
+    if (!activeThreadId) {
+      if (!file) return;
+      dispatch(threadCreated({
+        id: `chat-${nanoid()}`,
+        title: file.name.replace(/\.pdf$/i, ""),
+        resume: file,
+      }));
+      return;
+    }
+    dispatch(resumeChanged({ threadId: activeThreadId, file }));
+  }, [activeThreadId, dispatch]);
+
+  const setThreadJobDescription = useCallback((threadId: string, jobDescription: string) => {
+    dispatch(jobDescriptionChanged({ threadId, jobDescription }));
+  }, [dispatch]);
+
+  const addMessage = useCallback((threadId: string, message: NewChatMessage) => {
+    const targetId = threadId || getOrCreateThread(message.content || "Career chat");
+    const fullMessage: ChatMessage = { ...message, id: `msg-${nanoid()}`, createdAt: Date.now() };
+    dispatch(messageAdded({ threadId: targetId, message: fullMessage }));
+    return fullMessage.id;
+  }, [dispatch, getOrCreateThread]);
+
+  const updateMessage = useCallback((threadId: string, messageId: string, patch: Partial<ChatMessage>) => {
+    dispatch(messageUpdated({ threadId, messageId, patch }));
+  }, [dispatch]);
+
+  return {
+    threads,
+    activeThread,
+    activeThreadId,
+    createNewThread,
+    getOrCreateThread,
+    selectThread,
+    deleteThread,
+    setActiveAttachedResume,
+    setThreadJobDescription,
+    addMessage,
+    updateMessage,
+  };
+}
