@@ -2,11 +2,15 @@ import type { Request, Response } from "express";
 import type { PrismaClient } from "../../generated/prisma/client.js";
 import { AuthTypesDef } from "../../features/auth/graphql/auth.query.js";
 import { authResolver } from "../../features/auth/graphql/auth.resolver.js";
+import { PublicUser } from "../../features/auth/auth.service.js";
+import { AgentTypesDef } from "../../features/agents/graphql/agent.query.js";
+import { agentResolver } from "../../features/agents/graphql/agent.resolver.js";
 
 export interface GraphQLContext {
   prisma: PrismaClient;
   req: Request;
   res: Response;
+  user: PublicUser | null;
 }
 
 const baseTypeDefs = `#graphql
@@ -26,12 +30,16 @@ const baseResolvers = {
   },
 };
 
-export const typeDefs = [baseTypeDefs, AuthTypesDef];
+export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef];
 
 export const resolvers = {
   Query: {
     ...baseResolvers.Query,
     ...authResolver.Query,
+    ...agentResolver.Query,
   },
-  Mutation: authResolver.Mutation,
+  Mutation: {
+    ...authResolver.Mutation,
+    ...agentResolver.Mutation,
+  },
 };

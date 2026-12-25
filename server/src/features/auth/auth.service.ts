@@ -19,7 +19,7 @@ function badInput(message: string): GraphQLError {
     });
 }
 
-function publicUser(user: {
+export function publicUser(user: {
     id: string;
     email: string;
     fullname: string | null;
@@ -42,7 +42,7 @@ export class AuthService {
 
     private async createSessionToken(userId: string): Promise<string> {
         return new SignJWT({}).setProtectedHeader({ alg: "HS256" }).setSubject(userId)
-            .setIssuedAt().setExpirationTime("15m").sign(signingKey);
+            .setIssuedAt().setExpirationTime(`${env.SESSION_TTL_SECONDS}s`).sign(signingKey);
     }
 
     async signUp(rawInput: unknown) {

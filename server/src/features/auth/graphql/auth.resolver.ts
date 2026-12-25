@@ -11,9 +11,9 @@ export const authResolver = {
             context.res.cookie("skillpilot_session", result.token, {
                 httpOnly: true,
                 secure: env.NODE_ENV === "production",
-                sameSite: "lax",
+                sameSite: env.NODE_ENV === "production" ? "none" : "lax",
                 path: "/graphql",
-                maxAge: 15 * 60 * 1000,
+                maxAge: env.SESSION_TTL_SECONDS * 1000,
             });
 
             return { user: result.user };
@@ -25,9 +25,9 @@ export const authResolver = {
             context.res.cookie("skillpilot_session", result.token, {
                 httpOnly: true,
                 secure: env.NODE_ENV === "production",
-                sameSite: "lax",
+                sameSite: env.NODE_ENV === "production" ? "none" : "lax",
                 path: "/graphql",
-                maxAge: 15 * 60 * 1000,
+                maxAge: env.SESSION_TTL_SECONDS * 1000,
             });
 
             return { user: result.user };

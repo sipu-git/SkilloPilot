@@ -5,6 +5,7 @@ import { env } from "./src/core/config/env.js";
 import { prisma } from "./src/core/db/prisma.js";
 import { resolvers, typeDefs, type GraphQLContext } from "./src/core/graphql/schema.js";
 import { app } from "./app.js";
+import { authService } from "./src/features/auth/auth.controller.js";
 
 const httpServer = createServer(app);
 const apolloServer = new ApolloServer<GraphQLContext>({
@@ -16,10 +17,13 @@ const apolloServer = new ApolloServer<GraphQLContext>({
 async function startServer(): Promise<void> {
   await apolloServer.start();
 
-  app.use("/graphql",
-    expressMiddleware(apolloServer, {
-      context: async ({ req, res }) => ({ prisma, req, res }),
-    }),
+  app.use("/graphql", expressMiddleware(apolloServer, {
+    context: async ({ req, res }) => {
+      const token = req.cookies?.["skillpilot_session"];
+      let user = token ? await authService.getUserFromSession(token) : null;
+      return { prisma, req, res, user };
+    }
+  }),
   );
 
   await new Promise<void>((resolve, reject) => {
