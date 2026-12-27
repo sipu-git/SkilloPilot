@@ -14,7 +14,8 @@ try {
     console.log(`Matching chunks: ${matches.length}`);
 
     for (const match of matches) {
-        console.log(`\nChunk ${match.chunkIndex + 1}, page ${match.pageNumber ?? "unknown"}, similarity ${match.similarity.toFixed(3)}`,);
+        const similarity = match.similarity === null ? "n/a" : match.similarity.toFixed(3);
+        console.log(`\nChunk ${match.chunkIndex + 1}, page ${match.pageNumber ?? "unknown"}, similarity ${similarity}`);
 
         const preview = match.content.slice(0, 180);
         console.log(preview);

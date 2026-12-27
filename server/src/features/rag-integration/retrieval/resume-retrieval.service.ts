@@ -6,7 +6,7 @@ export interface RetrievedResumeChunk {
   chunkIndex: number;
   pageNumber: number | null;
   content: string;
-  similarity: number;
+  similarity: number | null;
 }
 
 interface SearchResumeChunksInput {
@@ -14,6 +14,40 @@ interface SearchResumeChunksInput {
   userId: string;
   query: string;
   limit?: number;
+}
+
+interface LoadResumeChunksInput {
+  resumeId: string;
+  userId: string;
+  limit?: number;
+}
+
+/** Loads the full resume in document order for broad review requests. */
+export async function loadResumeChunks({
+  resumeId,
+  userId,
+  limit = 20,
+}: LoadResumeChunksInput): Promise<RetrievedResumeChunk[]> {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20) {
+    throw new Error("Resume review chunk limit must be between 1 and 20.");
+  }
+
+  const chunks = await prisma.resumeChunk.findMany({
+    where: {
+      resumeId,
+      resume: { is: { userId } },
+    },
+    orderBy: { chunkIndex: "asc" },
+    take: limit,
+    select: {
+      id: true,
+      chunkIndex: true,
+      pageNumber: true,
+      content: true,
+    },
+  });
+
+  return chunks.map((chunk) => ({ ...chunk, similarity: null }));
 }
 
 export async function searchResumeChunks({ resumeId, userId, query, limit = 2 }: SearchResumeChunksInput): Promise<RetrievedResumeChunk[]> {

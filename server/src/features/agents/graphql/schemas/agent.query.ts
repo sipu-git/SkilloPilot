@@ -2,7 +2,7 @@ export const AgentTypesDef = `#graphql
   type ResumeSource {
     chunkIndex: Int!
     pageNumber: Int
-    similarity: Float!
+    similarity: Float
   }
 
 

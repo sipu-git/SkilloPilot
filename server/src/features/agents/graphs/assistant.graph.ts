@@ -1,7 +1,7 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
-import { CareerAssistantState } from "./states/embed-chunks.state.js";
-import { retrieveChunks } from "./nodes/retrieve-chunks.js";
-import { generateAnswer } from "./nodes/answer-generation.js";
+import { CareerAssistantState } from "../states/embed-chunks.state.js";
+import { retrieveChunks } from "../nodes/retrieve-chunks.js";
+import { generateAnswer } from "../nodes/answer-generation.js";
 
 export const careerAssistantGraph = new StateGraph(CareerAssistantState)
     .addNode("retrieve", retrieveChunks)

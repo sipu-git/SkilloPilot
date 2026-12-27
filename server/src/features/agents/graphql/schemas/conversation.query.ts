@@ -36,6 +36,7 @@ input CreateCareerConversationInput {
 }
 
 input SendCareerMessageInput {
+  resumeId:ID
   conversationId: ID!
   question: String!
   regenerate: Boolean

@@ -251,7 +251,7 @@ export function ResumeAssistant() {
         else addMessage(threadId, replacement);
       } else {
         const result = await sendCareerMessage({
-          variables: { input: { conversationId, question: userMessage.content, regenerate: true } },
+          variables: { input: { conversationId, question: userMessage.content, regenerate: true, resumeId: currentResumeId } },
           context: { fetchOptions: { signal: controller.signal } },
         });
         const answer = result.data?.sendCareerMessage;
@@ -356,7 +356,7 @@ export function ResumeAssistant() {
         });
       } else {
         const result = await sendCareerMessage({
-          variables: { input: { conversationId, question } },
+          variables: { input: { conversationId, question, resumeId: currentResumeId } },
           context: { fetchOptions: { signal: controller.signal } },
         });
         const answer = result.data?.sendCareerMessage;
@@ -374,7 +374,7 @@ export function ResumeAssistant() {
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      
+
       <div className="scrollbar-hidden mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col overflow-y-auto pb-8 pt-6">
         {activeThread?.historyHasMore ? (
           <button

@@ -1,4 +1,7 @@
-import { searchResumeChunks } from "../../rag-integration/retrieval/resume-retrieval.service.js";
+import {
+    loadResumeChunks,
+    searchResumeChunks,
+} from "../../rag-integration/retrieval/resume-retrieval.service.js";
 import { CareerAssistantState } from "../states/embed-chunks.state.js";
 
 const minimumSimilarity = Number(process.env.RAG_MIN_SIMILARITY ?? "0.60");
@@ -12,6 +15,21 @@ export const retrieveChunks = async (state: typeof CareerAssistantState.State) =
 
     if (!state.resumeId) {
         return { chunks: [], hasRelevantEvidence: false };
+    }
+
+    const fullResumeReview =
+        /\b(analy[sz]e|review|enhance|improve|optimi[sz]e|summari[sz]e|audit|critique|assess|feedback)\b/i.test(question);
+
+    if (fullResumeReview) {
+        const chunks = await loadResumeChunks({
+            resumeId: state.resumeId,
+            userId: state.userId,
+        });
+
+        return {
+            chunks,
+            hasRelevantEvidence: chunks.length > 0,
+        };
     }
 
     const recentContext = state.conversationHistory
@@ -32,7 +50,9 @@ export const retrieveChunks = async (state: typeof CareerAssistantState.State) =
         limit: 3,
     });
 
-    const relevantChunks = retrieved.filter((chunk) => chunk.similarity >= minimumSimilarity);
+    const relevantChunks = retrieved.filter(
+        (chunk) => chunk.similarity !== null && chunk.similarity >= minimumSimilarity,
+    );
 
     return {
         chunks: relevantChunks,

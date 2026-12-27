@@ -3,7 +3,7 @@
 export interface ResumeSource {
   chunkIndex: number;
   pageNumber: number | null;
-  similarity: number;
+  similarity: number | null;
 }
 
 export interface ResumeAnswer {
@@ -120,6 +120,7 @@ export interface SendCareerMessageVariables {
     conversationId: string;
     question: string;
     regenerate?: boolean;
+    resumeId?: string | null;
   };
 }
 

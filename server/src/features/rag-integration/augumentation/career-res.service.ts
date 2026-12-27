@@ -12,7 +12,7 @@ interface ResumeAnswer {
     sources: Array<{
         chunkIndex: number;
         pageNumber: number | null;
-        similarity: number;
+        similarity: number | null;
     }>;
 }
 

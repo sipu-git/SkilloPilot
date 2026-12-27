@@ -1,8 +1,8 @@
 import { GraphQLError } from "graphql/error";
 import { GraphQLContext } from "../../../../core/graphql/schema.js";
 import { requireUserId } from "../../agent.util.js";
-import { careerAssistantGraph } from "../../assistant.graph.js";
 import { answerGeneralQuestion } from "../../general-chat.service.js";
+import { careerAssistantGraph } from "../../graphs/assistant.graph.js";
 
 export const QueryResolver = {
     // agent query

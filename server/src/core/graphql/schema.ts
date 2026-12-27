@@ -9,6 +9,8 @@ import { QueryResolver } from "../../features/agents/graphql/resolvers/query.res
 import { mutationResolver } from "../../features/agents/graphql/resolvers/mutation.resolver.js";
 import { DashboardTypesDef } from "../../features/dashboard/graphql/dashboard.query.js";
 import { DashboardResolver } from "../../features/dashboard/graphql/dashboard.resolver.js";
+import { JobFinderTypesDef } from "../../features/job-finder/graphql/job-finder.query.js";
+import { JobFinderResolver } from "../../features/job-finder/graphql/job-finder.resolver.js";
 
 export interface GraphQLContext {
   prisma: PrismaClient;
@@ -35,7 +37,7 @@ const baseResolvers = {
   },
 };
 
-export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef, ConversationTypesDef, DashboardTypesDef];
+export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef, ConversationTypesDef, DashboardTypesDef, JobFinderTypesDef];
 
 export const resolvers = {
   Query: {
@@ -43,6 +45,7 @@ export const resolvers = {
     ...authResolver.Query,
     ...QueryResolver.Query,
     ...DashboardResolver.Query,
+    ...JobFinderResolver.Query
   },
   Mutation: {
     ...authResolver.Mutation,

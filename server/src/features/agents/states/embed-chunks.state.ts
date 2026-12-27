@@ -32,7 +32,7 @@ export const CareerAssistantState = Annotation.Root({
         default: () => "",
     }),
 
-    sources: Annotation<Array<{ chunkIndex: number; pageNumber: number | null; similarity: number; }>>({
+    sources: Annotation<Array<{ chunkIndex: number; pageNumber: number | null; similarity: number | null; }>>({
         reducer: (_current, update) => update,
         default: () => [],
     }),

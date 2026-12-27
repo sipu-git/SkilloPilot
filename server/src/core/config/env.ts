@@ -18,6 +18,11 @@ const envSchema = z.object({
   GOOGLE_API_KEY: z.string().min(1, "GOOGLE_API_KEY is required"),
   EMBEDDING_DIMENSION: z.coerce.number().int().positive().default(1536),
   GEMINI_CHAT_MODEL: z.string().min(1, "GEMINI_CHAT_MODEL is required"),
+  ADZUNA_APP_ID: z.string().min(1, "ADZUNA_APP_ID is required"),
+  ADZUNA_APP_KEY: z.string().min(1, "ADZUNA_APP_KEY is required"),
+  ADZUNA_COUNTRY: z.string().regex(/^[a-z]{2}$/, "ADZUNA_COUNTRY must be a two-letter lowercase country code").default("in"),
+  NVIDIA_API_KEY: z.string().min(1, "NVIDIA_API_KEY is required"),
+  NVIDIA_MODEL: z.string().min(1).default("deepseek-ai/deepseek-v4-flash"),
 });
 
 export const env = envSchema.parse(process.env);
