@@ -375,7 +375,7 @@ export function ResumeAssistant() {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       
-      <div className="scrollbar-hidden mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-y-auto pb-8 pt-6">
+      <div className="scrollbar-hidden mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col overflow-y-auto pb-8 pt-6">
         {activeThread?.historyHasMore ? (
           <button
             type="button"

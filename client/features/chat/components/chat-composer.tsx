@@ -45,8 +45,8 @@ export function ChatComposer({
   }
 
   return (
-    <div className="sticky bottom-0 z-20 mx-auto w-full max-w-3xl shrink-0 bg-transparent pb-4 pt-3 sm:pb-6">
-      <form onSubmit={onSubmit} className="rounded-3xl border border-border bg-surface p-2.5 shadow-[0_8px_30px_rgba(18,32,56,0.07)] transition-colors focus-within:border-primary/45 sm:p-3">
+    <div className="sticky bottom-0 z-20 mx-auto w-full max-w-4xl shrink-0 bg-transparent pb-4 pt-3 sm:pb-6">
+      <form onSubmit={onSubmit} className="rounded-4xl border border-border bg-surface p-2.5 shadow-[0_8px_30px_rgba(18,32,56,0.07)] transition-colors focus-within:border-primary/45 sm:p-3">
         <input ref={fileInputRef} type="file" accept="application/pdf,.pdf" className="hidden" onChange={handleFileChange} aria-label="Upload resume PDF" />
         {attachedResume ? <div className="mb-2 flex flex-wrap items-center gap-2 px-1.5">
           <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-xs">
