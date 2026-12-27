@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useMutation } from "@apollo/client/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useChat } from "@/features/chat/use-chat";
+import { DELETE_CAREER_CONVERSATION } from "@/features/agents/agents.graphql";
 import { BrandMark } from "@/components/states/feedback-states";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -44,6 +46,10 @@ function SidebarInnerContent({
   const router = useRouter();
   const pathname = usePathname();
   const { threads, activeThreadId, createNewThread, selectThread, deleteThread } = useChat();
+  const [deleteCareerConversation] = useMutation<
+    { deleteCareerConversation: boolean },
+    { id: string }
+  >(DELETE_CAREER_CONVERSATION);
 
   function handleNewChat() {
     createNewThread();
@@ -59,6 +65,23 @@ function SidebarInnerContent({
       router.push("/dashboard");
     }
     onNavigate?.();
+  }
+
+  async function handleDeleteThread(threadId: string) {
+    const thread = threads.find((item) => item.id === threadId);
+    if (!thread) return;
+
+    try {
+      if (thread.serverConversationId) {
+        const result = await deleteCareerConversation({
+          variables: { id: thread.serverConversationId },
+        });
+        if (!result.data?.deleteCareerConversation) return;
+      }
+      deleteThread(thread.id);
+    } catch (error) {
+      console.error("Could not delete the conversation.", error);
+    }
   }
 
   return (
@@ -104,7 +127,7 @@ function SidebarInnerContent({
                     </button>
                     <button
                       type="button"
-                      onClick={() => deleteThread(thread.id)}
+                      onClick={() => void handleDeleteThread(thread.id)}
                       aria-label={`Delete conversation ${thread.title}`}
                       className="absolute right-1.5 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-surface hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 cursor-pointer"
                     >
@@ -127,13 +150,10 @@ function WorkspaceChrome({ children }: { children: ReactNode }) {
   const { activeThread } = useChat();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const headerTitle =
-    pathname === "/settings"
-      ? "Settings"
-      : activeThread?.title || "New chat";
+  const headerTitle = pathname === "/settings" ? "Settings" : activeThread?.title || "New chat";
 
   return (
-    <div className="flex h-dvh w-full max-w-full overflow-hidden bg-background">
+    <div className="flex h-dvh w-full max-w-full overflow-hidden">
       {/* Minimal Claude-style collapsible desktop sidebar */}
       <Sidebar>
         <SidebarHeader className={cn("justify-between", collapsed && "justify-center px-2")}>
@@ -181,7 +201,7 @@ function WorkspaceChrome({ children }: { children: ReactNode }) {
 
       {/* Main chat canvas */}
       <div className="flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-sidebar/75 px-4 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
               <DialogTrigger asChild>

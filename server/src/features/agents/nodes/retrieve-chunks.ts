@@ -10,11 +10,26 @@ export const retrieveChunks = async (state: typeof CareerAssistantState.State) =
         throw new Error("Question cannot be empty.");
     }
 
+    if (!state.resumeId) {
+        return { chunks: [], hasRelevantEvidence: false };
+    }
+
+    const recentContext = state.conversationHistory
+        .slice(-6)
+        .map((turn) => `${turn.role}: ${turn.content}`)
+        .join("\n");
+
+    const retrievalQuery = [
+        question,
+        recentContext,
+        state.jobDescription ? `Job description:\n${state.jobDescription}` : "",
+    ].filter(Boolean).join("\n\n");
+
     const retrieved = await searchResumeChunks({
         resumeId: state.resumeId,
         userId: state.userId,
-        query: question,
-        limit: 2,
+        query: retrievalQuery,
+        limit: 3,
     });
 
     const relevantChunks = retrieved.filter((chunk) => chunk.similarity >= minimumSimilarity);

@@ -1,0 +1,29 @@
+model CareerConversation {
+    id             String   @id @default(uuid()) @db.Uuid
+    userId         String   @map("user_id") @db.Uuid
+    resumeId       String?  @map("resume_id") @db.Uuid
+    title          String   @default("New conversation") @db.VarChar(160)
+    jobDescription String?  @map("job_description") @db.Text
+    createdAt      DateTime @default(now()) @map("created_at")
+    updatedAt      DateTime @updatedAt @map("updated_at")
+
+    user     AuthUser                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    resume   Resume?                     @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+    messages CareerConversationMessage[]
+
+    @@index([userId, updatedAt])
+    @@map("career_conversations")
+}
+
+model CareerConversationMessage {
+    id             String                  @id @default(uuid()) @db.Uuid
+    conversationId String                  @map("conversation_id") @db.Uuid
+    role           ConversationMessageRole
+    content        String                  @db.Text
+    createdAt      DateTime                @default(now()) @map("created_at")
+
+    conversation CareerConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+    @@index([conversationId, createdAt])
+    @@map("career_conversation_messages")
+}

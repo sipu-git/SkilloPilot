@@ -5,10 +5,13 @@ import { useCallback } from "react";
 import { useAppDispatch, useAppSelector } from "@/lib/redux/hooks";
 import {
   createNewThread as createNewThreadAction,
+  conversationLinked as conversationLinkedAction,
+  conversationMessagesLoaded as conversationMessagesLoadedAction,
   jobDescriptionChanged,
   messageAdded,
   messageUpdated,
   resumeChanged,
+  serverConversationsLoaded as serverConversationsLoadedAction,
   threadCreated,
   threadDeleted,
   threadSelected,
@@ -16,6 +19,7 @@ import {
   type ChatMessage,
   type NewChatMessage,
 } from "@/features/chat/chat-slice";
+import type { CareerConversationMessageData, CareerConversationSummary } from "@/features/agents/agents.types";
 
 export type { AttachedResumeMeta, ChatMessage, ChatThread, NewChatMessage } from "@/features/chat/chat-slice";
 
@@ -37,6 +41,24 @@ export function useChat() {
 
   const selectThread = useCallback((id: string) => dispatch(threadSelected(id)), [dispatch]);
   const deleteThread = useCallback((id: string) => dispatch(threadDeleted(id)), [dispatch]);
+
+  const loadServerConversations = useCallback((items: CareerConversationSummary[]) => {
+    dispatch(serverConversationsLoadedAction(items));
+  }, [dispatch]);
+
+  const linkServerConversation = useCallback((threadId: string, serverConversationId: string) => {
+    dispatch(conversationLinkedAction({ threadId, serverConversationId }));
+  }, [dispatch]);
+
+  const loadConversationMessages = useCallback((input: {
+    serverConversationId: string;
+    messages: CareerConversationMessageData[];
+    hasMore: boolean;
+    nextCursor: string | null;
+    mode: "replace" | "prepend";
+  }) => {
+    dispatch(conversationMessagesLoadedAction(input));
+  }, [dispatch]);
 
   const setActiveAttachedResume = useCallback((file: AttachedResumeMeta | null) => {
     if (!activeThreadId) {
@@ -74,6 +96,9 @@ export function useChat() {
     getOrCreateThread,
     selectThread,
     deleteThread,
+    loadServerConversations,
+    linkServerConversation,
+    loadConversationMessages,
     setActiveAttachedResume,
     setThreadJobDescription,
     addMessage,

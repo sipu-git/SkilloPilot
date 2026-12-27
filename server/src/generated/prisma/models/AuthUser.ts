@@ -208,6 +208,7 @@ export type AuthUserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
   careerProfile?: Prisma.CareerProfileListRelationFilter
   resumes?: Prisma.ResumeListRelationFilter
+  careerConversations?: Prisma.CareerConversationListRelationFilter
 }
 
 export type AuthUserOrderByWithRelationInput = {
@@ -221,6 +222,7 @@ export type AuthUserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   careerProfile?: Prisma.CareerProfileOrderByRelationAggregateInput
   resumes?: Prisma.ResumeOrderByRelationAggregateInput
+  careerConversations?: Prisma.CareerConversationOrderByRelationAggregateInput
 }
 
 export type AuthUserWhereUniqueInput = Prisma.AtLeast<{
@@ -237,6 +239,7 @@ export type AuthUserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
   careerProfile?: Prisma.CareerProfileListRelationFilter
   resumes?: Prisma.ResumeListRelationFilter
+  careerConversations?: Prisma.CareerConversationListRelationFilter
 }, "id" | "email">
 
 export type AuthUserOrderByWithAggregationInput = {
@@ -278,6 +281,7 @@ export type AuthUserCreateInput = {
   updatedAt?: Date | string
   careerProfile?: Prisma.CareerProfileCreateNestedManyWithoutAuthUsersInput
   resumes?: Prisma.ResumeCreateNestedManyWithoutUserInput
+  careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateInput = {
@@ -291,6 +295,7 @@ export type AuthUserUncheckedCreateInput = {
   updatedAt?: Date | string
   careerProfile?: Prisma.CareerProfileUncheckedCreateNestedManyWithoutAuthUsersInput
   resumes?: Prisma.ResumeUncheckedCreateNestedManyWithoutUserInput
+  careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUpdateInput = {
@@ -304,6 +309,7 @@ export type AuthUserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   careerProfile?: Prisma.CareerProfileUpdateManyWithoutAuthUsersNestedInput
   resumes?: Prisma.ResumeUpdateManyWithoutUserNestedInput
+  careerConversations?: Prisma.CareerConversationUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateInput = {
@@ -317,6 +323,7 @@ export type AuthUserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   careerProfile?: Prisma.CareerProfileUncheckedUpdateManyWithoutAuthUsersNestedInput
   resumes?: Prisma.ResumeUncheckedUpdateManyWithoutUserNestedInput
+  careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserCreateManyInput = {
@@ -416,6 +423,20 @@ export type AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutCareerProfileInput, Prisma.AuthUserUpdateWithoutCareerProfileInput>, Prisma.AuthUserUncheckedUpdateWithoutCareerProfileInput>
 }
 
+export type AuthUserCreateNestedOneWithoutCareerConversationsInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedCreateWithoutCareerConversationsInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutCareerConversationsInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+}
+
+export type AuthUserUpdateOneRequiredWithoutCareerConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedCreateWithoutCareerConversationsInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutCareerConversationsInput
+  upsert?: Prisma.AuthUserUpsertWithoutCareerConversationsInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutCareerConversationsInput, Prisma.AuthUserUpdateWithoutCareerConversationsInput>, Prisma.AuthUserUncheckedUpdateWithoutCareerConversationsInput>
+}
+
 export type AuthUserCreateNestedOneWithoutResumesInput = {
   create?: Prisma.XOR<Prisma.AuthUserCreateWithoutResumesInput, Prisma.AuthUserUncheckedCreateWithoutResumesInput>
   connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutResumesInput
@@ -440,6 +461,7 @@ export type AuthUserCreateWithoutCareerProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   resumes?: Prisma.ResumeCreateNestedManyWithoutUserInput
+  careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutCareerProfileInput = {
@@ -452,6 +474,7 @@ export type AuthUserUncheckedCreateWithoutCareerProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   resumes?: Prisma.ResumeUncheckedCreateNestedManyWithoutUserInput
+  careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutCareerProfileInput = {
@@ -480,6 +503,7 @@ export type AuthUserUpdateWithoutCareerProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resumes?: Prisma.ResumeUpdateManyWithoutUserNestedInput
+  careerConversations?: Prisma.CareerConversationUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutCareerProfileInput = {
@@ -491,6 +515,75 @@ export type AuthUserUncheckedUpdateWithoutCareerProfileInput = {
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resumes?: Prisma.ResumeUncheckedUpdateManyWithoutUserNestedInput
+  careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserCreateWithoutCareerConversationsInput = {
+  id?: string
+  fullname?: string | null
+  mobileNumber?: string | null
+  email: string
+  password: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  careerProfile?: Prisma.CareerProfileCreateNestedManyWithoutAuthUsersInput
+  resumes?: Prisma.ResumeCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserUncheckedCreateWithoutCareerConversationsInput = {
+  id?: string
+  fullname?: string | null
+  mobileNumber?: string | null
+  email: string
+  password: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  careerProfile?: Prisma.CareerProfileUncheckedCreateNestedManyWithoutAuthUsersInput
+  resumes?: Prisma.ResumeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserCreateOrConnectWithoutCareerConversationsInput = {
+  where: Prisma.AuthUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedCreateWithoutCareerConversationsInput>
+}
+
+export type AuthUserUpsertWithoutCareerConversationsInput = {
+  update: Prisma.XOR<Prisma.AuthUserUpdateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedUpdateWithoutCareerConversationsInput>
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedCreateWithoutCareerConversationsInput>
+  where?: Prisma.AuthUserWhereInput
+}
+
+export type AuthUserUpdateToOneWithWhereWithoutCareerConversationsInput = {
+  where?: Prisma.AuthUserWhereInput
+  data: Prisma.XOR<Prisma.AuthUserUpdateWithoutCareerConversationsInput, Prisma.AuthUserUncheckedUpdateWithoutCareerConversationsInput>
+}
+
+export type AuthUserUpdateWithoutCareerConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  careerProfile?: Prisma.CareerProfileUpdateManyWithoutAuthUsersNestedInput
+  resumes?: Prisma.ResumeUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserUncheckedUpdateWithoutCareerConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  careerProfile?: Prisma.CareerProfileUncheckedUpdateManyWithoutAuthUsersNestedInput
   resumes?: Prisma.ResumeUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -504,6 +597,7 @@ export type AuthUserCreateWithoutResumesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   careerProfile?: Prisma.CareerProfileCreateNestedManyWithoutAuthUsersInput
+  careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutResumesInput = {
@@ -516,6 +610,7 @@ export type AuthUserUncheckedCreateWithoutResumesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   careerProfile?: Prisma.CareerProfileUncheckedCreateNestedManyWithoutAuthUsersInput
+  careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutResumesInput = {
@@ -544,6 +639,7 @@ export type AuthUserUpdateWithoutResumesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   careerProfile?: Prisma.CareerProfileUpdateManyWithoutAuthUsersNestedInput
+  careerConversations?: Prisma.CareerConversationUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutResumesInput = {
@@ -556,6 +652,7 @@ export type AuthUserUncheckedUpdateWithoutResumesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   careerProfile?: Prisma.CareerProfileUncheckedUpdateManyWithoutAuthUsersNestedInput
+  careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -566,11 +663,13 @@ export type AuthUserUncheckedUpdateWithoutResumesInput = {
 export type AuthUserCountOutputType = {
   careerProfile: number
   resumes: number
+  careerConversations: number
 }
 
 export type AuthUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   careerProfile?: boolean | AuthUserCountOutputTypeCountCareerProfileArgs
   resumes?: boolean | AuthUserCountOutputTypeCountResumesArgs
+  careerConversations?: boolean | AuthUserCountOutputTypeCountCareerConversationsArgs
 }
 
 /**
@@ -597,6 +696,13 @@ export type AuthUserCountOutputTypeCountResumesArgs<ExtArgs extends runtime.Type
   where?: Prisma.ResumeWhereInput
 }
 
+/**
+ * AuthUserCountOutputType without action
+ */
+export type AuthUserCountOutputTypeCountCareerConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CareerConversationWhereInput
+}
+
 
 export type AuthUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -609,6 +715,7 @@ export type AuthUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   careerProfile?: boolean | Prisma.AuthUser$careerProfileArgs<ExtArgs>
   resumes?: boolean | Prisma.AuthUser$resumesArgs<ExtArgs>
+  careerConversations?: boolean | Prisma.AuthUser$careerConversationsArgs<ExtArgs>
   _count?: boolean | Prisma.AuthUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["authUser"]>
 
@@ -649,6 +756,7 @@ export type AuthUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type AuthUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   careerProfile?: boolean | Prisma.AuthUser$careerProfileArgs<ExtArgs>
   resumes?: boolean | Prisma.AuthUser$resumesArgs<ExtArgs>
+  careerConversations?: boolean | Prisma.AuthUser$careerConversationsArgs<ExtArgs>
   _count?: boolean | Prisma.AuthUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AuthUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -659,6 +767,7 @@ export type $AuthUserPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     careerProfile: Prisma.$CareerProfilePayload<ExtArgs>[]
     resumes: Prisma.$ResumePayload<ExtArgs>[]
+    careerConversations: Prisma.$CareerConversationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1065,6 +1174,7 @@ export interface Prisma__AuthUserClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   careerProfile<T extends Prisma.AuthUser$careerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$careerProfileArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CareerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resumes<T extends Prisma.AuthUser$resumesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$resumesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  careerConversations<T extends Prisma.AuthUser$careerConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$careerConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CareerConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1540,6 +1650,30 @@ export type AuthUser$resumesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ResumeScalarFieldEnum | Prisma.ResumeScalarFieldEnum[]
+}
+
+/**
+ * AuthUser.careerConversations
+ */
+export type AuthUser$careerConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CareerConversation
+   */
+  select?: Prisma.CareerConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CareerConversation
+   */
+  omit?: Prisma.CareerConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CareerConversationInclude<ExtArgs> | null
+  where?: Prisma.CareerConversationWhereInput
+  orderBy?: Prisma.CareerConversationOrderByWithRelationInput | Prisma.CareerConversationOrderByWithRelationInput[]
+  cursor?: Prisma.CareerConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CareerConversationScalarFieldEnum | Prisma.CareerConversationScalarFieldEnum[]
 }
 
 /**

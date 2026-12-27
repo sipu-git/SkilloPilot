@@ -1,7 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ProtectedGate } from "@/components/auth/protected-gate";
-import { ResumeAssistant } from "@/features/chat/components/resume-assistant";
+
+const ResumeAssistant = dynamic(
+  () => import("@/features/chat/components/resume-assistant").then((module) => module.ResumeAssistant),
+  { loading: () => <div className="mx-auto my-8 h-[32rem] w-full max-w-3xl animate-pulse rounded-2xl bg-surface-muted/50" /> }
+);
 
 export default function DashboardPage() {
   return (

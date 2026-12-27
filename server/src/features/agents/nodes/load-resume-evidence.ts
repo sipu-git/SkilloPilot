@@ -3,6 +3,7 @@ import { JobResumeMatchState, ResumeEvidenceChunk } from "../states/job-resume-m
 
 export async function loadResumeEvidenceNode(state: typeof JobResumeMatchState.State,
 ) {
+  const loadStart = performance.now();
   const ownedResume = await prisma.resume.findFirst({
     where: {
       id: state.resumeId,
@@ -35,6 +36,12 @@ export async function loadResumeEvidenceNode(state: typeof JobResumeMatchState.S
   if (chunks.length === 0) {
     throw new Error("This resume has no extracted text chunks.");
   }
+
+  console.info("ai_latency", {
+    stage: "resume_evidence_load",
+    durationMs: Math.round(performance.now() - loadStart),
+    chunkCount: chunks.length,
+  });
 
   return {
     resumeEvidence: chunks satisfies ResumeEvidenceChunk[],

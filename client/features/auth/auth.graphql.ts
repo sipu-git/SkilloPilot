@@ -36,3 +36,9 @@ export const SIGN_IN_MUTATION = gql`
     }
   }
 `;
+
+export const SIGN_OUT_MUTATION = gql`
+  mutation SignOut {
+    signOut
+  }
+`;

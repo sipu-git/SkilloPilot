@@ -13,9 +13,9 @@ export const ASK_RESUME_QUESTION_QUERY = gql`
   }
 `;
 
-export const COMPARE_RESUME_TO_JOB_QUERY = gql`
-  query CompareResumeToJob($resumeId: ID!, $jobDescription: String!) {
-    compareResumeToJob(resumeId: $resumeId, jobDescription: $jobDescription) {
+export const COMPARE_RESUME_TO_JOB_MUTATION = gql`
+  mutation CompareResumeToJob($conversationId: ID!, $resumeId: ID!, $jobDescription: String!, $regenerate: Boolean) {
+    compareResumeToJob(conversationId: $conversationId, resumeId: $resumeId, jobDescription: $jobDescription, regenerate: $regenerate) {
       comparison {
         requirementId
         category
@@ -54,5 +54,89 @@ export const COMPLETE_RESUME_UPLOAD_MUTATION = gql`
       fileSizeBytes
       status
     }
+  }
+
+`;
+
+export const MY_CAREER_CONVERSATIONS = gql`
+  query MyCareerConversations($limit: Int) {
+    myCareerConversations(limit: $limit) {
+      id
+      title
+      resumeId
+      resumeOriginalName
+      resumeFileSizeBytes
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const CAREER_CONVERSATION = gql`
+  query CareerConversation(
+    $id: ID!
+    $beforeMessageId: ID
+    $limit: Int
+  ) {
+    careerConversation(
+      id: $id
+      beforeMessageId: $beforeMessageId
+      limit: $limit
+    ) {
+      conversation {
+        id
+        title
+        resumeId
+        jobDescription
+        resumeOriginalName
+        resumeFileSizeBytes
+        createdAt
+        updatedAt
+      }
+      messages {
+        id
+        role
+        content
+        createdAt
+      }
+      hasMore
+      nextCursor
+    }
+  }
+`;
+
+export const CREATE_CAREER_CONVERSATION = gql`
+  mutation CreateCareerConversation(
+    $input: CreateCareerConversationInput!
+  ) {
+    createCareerConversation(input: $input) {
+      id
+      title
+      resumeId
+      resumeOriginalName
+      resumeFileSizeBytes
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const SEND_CAREER_MESSAGE = gql`
+  mutation SendCareerMessage($input: SendCareerMessageInput!) {
+    sendCareerMessage(input: $input) {
+      conversationId
+      answer
+      sources {
+        chunkIndex
+        pageNumber
+        similarity
+      }
+    }
+  }
+`;
+
+export const DELETE_CAREER_CONVERSATION = gql`
+  mutation DeleteCareerConversation($id: ID!) {
+    deleteCareerConversation(id: $id)
   }
 `;

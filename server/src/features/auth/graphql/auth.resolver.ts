@@ -33,6 +33,16 @@ export const authResolver = {
             return { user: result.user };
         },
 
+        signOut: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
+            context.res.clearCookie("skillpilot_session", {
+                httpOnly: true,
+                secure: env.NODE_ENV === "production",
+                sameSite: env.NODE_ENV === "production" ? "none" : "lax",
+                path: "/graphql",
+            });
+            return true;
+        },
+
     },
     Query: {
         me: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {

@@ -18,6 +18,7 @@ export async function compareRequirementsNode(state: typeof JobResumeMatchState.
         );
     }
 
+    const comparisonStart = performance.now();
     const generated = await comparisonModel.invoke([
         [
             "system",
@@ -49,6 +50,12 @@ export async function compareRequirementsNode(state: typeof JobResumeMatchState.
             ),
         ],
     ]);
+    console.info("ai_latency", {
+        stage: "job_resume_comparison_model",
+        durationMs: Math.round(performance.now() - comparisonStart),
+        requirementCount: requirements.length,
+        chunkCount: state.resumeEvidence.length,
+    });
 
     const byRequirementId = new Map(
         generated.matches.map((match) => [match.requirementId, match]),

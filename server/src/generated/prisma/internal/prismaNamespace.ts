@@ -399,6 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   AuthUser: 'AuthUser',
   CareerProfile: 'CareerProfile',
+  CareerConversation: 'CareerConversation',
+  CareerConversationMessage: 'CareerConversationMessage',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -416,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "authUser" | "careerProfile" | "resumeChunk" | "resume"
+    modelProps: "authUser" | "careerProfile" | "careerConversation" | "careerConversationMessage" | "resumeChunk" | "resume"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -565,6 +567,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CareerProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CareerProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerConversation: {
+      payload: Prisma.$CareerConversationPayload<ExtArgs>
+      fields: Prisma.CareerConversationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerConversationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerConversationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerConversationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerConversationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        findMany: {
+          args: Prisma.CareerConversationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>[]
+        }
+        create: {
+          args: Prisma.CareerConversationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        createMany: {
+          args: Prisma.CareerConversationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerConversationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerConversationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        update: {
+          args: Prisma.CareerConversationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerConversationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerConversationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerConversationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerConversationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerConversationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerConversation>
+        }
+        groupBy: {
+          args: Prisma.CareerConversationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerConversationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerConversationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerConversationCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerConversationMessage: {
+      payload: Prisma.$CareerConversationMessagePayload<ExtArgs>
+      fields: Prisma.CareerConversationMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerConversationMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerConversationMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.CareerConversationMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerConversationMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        findMany: {
+          args: Prisma.CareerConversationMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>[]
+        }
+        create: {
+          args: Prisma.CareerConversationMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        createMany: {
+          args: Prisma.CareerConversationMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerConversationMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.CareerConversationMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        update: {
+          args: Prisma.CareerConversationMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerConversationMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerConversationMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerConversationMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerConversationMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerConversationMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.CareerConversationMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerConversationMessage>
+        }
+        groupBy: {
+          args: Prisma.CareerConversationMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerConversationMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerConversationMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerConversationMessageCountAggregateOutputType> | number
         }
       }
     }
@@ -782,6 +932,30 @@ export const CareerProfileScalarFieldEnum = {
 export type CareerProfileScalarFieldEnum = (typeof CareerProfileScalarFieldEnum)[keyof typeof CareerProfileScalarFieldEnum]
 
 
+export const CareerConversationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  resumeId: 'resumeId',
+  title: 'title',
+  jobDescription: 'jobDescription',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerConversationScalarFieldEnum = (typeof CareerConversationScalarFieldEnum)[keyof typeof CareerConversationScalarFieldEnum]
+
+
+export const CareerConversationMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type CareerConversationMessageScalarFieldEnum = (typeof CareerConversationMessageScalarFieldEnum)[keyof typeof CareerConversationMessageScalarFieldEnum]
+
+
 export const ResumeChunkScalarFieldEnum = {
   id: 'id',
   resumeId: 'resumeId',
@@ -880,6 +1054,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ConversationMessageRole'
+ */
+export type EnumConversationMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationMessageRole'>
+    
+
+
+/**
+ * Reference to a field of type 'ConversationMessageRole[]'
+ */
+export type ListEnumConversationMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationMessageRole[]'>
     
 
 
@@ -1063,6 +1251,8 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   authUser?: Prisma.AuthUserOmit
   careerProfile?: Prisma.CareerProfileOmit
+  careerConversation?: Prisma.CareerConversationOmit
+  careerConversationMessage?: Prisma.CareerConversationMessageOmit
   resumeChunk?: Prisma.ResumeChunkOmit
   resume?: Prisma.ResumeOmit
 }

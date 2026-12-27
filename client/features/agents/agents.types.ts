@@ -50,8 +50,77 @@ export interface CompareResumeToJobData {
 }
 
 export interface CompareResumeToJobVariables {
+  conversationId: string;
   resumeId: string;
   jobDescription: string;
+  regenerate?: boolean;
+}
+
+export interface CareerConversationSummary {
+  id: string;
+  title: string;
+  resumeId: string | null;
+  resumeOriginalName: string | null;
+  resumeFileSizeBytes: number | null;
+  jobDescription?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MyCareerConversationsData {
+  myCareerConversations: CareerConversationSummary[];
+}
+
+export interface CareerConversationMessageData {
+  id: string;
+  role: "USER" | "ASSISTANT";
+  content: string;
+  createdAt: string;
+}
+
+export interface CareerConversationPageData {
+  conversation: CareerConversationSummary;
+  messages: CareerConversationMessageData[];
+  hasMore: boolean;
+  nextCursor: string | null;
+}
+
+export interface CareerConversationData {
+  careerConversation: CareerConversationPageData;
+}
+
+export interface CareerConversationVariables {
+  id: string;
+  beforeMessageId?: string | null;
+  limit?: number;
+}
+
+export interface CreateCareerConversationData {
+  createCareerConversation: CareerConversationSummary;
+}
+
+export interface CreateCareerConversationVariables {
+  input: {
+    resumeId: string | null;
+    jobDescription: string | null;
+    title: string;
+  };
+}
+
+export interface SendCareerMessageData {
+  sendCareerMessage: {
+    conversationId: string;
+    answer: string;
+    sources: ResumeSource[];
+  };
+}
+
+export interface SendCareerMessageVariables {
+  input: {
+    conversationId: string;
+    question: string;
+    regenerate?: boolean;
+  };
 }
 
 export interface CreateResumeUploadInput {

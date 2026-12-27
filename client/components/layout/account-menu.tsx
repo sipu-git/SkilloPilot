@@ -2,9 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useApolloClient, useMutation } from "@apollo/client/react";
 import { ChevronUp, LogOut, Settings, UserRound } from "lucide-react";
 import { useAuth } from "@/features/auth/use-auth";
 import { cn, getInitials } from "@/lib/utils";
+import { SIGN_OUT_MUTATION } from "@/features/auth/auth.graphql";
+import { useAppDispatch } from "@/lib/redux/hooks";
+import { sessionResolved } from "@/features/auth/auth-slice";
+import { parseApolloError } from "@/lib/graphql-errors";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 export function AccountMenu({
   collapsed = false,
@@ -14,7 +22,13 @@ export function AccountMenu({
   onNavigate?: () => void;
 }) {
   const { user, loading, isAuthenticated } = useAuth();
+  const client = useApolloClient();
+  const dispatch = useAppDispatch();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+  const [signOut, { loading: signingOut }] = useMutation(SIGN_OUT_MUTATION);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -67,6 +81,20 @@ export function AccountMenu({
 
   const initials = getInitials(user.fullName, user.email);
   const displayName = user.fullName?.trim() || user.email;
+
+  async function handleSignOut() {
+    setLogoutError(null);
+    try {
+      await signOut();
+      dispatch(sessionResolved(null));
+      await client.clearStore();
+      setConfirmLogout(false);
+      onNavigate?.();
+      router.replace("/login");
+    } catch (error) {
+      setLogoutError(parseApolloError(error, "Could not log out. Please try again.").message);
+    }
+  }
 
   return (
     <div ref={containerRef} className="relative">
@@ -145,21 +173,31 @@ export function AccountMenu({
             <button
               type="button"
               role="menuitem"
-              disabled
-              aria-disabled="true"
-              className="flex w-full cursor-not-allowed items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm text-muted-foreground opacity-65"
+              onClick={() => { setOpen(false); setConfirmLogout(true); }}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-destructive transition-colors hover:bg-destructive/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="inline-flex items-center gap-2.5">
-                <LogOut className="size-4" />
-                Log out
-              </span>
-              <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-medium">
-                Soon
-              </span>
+              <LogOut className="size-4" />
+              Log out
             </button>
           </div>
         </div>
       ) : null}
+
+      <Dialog open={confirmLogout} onOpenChange={(next) => { if (!signingOut) setConfirmLogout(next); }}>
+        <DialogContent closeLabel="Close logout confirmation" className="inset-y-auto left-1/2 top-1/2 h-auto w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-surface p-6 shadow-xl">
+          <div className="space-y-2 pr-8">
+            <DialogTitle>Log out of SkillPilot?</DialogTitle>
+            <DialogDescription>You can sign back in at any time. Your saved conversations and career profile will remain in your account.</DialogDescription>
+          </div>
+          {logoutError ? <p role="alert" className="mt-4 rounded-lg bg-destructive/5 px-3 py-2 text-sm text-destructive">{logoutError}</p> : null}
+          <div className="mt-6 flex justify-end gap-2">
+            <Button type="button" variant="outline" disabled={signingOut} onClick={() => setConfirmLogout(false)}>Cancel</Button>
+            <Button type="button" variant="destructive" disabled={signingOut} onClick={() => void handleSignOut()}>
+              <LogOut className="size-4" />{signingOut ? "Logging out…" : "Log out"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

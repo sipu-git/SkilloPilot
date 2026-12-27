@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { GraphQLError } from "graphql/error";
-import { prisma } from "../../../core/db/prisma.js";
-import { env } from "../../../core/config/env.js";
-import { ResumeStorage } from "../../../core/utils/resume.storage.js";
-import { loadAndChunkResume } from "../../rag-integration/load-chunking/pdf-ingestion.service.js";
-import { embedTexts } from "../../rag-integration/embeddings/genai-embedding.service.js";
-import { persistResumeChunks } from "../../rag-integration/embeddings/persist-resume-chunks.service.js";
+import { prisma } from "../../core/db/prisma.js";
+import { env } from "../../core/config/env.js";
+import { ResumeStorage } from "../../core/utils/resume.storage.js";
+import { loadAndChunkResume } from "../rag-integration/load-chunking/pdf-ingestion.service.js";
+import { embedTexts } from "../rag-integration/embeddings/genai-embedding.service.js";
+import { persistResumeChunks } from "../rag-integration/embeddings/persist-resume-chunks.service.js";
 
 const storage = new ResumeStorage();
 

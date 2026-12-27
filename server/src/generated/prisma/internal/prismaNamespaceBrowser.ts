@@ -53,6 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   AuthUser: 'AuthUser',
   CareerProfile: 'CareerProfile',
+  CareerConversation: 'CareerConversation',
+  CareerConversationMessage: 'CareerConversationMessage',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -98,6 +100,30 @@ export const CareerProfileScalarFieldEnum = {
 } as const
 
 export type CareerProfileScalarFieldEnum = (typeof CareerProfileScalarFieldEnum)[keyof typeof CareerProfileScalarFieldEnum]
+
+
+export const CareerConversationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  resumeId: 'resumeId',
+  title: 'title',
+  jobDescription: 'jobDescription',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerConversationScalarFieldEnum = (typeof CareerConversationScalarFieldEnum)[keyof typeof CareerConversationScalarFieldEnum]
+
+
+export const CareerConversationMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type CareerConversationMessageScalarFieldEnum = (typeof CareerConversationMessageScalarFieldEnum)[keyof typeof CareerConversationMessageScalarFieldEnum]
 
 
 export const ResumeChunkScalarFieldEnum = {

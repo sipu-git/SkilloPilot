@@ -20,6 +20,7 @@ export async function analyzeJobDescription(jobDescription: string): Promise<Job
     throw new Error("Job description must be 30,000 characters or fewer.");
   }
 
+  const modelStart = performance.now();
   const analysis = await structuredJobAnalysisModel.invoke([
     [
       "system",
@@ -35,6 +36,10 @@ export async function analyzeJobDescription(jobDescription: string): Promise<Job
     ],
     ["human", cleanDescription],
   ]);
+  console.info("ai_latency", {
+    stage: "job_description_analysis_model",
+    durationMs: Math.round(performance.now() - modelStart),
+  });
 
   const evidenceItems = [
     ...(analysis.roleTitle ? [analysis.roleTitle] : []),

@@ -29,5 +29,6 @@ export const AuthTypesDef = `
   type Mutation {
     signUp(input: SignUpInput!): AuthPayload!
     signIn(input: SignInInput!): AuthPayload!
+    signOut: Boolean!
   }
 `;

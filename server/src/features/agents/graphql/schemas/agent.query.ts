@@ -5,6 +5,7 @@ export const AgentTypesDef = `#graphql
     similarity: Float!
   }
 
+
   type ResumeAnswer {
     answer: String!
     sources: [ResumeSource!]!
@@ -55,14 +56,16 @@ export const AgentTypesDef = `#graphql
 
   extend type Query {
     askResumeQuestion(resumeId: ID, question: String!): ResumeAnswer!
-    compareResumeToJob(
-      resumeId: ID!
-      jobDescription: String!
-    ): JobResumeMatchResult!
   }
 
   extend type Mutation {
     createResumeUpload(input: CreateResumeUploadInput!): ResumeUploadTicket!
     completeResumeUpload(resumeId: ID!): UploadedResume!
+    compareResumeToJob(
+      conversationId: ID!
+      resumeId: ID!
+      jobDescription: String!
+      regenerate: Boolean
+    ): JobResumeMatchResult!
   }
 `;

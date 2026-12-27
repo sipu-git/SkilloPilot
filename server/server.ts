@@ -19,9 +19,21 @@ async function startServer(): Promise<void> {
 
   app.use("/graphql", expressMiddleware(apolloServer, {
     context: async ({ req, res }) => {
+      const abortController = new AbortController();
+      const abortIfDisconnected = () => {
+        if (!res.writableEnded) abortController.abort();
+      };
+      res.once("close", abortIfDisconnected);
+      res.once("finish", () => res.off("close", abortIfDisconnected));
       const token = req.cookies?.["skillpilot_session"];
+      const authStart = performance.now();
       let user = token ? await authService.getUserFromSession(token) : null;
-      return { prisma, req, res, user };
+      console.info("ai_latency", {
+        stage: "graphql_session_lookup",
+        durationMs: Math.round(performance.now() - authStart),
+        authenticated: Boolean(user),
+      });
+      return { prisma, req, res, user, signal: abortController.signal };
     }
   }),
   );

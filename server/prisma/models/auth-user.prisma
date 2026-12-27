@@ -8,8 +8,9 @@ model AuthUser {
     createdAt    DateTime @default(now()) @map("created_at")
     updatedAt    DateTime @updatedAt @map("updated_at")
 
-    careerProfile CareerProfile[]
-    resumes       Resume[]
+    careerProfile       CareerProfile[]
+    resumes             Resume[]
+    careerConversations CareerConversation[]
 
     @@map("auth_users")
 }

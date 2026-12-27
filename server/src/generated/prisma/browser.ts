@@ -28,6 +28,16 @@ export type AuthUser = Prisma.AuthUserModel
  */
 export type CareerProfile = Prisma.CareerProfileModel
 /**
+ * Model CareerConversation
+ * 
+ */
+export type CareerConversation = Prisma.CareerConversationModel
+/**
+ * Model CareerConversationMessage
+ * 
+ */
+export type CareerConversationMessage = Prisma.CareerConversationMessageModel
+/**
  * Model ResumeChunk
  * 
  */

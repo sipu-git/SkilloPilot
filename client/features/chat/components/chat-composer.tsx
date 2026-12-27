@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ChangeEvent, type FormEvent } from "react";
-import { ArrowUp, Briefcase, FileText, Paperclip, X } from "lucide-react";
+import { ArrowUp, Briefcase, FileText, Paperclip, Square, X } from "lucide-react";
 import type { AttachedResumeMeta } from "@/features/chat/chat-slice";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,6 +18,8 @@ interface ChatComposerProps {
   fileError: string | null;
   submitError: string | null;
   submitting: boolean;
+  generating: boolean;
+  onStopGeneration: () => void;
   onFileSelected: (file: File) => void;
   onRemoveResume: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
@@ -32,7 +34,7 @@ function formatFileSize(bytes: number): string {
 export function ChatComposer({
   draft, onDraftChange, jdDraft, onJdDraftChange, showJdPanel, onShowJdPanelChange,
   attachedResume, uploadStatus, fileError, submitError, submitting, onFileSelected,
-  onRemoveResume, onSubmit,
+  generating, onStopGeneration, onRemoveResume, onSubmit,
 }: ChatComposerProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -43,7 +45,7 @@ export function ChatComposer({
   }
 
   return (
-    <div className="sticky bottom-0 z-20 mx-auto w-full max-w-3xl shrink-0 bg-gradient-to-t from-background via-background/95 to-transparent pb-4 pt-3 sm:pb-6">
+    <div className="sticky bottom-0 z-20 mx-auto w-full max-w-3xl shrink-0 bg-transparent pb-4 pt-3 sm:pb-6">
       <form onSubmit={onSubmit} className="rounded-3xl border border-border bg-surface p-2.5 shadow-[0_8px_30px_rgba(18,32,56,0.07)] transition-colors focus-within:border-primary/45 sm:p-3">
         <input ref={fileInputRef} type="file" accept="application/pdf,.pdf" className="hidden" onChange={handleFileChange} aria-label="Upload resume PDF" />
         {attachedResume ? <div className="mb-2 flex flex-wrap items-center gap-2 px-1.5">
@@ -84,7 +86,11 @@ export function ChatComposer({
             <button type="button" onClick={() => fileInputRef.current?.click()} disabled={submitting} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted disabled:opacity-50 cursor-pointer" title="Upload a PDF resume"><Paperclip className="size-3.5 text-muted-foreground" /><span>{attachedResume ? "Replace resume" : "Upload resume"}</span></button>
             <button type="button" onClick={() => onShowJdPanelChange(!showJdPanel)} aria-pressed={showJdPanel} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors cursor-pointer", showJdPanel || jdDraft.trim() ? "border-primary/40 bg-accent text-accent-foreground" : "border-border bg-surface-subtle text-foreground hover:bg-surface-muted")}><Briefcase className="size-3.5" /><span className="hidden sm:inline">Job description</span><span className="sm:hidden">Job</span></button>
           </div>
-          <button type="submit" disabled={submitting || (!draft.trim() && !jdDraft.trim())} aria-label="Send message" className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"><ArrowUp className="size-4" /></button>
+          {generating ? (
+            <button type="button" onClick={onStopGeneration} aria-label="Stop generating response" title="Stop generating" className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-xs transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"><Square className="size-3.5 fill-current" /></button>
+          ) : (
+            <button type="submit" disabled={submitting || (!draft.trim() && !jdDraft.trim())} aria-label="Send message" className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"><ArrowUp className="size-4" /></button>
+          )}
         </div>
       </form>
       <p className="mt-2 text-center text-[11px] text-muted-foreground/80">Ask a general question anytime, or upload a resume for personalized answers and job comparisons.</p>

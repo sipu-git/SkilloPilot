@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronDown, Copy, FileText, Sparkles } from "lucide-react";
+import { Check, ChevronDown, Copy, FileText, RotateCcw, Sparkles } from "lucide-react";
 import type { ChatMessage } from "@/features/chat/chat-slice";
 import { cn } from "@/lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import ReactMarkDown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 function FriendlySources({ sources }: { sources: NonNullable<ChatMessage["sources"]> }) {
   const [open, setOpen] = useState(false);
@@ -29,7 +31,7 @@ function FriendlySources({ sources }: { sources: NonNullable<ChatMessage["source
   );
 }
 
-export function ChatMessageList({ messages, loading = false }: { messages: ChatMessage[]; loading?: boolean }) {
+export function ChatMessageList({ messages, loading = false, onRegenerate }: { messages: ChatMessage[]; loading?: boolean; onRegenerate?: () => void }) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   async function handleCopy(id: string, text: string) {
@@ -44,19 +46,71 @@ export function ChatMessageList({ messages, loading = false }: { messages: ChatM
 
   return (
     <div className="flex flex-1 flex-col gap-6 pb-6" role="log" aria-live="polite" aria-label="Conversation">
-      {messages.map((msg) => msg.role === "user" ? (
+      {messages.map((msg, index) => msg.role === "user" ? (
         <div key={msg.id} className="flex justify-end">
-          <div className="max-w-[88%] space-y-2 rounded-3xl rounded-tr-md bg-sidebar-active px-4 py-3 text-sm leading-relaxed text-sidebar-active-fg shadow-xs sm:max-w-[78%]">
+          <div className="flex max-w-[88%] flex-col items-end gap-1.5 sm:max-w-[78%]">
+          <div className="space-y-2 rounded-3xl rounded-tr-md bg-sidebar-active px-4 py-3 text-sm leading-relaxed text-sidebar-active-fg shadow-xs">
             {msg.attachedResumeName ? <div className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-medium text-white/90"><FileText className="size-3 shrink-0" /><span className="truncate">{msg.attachedResumeName}</span></div> : null}
             {msg.jobDescriptionPreview ? <div className="rounded-xl bg-white/10 px-3 py-2 text-xs leading-relaxed text-white/85"><p className="mb-0.5 flex items-center gap-1 font-medium text-white">Job description attached</p><p className="line-clamp-3">{msg.jobDescriptionPreview}</p></div> : null}
             <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+          </div>
+          {index === messages.length - 1 && onRegenerate ? <button type="button" onClick={onRegenerate} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"><RotateCcw className="size-3" />Retry response</button> : null}
           </div>
         </div>
       ) : (
         <div key={msg.id} className="flex items-start gap-3">
           <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-3.5" /></span>
           <div className="min-w-0 flex-1 space-y-1.5 pt-0.5">
-            {msg.content ? <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground">{msg.content}</p> : null}
+            {msg.content ? (
+              <div className="break-words text-[15px] leading-relaxed text-foreground">
+                <ReactMarkDown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    p: ({ children }) => (
+                      <p className="mb-2 last:mb-0">{children}</p>
+                    ),
+                    h1: ({ children }) => (
+                      <h2 className="mb-2 mt-4 text-base font-semibold">{children}</h2>
+                    ),
+                    h2: ({ children }) => (
+                      <h3 className="mb-2 mt-3 text-sm font-semibold">{children}</h3>
+                    ),
+                    h3: ({ children }) => (
+                      <h3 className="mb-2 mt-3 text-sm font-semibold">{children}</h3>
+                    ),
+                    ul: ({ children }) => (
+                      <ul className="mb-2 list-disc space-y-1 pl-5">{children}</ul>
+                    ),
+                    ol: ({ children }) => (
+                      <ol className="mb-2 list-decimal space-y-1 pl-5">{children}</ol>
+                    ),
+                    li: ({ children }) => <li>{children}</li>,
+                    strong: ({ children }) => (
+                      <strong className="font-semibold">{children}</strong>
+                    ),
+                    table: ({ children }) => (
+                      <div className="my-3 overflow-x-auto">
+                        <table className="w-full border-collapse text-left text-sm">
+                          {children}
+                        </table>
+                      </div>
+                    ),
+                    th: ({ children }) => (
+                      <th className="border border-border bg-surface-subtle px-3 py-2 font-semibold">
+                        {children}
+                      </th>
+                    ),
+                    td: ({ children }) => (
+                      <td className="border border-border px-3 py-2 align-top">
+                        {children}
+                      </td>
+                    ),
+                  }}
+                >
+                  {msg.content}
+                </ReactMarkDown>
+              </div>
+            ) : null}
             {msg.comparison?.length ? <div className="space-y-2">
               {msg.comparison.map((item) => (
                 <section key={item.requirementId} className="rounded-xl border border-border bg-surface-subtle p-3 text-sm">
@@ -74,11 +128,19 @@ export function ChatMessageList({ messages, loading = false }: { messages: ChatM
               <button type="button" onClick={() => void handleCopy(msg.id, msg.content)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer">
                 {copiedId === msg.id ? <><Check className="size-3 text-primary" />Copied</> : <><Copy className="size-3" />Copy</>}
               </button>
+              {index === messages.length - 1 && onRegenerate ? <button type="button" onClick={onRegenerate} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"><RotateCcw className="size-3" />Regenerate</button> : null}
             </div> : null}
+            {!msg.content && msg.comparison?.length && index === messages.length - 1 && onRegenerate ? <button type="button" onClick={onRegenerate} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"><RotateCcw className="size-3" />Regenerate</button> : null}
           </div>
         </div>
       ))}
-      {loading ? <div className="flex items-start gap-3" role="status"><span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-3.5" /></span><p className="pt-1 text-sm text-muted-foreground">Analyzing your resume…</p></div> : null}
+      {loading ?
+        <div className="flex items-start gap-3" role="status" aria-label="Generating response">
+          <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-3.5" /></span>
+          <div className="flex items-center gap-2 pt-1 text-sm text-muted-foreground">
+            <span className="shimmer font-medium" aria-label="Analyzing your resume">Analyzing your resume…</span>
+          </div>
+        </div> : null}
     </div>
   );
 }

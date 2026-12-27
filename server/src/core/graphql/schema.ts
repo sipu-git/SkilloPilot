@@ -3,14 +3,19 @@ import type { PrismaClient } from "../../generated/prisma/client.js";
 import { AuthTypesDef } from "../../features/auth/graphql/auth.query.js";
 import { authResolver } from "../../features/auth/graphql/auth.resolver.js";
 import { PublicUser } from "../../features/auth/auth.service.js";
-import { AgentTypesDef } from "../../features/agents/graphql/agent.query.js";
-import { agentResolver } from "../../features/agents/graphql/agent.resolver.js";
+import { AgentTypesDef } from "../../features/agents/graphql/schemas/agent.query.js";
+import { ConversationTypesDef } from "../../features/agents/graphql/schemas/conversation.query.js";
+import { QueryResolver } from "../../features/agents/graphql/resolvers/query.resolver.js";
+import { mutationResolver } from "../../features/agents/graphql/resolvers/mutation.resolver.js";
+import { DashboardTypesDef } from "../../features/dashboard/graphql/dashboard.query.js";
+import { DashboardResolver } from "../../features/dashboard/graphql/dashboard.resolver.js";
 
 export interface GraphQLContext {
   prisma: PrismaClient;
   req: Request;
   res: Response;
   user: PublicUser | null;
+  signal: AbortSignal;
 }
 
 const baseTypeDefs = `#graphql
@@ -30,16 +35,18 @@ const baseResolvers = {
   },
 };
 
-export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef];
+export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef, ConversationTypesDef, DashboardTypesDef];
 
 export const resolvers = {
   Query: {
     ...baseResolvers.Query,
     ...authResolver.Query,
-    ...agentResolver.Query,
+    ...QueryResolver.Query,
+    ...DashboardResolver.Query,
   },
   Mutation: {
     ...authResolver.Mutation,
-    ...agentResolver.Mutation,
+    ...mutationResolver.Mutation,
+    ...DashboardResolver.Mutation,
   },
 };

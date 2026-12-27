@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const ConversationMessageRole = {
+  USER: 'USER',
+  ASSISTANT: 'ASSISTANT'
+} as const
+
+export type ConversationMessageRole = (typeof ConversationMessageRole)[keyof typeof ConversationMessageRole]
+
+
 export const ResumeStatus = {
   UPLOAD_PENDING: 'UPLOAD_PENDING',
   PROCESSING: 'PROCESSING',

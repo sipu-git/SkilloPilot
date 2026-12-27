@@ -15,4 +15,7 @@ export const chatModel = new ChatGoogleGenerativeAI({
   model: modelName,
   temperature: 0,
   maxRetries: 2,
+  thinkingConfig: {
+    thinkingLevel: "LOW",
+  }
 });
