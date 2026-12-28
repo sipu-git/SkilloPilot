@@ -60,17 +60,19 @@ export function useChat() {
     dispatch(conversationMessagesLoadedAction(input));
   }, [dispatch]);
 
-  const setActiveAttachedResume = useCallback((file: AttachedResumeMeta | null) => {
+  const setActiveAttachedResume = useCallback((file: AttachedResumeMeta | null): string | null => {
     if (!activeThreadId) {
-      if (!file) return;
+      if (!file) return null;
+      const threadId = `chat-${nanoid()}`;
       dispatch(threadCreated({
-        id: `chat-${nanoid()}`,
+        id: threadId,
         title: file.name.replace(/\.pdf$/i, ""),
         resume: file,
       }));
-      return;
+      return threadId;
     }
     dispatch(resumeChanged({ threadId: activeThreadId, file }));
+    return activeThreadId;
   }, [activeThreadId, dispatch]);
 
   const setThreadJobDescription = useCallback((threadId: string, jobDescription: string) => {

@@ -38,8 +38,16 @@ export type CareerProfileMinAggregateOutputType = {
   id: string | null
   userId: string | null
   displayName: string | null
+  headline: string | null
+  professionalSummary: string | null
+  currentTitle: string | null
+  industry: string | null
   targetRole: string | null
   experienceYears: number | null
+  linkedinUrl: string | null
+  githubUrl: string | null
+  portfolioUrl: string | null
+  activeResumeId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,8 +56,16 @@ export type CareerProfileMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   displayName: string | null
+  headline: string | null
+  professionalSummary: string | null
+  currentTitle: string | null
+  industry: string | null
   targetRole: string | null
   experienceYears: number | null
+  linkedinUrl: string | null
+  githubUrl: string | null
+  portfolioUrl: string | null
+  activeResumeId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,8 +74,20 @@ export type CareerProfileCountAggregateOutputType = {
   id: number
   userId: number
   displayName: number
+  headline: number
+  professionalSummary: number
+  currentTitle: number
+  industry: number
   targetRole: number
   experienceYears: number
+  skills: number
+  preferredLocations: number
+  preferredWorkModes: number
+  employmentTypes: number
+  linkedinUrl: number
+  githubUrl: number
+  portfolioUrl: number
+  activeResumeId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,8 +106,16 @@ export type CareerProfileMinAggregateInputType = {
   id?: true
   userId?: true
   displayName?: true
+  headline?: true
+  professionalSummary?: true
+  currentTitle?: true
+  industry?: true
   targetRole?: true
   experienceYears?: true
+  linkedinUrl?: true
+  githubUrl?: true
+  portfolioUrl?: true
+  activeResumeId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,8 +124,16 @@ export type CareerProfileMaxAggregateInputType = {
   id?: true
   userId?: true
   displayName?: true
+  headline?: true
+  professionalSummary?: true
+  currentTitle?: true
+  industry?: true
   targetRole?: true
   experienceYears?: true
+  linkedinUrl?: true
+  githubUrl?: true
+  portfolioUrl?: true
+  activeResumeId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -98,8 +142,20 @@ export type CareerProfileCountAggregateInputType = {
   id?: true
   userId?: true
   displayName?: true
+  headline?: true
+  professionalSummary?: true
+  currentTitle?: true
+  industry?: true
   targetRole?: true
   experienceYears?: true
+  skills?: true
+  preferredLocations?: true
+  preferredWorkModes?: true
+  employmentTypes?: true
+  linkedinUrl?: true
+  githubUrl?: true
+  portfolioUrl?: true
+  activeResumeId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -195,8 +251,20 @@ export type CareerProfileGroupByOutputType = {
   id: string
   userId: string
   displayName: string | null
+  headline: string | null
+  professionalSummary: string | null
+  currentTitle: string | null
+  industry: string | null
   targetRole: string | null
   experienceYears: number | null
+  skills: string[]
+  preferredLocations: string[]
+  preferredWorkModes: string[]
+  employmentTypes: string[]
+  linkedinUrl: string | null
+  githubUrl: string | null
+  portfolioUrl: string | null
+  activeResumeId: string | null
   createdAt: Date
   updatedAt: Date
   _count: CareerProfileCountAggregateOutputType | null
@@ -228,44 +296,101 @@ export type CareerProfileWhereInput = {
   id?: Prisma.UuidFilter<"CareerProfile"> | string
   userId?: Prisma.UuidFilter<"CareerProfile"> | string
   displayName?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  professionalSummary?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  currentTitle?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  industry?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
   targetRole?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
   experienceYears?: Prisma.IntNullableFilter<"CareerProfile"> | number | null
+  skills?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredLocations?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredWorkModes?: Prisma.StringNullableListFilter<"CareerProfile">
+  employmentTypes?: Prisma.StringNullableListFilter<"CareerProfile">
+  linkedinUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  githubUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  portfolioUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  activeResumeId?: Prisma.UuidNullableFilter<"CareerProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
-  authUsers?: Prisma.XOR<Prisma.AuthUserScalarRelationFilter, Prisma.AuthUserWhereInput>
+  user?: Prisma.XOR<Prisma.AuthUserScalarRelationFilter, Prisma.AuthUserWhereInput>
+  activeResume?: Prisma.XOR<Prisma.ResumeNullableScalarRelationFilter, Prisma.ResumeWhereInput> | null
+  experiences?: Prisma.CareerExperienceListRelationFilter
+  education?: Prisma.CareerEducationListRelationFilter
 }
 
 export type CareerProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  professionalSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  industry?: Prisma.SortOrderInput | Prisma.SortOrder
   targetRole?: Prisma.SortOrderInput | Prisma.SortOrder
   experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  skills?: Prisma.SortOrder
+  preferredLocations?: Prisma.SortOrder
+  preferredWorkModes?: Prisma.SortOrder
+  employmentTypes?: Prisma.SortOrder
+  linkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  portfolioUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeResumeId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  authUsers?: Prisma.AuthUserOrderByWithRelationInput
+  user?: Prisma.AuthUserOrderByWithRelationInput
+  activeResume?: Prisma.ResumeOrderByWithRelationInput
+  experiences?: Prisma.CareerExperienceOrderByRelationAggregateInput
+  education?: Prisma.CareerEducationOrderByRelationAggregateInput
 }
 
 export type CareerProfileWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  activeResumeId?: string
   AND?: Prisma.CareerProfileWhereInput | Prisma.CareerProfileWhereInput[]
   OR?: Prisma.CareerProfileWhereInput[]
   NOT?: Prisma.CareerProfileWhereInput | Prisma.CareerProfileWhereInput[]
   displayName?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  professionalSummary?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  currentTitle?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  industry?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
   targetRole?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
   experienceYears?: Prisma.IntNullableFilter<"CareerProfile"> | number | null
+  skills?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredLocations?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredWorkModes?: Prisma.StringNullableListFilter<"CareerProfile">
+  employmentTypes?: Prisma.StringNullableListFilter<"CareerProfile">
+  linkedinUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  githubUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
+  portfolioUrl?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
-  authUsers?: Prisma.XOR<Prisma.AuthUserScalarRelationFilter, Prisma.AuthUserWhereInput>
-}, "id" | "userId">
+  user?: Prisma.XOR<Prisma.AuthUserScalarRelationFilter, Prisma.AuthUserWhereInput>
+  activeResume?: Prisma.XOR<Prisma.ResumeNullableScalarRelationFilter, Prisma.ResumeWhereInput> | null
+  experiences?: Prisma.CareerExperienceListRelationFilter
+  education?: Prisma.CareerEducationListRelationFilter
+}, "id" | "userId" | "activeResumeId">
 
 export type CareerProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  professionalSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  currentTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  industry?: Prisma.SortOrderInput | Prisma.SortOrder
   targetRole?: Prisma.SortOrderInput | Prisma.SortOrder
   experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  skills?: Prisma.SortOrder
+  preferredLocations?: Prisma.SortOrder
+  preferredWorkModes?: Prisma.SortOrder
+  employmentTypes?: Prisma.SortOrder
+  linkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  portfolioUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeResumeId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CareerProfileCountOrderByAggregateInput
@@ -282,8 +407,20 @@ export type CareerProfileScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"CareerProfile"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"CareerProfile"> | string
   displayName?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  headline?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  professionalSummary?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  currentTitle?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  industry?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
   targetRole?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
   experienceYears?: Prisma.IntNullableWithAggregatesFilter<"CareerProfile"> | number | null
+  skills?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredLocations?: Prisma.StringNullableListFilter<"CareerProfile">
+  preferredWorkModes?: Prisma.StringNullableListFilter<"CareerProfile">
+  employmentTypes?: Prisma.StringNullableListFilter<"CareerProfile">
+  linkedinUrl?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  githubUrl?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  portfolioUrl?: Prisma.StringNullableWithAggregatesFilter<"CareerProfile"> | string | null
+  activeResumeId?: Prisma.UuidNullableWithAggregatesFilter<"CareerProfile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CareerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CareerProfile"> | Date | string
 }
@@ -291,49 +428,117 @@ export type CareerProfileScalarWhereWithAggregatesInput = {
 export type CareerProfileCreateInput = {
   id?: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  authUsers: Prisma.AuthUserCreateNestedOneWithoutCareerProfileInput
+  user: Prisma.AuthUserCreateNestedOneWithoutCareerProfileInput
+  activeResume?: Prisma.ResumeCreateNestedOneWithoutActiveForCareerProfileInput
+  experiences?: Prisma.CareerExperienceCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationCreateNestedManyWithoutCareerProfileInput
 }
 
 export type CareerProfileUncheckedCreateInput = {
   id?: string
   userId: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  activeResumeId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  experiences?: Prisma.CareerExperienceUncheckedCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationUncheckedCreateNestedManyWithoutCareerProfileInput
 }
 
 export type CareerProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  authUsers?: Prisma.AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput
+  user?: Prisma.AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput
+  activeResume?: Prisma.ResumeUpdateOneWithoutActiveForCareerProfileNestedInput
+  experiences?: Prisma.CareerExperienceUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUpdateManyWithoutCareerProfileNestedInput
 }
 
 export type CareerProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeResumeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.CareerExperienceUncheckedUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUncheckedUpdateManyWithoutCareerProfileNestedInput
 }
 
 export type CareerProfileCreateManyInput = {
   id?: string
   userId: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  activeResumeId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -341,8 +546,19 @@ export type CareerProfileCreateManyInput = {
 export type CareerProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -351,28 +567,55 @@ export type CareerProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeResumeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CareerProfileListRelationFilter = {
-  every?: Prisma.CareerProfileWhereInput
-  some?: Prisma.CareerProfileWhereInput
-  none?: Prisma.CareerProfileWhereInput
+export type CareerProfileNullableScalarRelationFilter = {
+  is?: Prisma.CareerProfileWhereInput | null
+  isNot?: Prisma.CareerProfileWhereInput | null
 }
 
-export type CareerProfileOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type CareerProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  professionalSummary?: Prisma.SortOrder
+  currentTitle?: Prisma.SortOrder
+  industry?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
+  preferredLocations?: Prisma.SortOrder
+  preferredWorkModes?: Prisma.SortOrder
+  employmentTypes?: Prisma.SortOrder
+  linkedinUrl?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  portfolioUrl?: Prisma.SortOrder
+  activeResumeId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -385,8 +628,16 @@ export type CareerProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  professionalSummary?: Prisma.SortOrder
+  currentTitle?: Prisma.SortOrder
+  industry?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
+  linkedinUrl?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  portfolioUrl?: Prisma.SortOrder
+  activeResumeId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -395,8 +646,16 @@ export type CareerProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  professionalSummary?: Prisma.SortOrder
+  currentTitle?: Prisma.SortOrder
+  industry?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
+  linkedinUrl?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  portfolioUrl?: Prisma.SortOrder
+  activeResumeId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -405,46 +664,57 @@ export type CareerProfileSumOrderByAggregateInput = {
   experienceYears?: Prisma.SortOrder
 }
 
-export type CareerProfileCreateNestedManyWithoutAuthUsersInput = {
-  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput> | Prisma.CareerProfileCreateWithoutAuthUsersInput[] | Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput[]
-  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput | Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput[]
-  createMany?: Prisma.CareerProfileCreateManyAuthUsersInputEnvelope
-  connect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
+export type CareerProfileScalarRelationFilter = {
+  is?: Prisma.CareerProfileWhereInput
+  isNot?: Prisma.CareerProfileWhereInput
 }
 
-export type CareerProfileUncheckedCreateNestedManyWithoutAuthUsersInput = {
-  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput> | Prisma.CareerProfileCreateWithoutAuthUsersInput[] | Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput[]
-  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput | Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput[]
-  createMany?: Prisma.CareerProfileCreateManyAuthUsersInputEnvelope
-  connect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
+export type CareerProfileCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
 }
 
-export type CareerProfileUpdateManyWithoutAuthUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput> | Prisma.CareerProfileCreateWithoutAuthUsersInput[] | Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput[]
-  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput | Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput[]
-  upsert?: Prisma.CareerProfileUpsertWithWhereUniqueWithoutAuthUsersInput | Prisma.CareerProfileUpsertWithWhereUniqueWithoutAuthUsersInput[]
-  createMany?: Prisma.CareerProfileCreateManyAuthUsersInputEnvelope
-  set?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  disconnect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  delete?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  connect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  update?: Prisma.CareerProfileUpdateWithWhereUniqueWithoutAuthUsersInput | Prisma.CareerProfileUpdateWithWhereUniqueWithoutAuthUsersInput[]
-  updateMany?: Prisma.CareerProfileUpdateManyWithWhereWithoutAuthUsersInput | Prisma.CareerProfileUpdateManyWithWhereWithoutAuthUsersInput[]
-  deleteMany?: Prisma.CareerProfileScalarWhereInput | Prisma.CareerProfileScalarWhereInput[]
+export type CareerProfileUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
 }
 
-export type CareerProfileUncheckedUpdateManyWithoutAuthUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput> | Prisma.CareerProfileCreateWithoutAuthUsersInput[] | Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput[]
-  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput | Prisma.CareerProfileCreateOrConnectWithoutAuthUsersInput[]
-  upsert?: Prisma.CareerProfileUpsertWithWhereUniqueWithoutAuthUsersInput | Prisma.CareerProfileUpsertWithWhereUniqueWithoutAuthUsersInput[]
-  createMany?: Prisma.CareerProfileCreateManyAuthUsersInputEnvelope
-  set?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  disconnect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  delete?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  connect?: Prisma.CareerProfileWhereUniqueInput | Prisma.CareerProfileWhereUniqueInput[]
-  update?: Prisma.CareerProfileUpdateWithWhereUniqueWithoutAuthUsersInput | Prisma.CareerProfileUpdateWithWhereUniqueWithoutAuthUsersInput[]
-  updateMany?: Prisma.CareerProfileUpdateManyWithWhereWithoutAuthUsersInput | Prisma.CareerProfileUpdateManyWithWhereWithoutAuthUsersInput[]
-  deleteMany?: Prisma.CareerProfileScalarWhereInput | Prisma.CareerProfileScalarWhereInput[]
+export type CareerProfileUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.CareerProfileUpsertWithoutUserInput
+  disconnect?: Prisma.CareerProfileWhereInput | boolean
+  delete?: Prisma.CareerProfileWhereInput | boolean
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutUserInput, Prisma.CareerProfileUpdateWithoutUserInput>, Prisma.CareerProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type CareerProfileUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.CareerProfileUpsertWithoutUserInput
+  disconnect?: Prisma.CareerProfileWhereInput | boolean
+  delete?: Prisma.CareerProfileWhereInput | boolean
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutUserInput, Prisma.CareerProfileUpdateWithoutUserInput>, Prisma.CareerProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type CareerProfileCreateskillsInput = {
+  set: string[]
+}
+
+export type CareerProfileCreatepreferredLocationsInput = {
+  set: string[]
+}
+
+export type CareerProfileCreatepreferredWorkModesInput = {
+  set: string[]
+}
+
+export type CareerProfileCreateemploymentTypesInput = {
+  set: string[]
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -455,166 +725,698 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type CareerProfileCreateWithoutAuthUsersInput = {
+export type CareerProfileUpdateskillsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type CareerProfileUpdatepreferredLocationsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type CareerProfileUpdatepreferredWorkModesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type CareerProfileUpdateemploymentTypesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type CareerProfileCreateNestedOneWithoutExperiencesInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutExperiencesInput, Prisma.CareerProfileUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutExperiencesInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+}
+
+export type CareerProfileUpdateOneRequiredWithoutExperiencesNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutExperiencesInput, Prisma.CareerProfileUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutExperiencesInput
+  upsert?: Prisma.CareerProfileUpsertWithoutExperiencesInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutExperiencesInput, Prisma.CareerProfileUpdateWithoutExperiencesInput>, Prisma.CareerProfileUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type CareerProfileCreateNestedOneWithoutEducationInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutEducationInput, Prisma.CareerProfileUncheckedCreateWithoutEducationInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutEducationInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+}
+
+export type CareerProfileUpdateOneRequiredWithoutEducationNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutEducationInput, Prisma.CareerProfileUncheckedCreateWithoutEducationInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutEducationInput
+  upsert?: Prisma.CareerProfileUpsertWithoutEducationInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutEducationInput, Prisma.CareerProfileUpdateWithoutEducationInput>, Prisma.CareerProfileUncheckedUpdateWithoutEducationInput>
+}
+
+export type CareerProfileCreateNestedOneWithoutActiveResumeInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutActiveResumeInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+}
+
+export type CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutActiveResumeInput
+  connect?: Prisma.CareerProfileWhereUniqueInput
+}
+
+export type CareerProfileUpdateOneWithoutActiveResumeNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutActiveResumeInput
+  upsert?: Prisma.CareerProfileUpsertWithoutActiveResumeInput
+  disconnect?: Prisma.CareerProfileWhereInput | boolean
+  delete?: Prisma.CareerProfileWhereInput | boolean
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutActiveResumeInput, Prisma.CareerProfileUpdateWithoutActiveResumeInput>, Prisma.CareerProfileUncheckedUpdateWithoutActiveResumeInput>
+}
+
+export type CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput = {
+  create?: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+  connectOrCreate?: Prisma.CareerProfileCreateOrConnectWithoutActiveResumeInput
+  upsert?: Prisma.CareerProfileUpsertWithoutActiveResumeInput
+  disconnect?: Prisma.CareerProfileWhereInput | boolean
+  delete?: Prisma.CareerProfileWhereInput | boolean
+  connect?: Prisma.CareerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CareerProfileUpdateToOneWithWhereWithoutActiveResumeInput, Prisma.CareerProfileUpdateWithoutActiveResumeInput>, Prisma.CareerProfileUncheckedUpdateWithoutActiveResumeInput>
+}
+
+export type CareerProfileCreateWithoutUserInput = {
   id?: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  activeResume?: Prisma.ResumeCreateNestedOneWithoutActiveForCareerProfileInput
+  experiences?: Prisma.CareerExperienceCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationCreateNestedManyWithoutCareerProfileInput
 }
 
-export type CareerProfileUncheckedCreateWithoutAuthUsersInput = {
+export type CareerProfileUncheckedCreateWithoutUserInput = {
   id?: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  activeResumeId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  experiences?: Prisma.CareerExperienceUncheckedCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationUncheckedCreateNestedManyWithoutCareerProfileInput
 }
 
-export type CareerProfileCreateOrConnectWithoutAuthUsersInput = {
+export type CareerProfileCreateOrConnectWithoutUserInput = {
   where: Prisma.CareerProfileWhereUniqueInput
-  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput>
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
 }
 
-export type CareerProfileCreateManyAuthUsersInputEnvelope = {
-  data: Prisma.CareerProfileCreateManyAuthUsersInput | Prisma.CareerProfileCreateManyAuthUsersInput[]
-  skipDuplicates?: boolean
+export type CareerProfileUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.CareerProfileUpdateWithoutUserInput, Prisma.CareerProfileUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutUserInput, Prisma.CareerProfileUncheckedCreateWithoutUserInput>
+  where?: Prisma.CareerProfileWhereInput
 }
 
-export type CareerProfileUpsertWithWhereUniqueWithoutAuthUsersInput = {
-  where: Prisma.CareerProfileWhereUniqueInput
-  update: Prisma.XOR<Prisma.CareerProfileUpdateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedUpdateWithoutAuthUsersInput>
-  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedCreateWithoutAuthUsersInput>
+export type CareerProfileUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.CareerProfileWhereInput
+  data: Prisma.XOR<Prisma.CareerProfileUpdateWithoutUserInput, Prisma.CareerProfileUncheckedUpdateWithoutUserInput>
 }
 
-export type CareerProfileUpdateWithWhereUniqueWithoutAuthUsersInput = {
-  where: Prisma.CareerProfileWhereUniqueInput
-  data: Prisma.XOR<Prisma.CareerProfileUpdateWithoutAuthUsersInput, Prisma.CareerProfileUncheckedUpdateWithoutAuthUsersInput>
+export type CareerProfileUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeResume?: Prisma.ResumeUpdateOneWithoutActiveForCareerProfileNestedInput
+  experiences?: Prisma.CareerExperienceUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUpdateManyWithoutCareerProfileNestedInput
 }
 
-export type CareerProfileUpdateManyWithWhereWithoutAuthUsersInput = {
-  where: Prisma.CareerProfileScalarWhereInput
-  data: Prisma.XOR<Prisma.CareerProfileUpdateManyMutationInput, Prisma.CareerProfileUncheckedUpdateManyWithoutAuthUsersInput>
+export type CareerProfileUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeResumeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.CareerExperienceUncheckedUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUncheckedUpdateManyWithoutCareerProfileNestedInput
 }
 
-export type CareerProfileScalarWhereInput = {
-  AND?: Prisma.CareerProfileScalarWhereInput | Prisma.CareerProfileScalarWhereInput[]
-  OR?: Prisma.CareerProfileScalarWhereInput[]
-  NOT?: Prisma.CareerProfileScalarWhereInput | Prisma.CareerProfileScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CareerProfile"> | string
-  userId?: Prisma.UuidFilter<"CareerProfile"> | string
-  displayName?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
-  targetRole?: Prisma.StringNullableFilter<"CareerProfile"> | string | null
-  experienceYears?: Prisma.IntNullableFilter<"CareerProfile"> | number | null
-  createdAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"CareerProfile"> | Date | string
-}
-
-export type CareerProfileCreateManyAuthUsersInput = {
+export type CareerProfileCreateWithoutExperiencesInput = {
   id?: string
   displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
   targetRole?: string | null
   experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  user: Prisma.AuthUserCreateNestedOneWithoutCareerProfileInput
+  activeResume?: Prisma.ResumeCreateNestedOneWithoutActiveForCareerProfileInput
+  education?: Prisma.CareerEducationCreateNestedManyWithoutCareerProfileInput
 }
 
-export type CareerProfileUpdateWithoutAuthUsersInput = {
+export type CareerProfileUncheckedCreateWithoutExperiencesInput = {
+  id?: string
+  userId: string
+  displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
+  targetRole?: string | null
+  experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  activeResumeId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  education?: Prisma.CareerEducationUncheckedCreateNestedManyWithoutCareerProfileInput
+}
+
+export type CareerProfileCreateOrConnectWithoutExperiencesInput = {
+  where: Prisma.CareerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutExperiencesInput, Prisma.CareerProfileUncheckedCreateWithoutExperiencesInput>
+}
+
+export type CareerProfileUpsertWithoutExperiencesInput = {
+  update: Prisma.XOR<Prisma.CareerProfileUpdateWithoutExperiencesInput, Prisma.CareerProfileUncheckedUpdateWithoutExperiencesInput>
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutExperiencesInput, Prisma.CareerProfileUncheckedCreateWithoutExperiencesInput>
+  where?: Prisma.CareerProfileWhereInput
+}
+
+export type CareerProfileUpdateToOneWithWhereWithoutExperiencesInput = {
+  where?: Prisma.CareerProfileWhereInput
+  data: Prisma.XOR<Prisma.CareerProfileUpdateWithoutExperiencesInput, Prisma.CareerProfileUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type CareerProfileUpdateWithoutExperiencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput
+  activeResume?: Prisma.ResumeUpdateOneWithoutActiveForCareerProfileNestedInput
+  education?: Prisma.CareerEducationUpdateManyWithoutCareerProfileNestedInput
 }
 
-export type CareerProfileUncheckedUpdateWithoutAuthUsersInput = {
+export type CareerProfileUncheckedUpdateWithoutExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeResumeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  education?: Prisma.CareerEducationUncheckedUpdateManyWithoutCareerProfileNestedInput
+}
+
+export type CareerProfileCreateWithoutEducationInput = {
+  id?: string
+  displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
+  targetRole?: string | null
+  experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.AuthUserCreateNestedOneWithoutCareerProfileInput
+  activeResume?: Prisma.ResumeCreateNestedOneWithoutActiveForCareerProfileInput
+  experiences?: Prisma.CareerExperienceCreateNestedManyWithoutCareerProfileInput
+}
+
+export type CareerProfileUncheckedCreateWithoutEducationInput = {
+  id?: string
+  userId: string
+  displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
+  targetRole?: string | null
+  experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  activeResumeId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  experiences?: Prisma.CareerExperienceUncheckedCreateNestedManyWithoutCareerProfileInput
+}
+
+export type CareerProfileCreateOrConnectWithoutEducationInput = {
+  where: Prisma.CareerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutEducationInput, Prisma.CareerProfileUncheckedCreateWithoutEducationInput>
+}
+
+export type CareerProfileUpsertWithoutEducationInput = {
+  update: Prisma.XOR<Prisma.CareerProfileUpdateWithoutEducationInput, Prisma.CareerProfileUncheckedUpdateWithoutEducationInput>
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutEducationInput, Prisma.CareerProfileUncheckedCreateWithoutEducationInput>
+  where?: Prisma.CareerProfileWhereInput
+}
+
+export type CareerProfileUpdateToOneWithWhereWithoutEducationInput = {
+  where?: Prisma.CareerProfileWhereInput
+  data: Prisma.XOR<Prisma.CareerProfileUpdateWithoutEducationInput, Prisma.CareerProfileUncheckedUpdateWithoutEducationInput>
+}
+
+export type CareerProfileUpdateWithoutEducationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput
+  activeResume?: Prisma.ResumeUpdateOneWithoutActiveForCareerProfileNestedInput
+  experiences?: Prisma.CareerExperienceUpdateManyWithoutCareerProfileNestedInput
 }
 
-export type CareerProfileUncheckedUpdateManyWithoutAuthUsersInput = {
+export type CareerProfileUncheckedUpdateWithoutEducationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeResumeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.CareerExperienceUncheckedUpdateManyWithoutCareerProfileNestedInput
+}
+
+export type CareerProfileCreateWithoutActiveResumeInput = {
+  id?: string
+  displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
+  targetRole?: string | null
+  experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.AuthUserCreateNestedOneWithoutCareerProfileInput
+  experiences?: Prisma.CareerExperienceCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationCreateNestedManyWithoutCareerProfileInput
+}
+
+export type CareerProfileUncheckedCreateWithoutActiveResumeInput = {
+  id?: string
+  userId: string
+  displayName?: string | null
+  headline?: string | null
+  professionalSummary?: string | null
+  currentTitle?: string | null
+  industry?: string | null
+  targetRole?: string | null
+  experienceYears?: number | null
+  skills?: Prisma.CareerProfileCreateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileCreatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileCreatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileCreateemploymentTypesInput | string[]
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  portfolioUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  experiences?: Prisma.CareerExperienceUncheckedCreateNestedManyWithoutCareerProfileInput
+  education?: Prisma.CareerEducationUncheckedCreateNestedManyWithoutCareerProfileInput
+}
+
+export type CareerProfileCreateOrConnectWithoutActiveResumeInput = {
+  where: Prisma.CareerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+}
+
+export type CareerProfileUpsertWithoutActiveResumeInput = {
+  update: Prisma.XOR<Prisma.CareerProfileUpdateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedUpdateWithoutActiveResumeInput>
+  create: Prisma.XOR<Prisma.CareerProfileCreateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedCreateWithoutActiveResumeInput>
+  where?: Prisma.CareerProfileWhereInput
+}
+
+export type CareerProfileUpdateToOneWithWhereWithoutActiveResumeInput = {
+  where?: Prisma.CareerProfileWhereInput
+  data: Prisma.XOR<Prisma.CareerProfileUpdateWithoutActiveResumeInput, Prisma.CareerProfileUncheckedUpdateWithoutActiveResumeInput>
+}
+
+export type CareerProfileUpdateWithoutActiveResumeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.AuthUserUpdateOneRequiredWithoutCareerProfileNestedInput
+  experiences?: Prisma.CareerExperienceUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUpdateManyWithoutCareerProfileNestedInput
 }
 
+export type CareerProfileUncheckedUpdateWithoutActiveResumeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professionalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skills?: Prisma.CareerProfileUpdateskillsInput | string[]
+  preferredLocations?: Prisma.CareerProfileUpdatepreferredLocationsInput | string[]
+  preferredWorkModes?: Prisma.CareerProfileUpdatepreferredWorkModesInput | string[]
+  employmentTypes?: Prisma.CareerProfileUpdateemploymentTypesInput | string[]
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portfolioUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.CareerExperienceUncheckedUpdateManyWithoutCareerProfileNestedInput
+  education?: Prisma.CareerEducationUncheckedUpdateManyWithoutCareerProfileNestedInput
+}
+
+
+/**
+ * Count Type CareerProfileCountOutputType
+ */
+
+export type CareerProfileCountOutputType = {
+  experiences: number
+  education: number
+}
+
+export type CareerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  experiences?: boolean | CareerProfileCountOutputTypeCountExperiencesArgs
+  education?: boolean | CareerProfileCountOutputTypeCountEducationArgs
+}
+
+/**
+ * CareerProfileCountOutputType without action
+ */
+export type CareerProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CareerProfileCountOutputType
+   */
+  select?: Prisma.CareerProfileCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CareerProfileCountOutputType without action
+ */
+export type CareerProfileCountOutputTypeCountExperiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CareerExperienceWhereInput
+}
+
+/**
+ * CareerProfileCountOutputType without action
+ */
+export type CareerProfileCountOutputTypeCountEducationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CareerEducationWhereInput
+}
 
 
 export type CareerProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   displayName?: boolean
+  headline?: boolean
+  professionalSummary?: boolean
+  currentTitle?: boolean
+  industry?: boolean
   targetRole?: boolean
   experienceYears?: boolean
+  skills?: boolean
+  preferredLocations?: boolean
+  preferredWorkModes?: boolean
+  employmentTypes?: boolean
+  linkedinUrl?: boolean
+  githubUrl?: boolean
+  portfolioUrl?: boolean
+  activeResumeId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
+  experiences?: boolean | Prisma.CareerProfile$experiencesArgs<ExtArgs>
+  education?: boolean | Prisma.CareerProfile$educationArgs<ExtArgs>
+  _count?: boolean | Prisma.CareerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["careerProfile"]>
 
 export type CareerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   displayName?: boolean
+  headline?: boolean
+  professionalSummary?: boolean
+  currentTitle?: boolean
+  industry?: boolean
   targetRole?: boolean
   experienceYears?: boolean
+  skills?: boolean
+  preferredLocations?: boolean
+  preferredWorkModes?: boolean
+  employmentTypes?: boolean
+  linkedinUrl?: boolean
+  githubUrl?: boolean
+  portfolioUrl?: boolean
+  activeResumeId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
 }, ExtArgs["result"]["careerProfile"]>
 
 export type CareerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   displayName?: boolean
+  headline?: boolean
+  professionalSummary?: boolean
+  currentTitle?: boolean
+  industry?: boolean
   targetRole?: boolean
   experienceYears?: boolean
+  skills?: boolean
+  preferredLocations?: boolean
+  preferredWorkModes?: boolean
+  employmentTypes?: boolean
+  linkedinUrl?: boolean
+  githubUrl?: boolean
+  portfolioUrl?: boolean
+  activeResumeId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
 }, ExtArgs["result"]["careerProfile"]>
 
 export type CareerProfileSelectScalar = {
   id?: boolean
   userId?: boolean
   displayName?: boolean
+  headline?: boolean
+  professionalSummary?: boolean
+  currentTitle?: boolean
+  industry?: boolean
   targetRole?: boolean
   experienceYears?: boolean
+  skills?: boolean
+  preferredLocations?: boolean
+  preferredWorkModes?: boolean
+  employmentTypes?: boolean
+  linkedinUrl?: boolean
+  githubUrl?: boolean
+  portfolioUrl?: boolean
+  activeResumeId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CareerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "targetRole" | "experienceYears" | "createdAt" | "updatedAt", ExtArgs["result"]["careerProfile"]>
+export type CareerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "headline" | "professionalSummary" | "currentTitle" | "industry" | "targetRole" | "experienceYears" | "skills" | "preferredLocations" | "preferredWorkModes" | "employmentTypes" | "linkedinUrl" | "githubUrl" | "portfolioUrl" | "activeResumeId" | "createdAt" | "updatedAt", ExtArgs["result"]["careerProfile"]>
 export type CareerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
+  experiences?: boolean | Prisma.CareerProfile$experiencesArgs<ExtArgs>
+  education?: boolean | Prisma.CareerProfile$educationArgs<ExtArgs>
+  _count?: boolean | Prisma.CareerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CareerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
 }
 export type CareerProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  authUsers?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
+  activeResume?: boolean | Prisma.CareerProfile$activeResumeArgs<ExtArgs>
 }
 
 export type $CareerProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CareerProfile"
   objects: {
-    authUsers: Prisma.$AuthUserPayload<ExtArgs>
+    user: Prisma.$AuthUserPayload<ExtArgs>
+    activeResume: Prisma.$ResumePayload<ExtArgs> | null
+    experiences: Prisma.$CareerExperiencePayload<ExtArgs>[]
+    education: Prisma.$CareerEducationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     displayName: string | null
+    headline: string | null
+    professionalSummary: string | null
+    currentTitle: string | null
+    industry: string | null
     targetRole: string | null
     experienceYears: number | null
+    skills: string[]
+    preferredLocations: string[]
+    preferredWorkModes: string[]
+    employmentTypes: string[]
+    linkedinUrl: string | null
+    githubUrl: string | null
+    portfolioUrl: string | null
+    activeResumeId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["careerProfile"]>
@@ -1011,7 +1813,10 @@ readonly fields: CareerProfileFieldRefs;
  */
 export interface Prisma__CareerProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  authUsers<T extends Prisma.AuthUserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUserDefaultArgs<ExtArgs>>): Prisma.Prisma__AuthUserClient<runtime.Types.Result.GetResult<Prisma.$AuthUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.AuthUserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUserDefaultArgs<ExtArgs>>): Prisma.Prisma__AuthUserClient<runtime.Types.Result.GetResult<Prisma.$AuthUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  activeResume<T extends Prisma.CareerProfile$activeResumeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CareerProfile$activeResumeArgs<ExtArgs>>): Prisma.Prisma__ResumeClient<runtime.Types.Result.GetResult<Prisma.$ResumePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  experiences<T extends Prisma.CareerProfile$experiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CareerProfile$experiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CareerExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  education<T extends Prisma.CareerProfile$educationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CareerProfile$educationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CareerEducationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1044,8 +1849,20 @@ export interface CareerProfileFieldRefs {
   readonly id: Prisma.FieldRef<"CareerProfile", 'String'>
   readonly userId: Prisma.FieldRef<"CareerProfile", 'String'>
   readonly displayName: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly headline: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly professionalSummary: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly currentTitle: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly industry: Prisma.FieldRef<"CareerProfile", 'String'>
   readonly targetRole: Prisma.FieldRef<"CareerProfile", 'String'>
   readonly experienceYears: Prisma.FieldRef<"CareerProfile", 'Int'>
+  readonly skills: Prisma.FieldRef<"CareerProfile", 'String[]'>
+  readonly preferredLocations: Prisma.FieldRef<"CareerProfile", 'String[]'>
+  readonly preferredWorkModes: Prisma.FieldRef<"CareerProfile", 'String[]'>
+  readonly employmentTypes: Prisma.FieldRef<"CareerProfile", 'String[]'>
+  readonly linkedinUrl: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly githubUrl: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly portfolioUrl: Prisma.FieldRef<"CareerProfile", 'String'>
+  readonly activeResumeId: Prisma.FieldRef<"CareerProfile", 'String'>
   readonly createdAt: Prisma.FieldRef<"CareerProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CareerProfile", 'DateTime'>
 }
@@ -1446,6 +2263,73 @@ export type CareerProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many CareerProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * CareerProfile.activeResume
+ */
+export type CareerProfile$activeResumeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Resume
+   */
+  select?: Prisma.ResumeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Resume
+   */
+  omit?: Prisma.ResumeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResumeInclude<ExtArgs> | null
+  where?: Prisma.ResumeWhereInput
+}
+
+/**
+ * CareerProfile.experiences
+ */
+export type CareerProfile$experiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CareerExperience
+   */
+  select?: Prisma.CareerExperienceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CareerExperience
+   */
+  omit?: Prisma.CareerExperienceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CareerExperienceInclude<ExtArgs> | null
+  where?: Prisma.CareerExperienceWhereInput
+  orderBy?: Prisma.CareerExperienceOrderByWithRelationInput | Prisma.CareerExperienceOrderByWithRelationInput[]
+  cursor?: Prisma.CareerExperienceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CareerExperienceScalarFieldEnum | Prisma.CareerExperienceScalarFieldEnum[]
+}
+
+/**
+ * CareerProfile.education
+ */
+export type CareerProfile$educationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CareerEducation
+   */
+  select?: Prisma.CareerEducationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CareerEducation
+   */
+  omit?: Prisma.CareerEducationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CareerEducationInclude<ExtArgs> | null
+  where?: Prisma.CareerEducationWhereInput
+  orderBy?: Prisma.CareerEducationOrderByWithRelationInput | Prisma.CareerEducationOrderByWithRelationInput[]
+  cursor?: Prisma.CareerEducationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CareerEducationScalarFieldEnum | Prisma.CareerEducationScalarFieldEnum[]
 }
 
 /**

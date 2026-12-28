@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+  <title id="title">SkillPilot AI career profile and agent workspace concept</title>
+  <desc id="desc">Two application screens: a reviewed career profile setup and a chat workspace showing agent actions and job listings in a message.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f3f5"/><stop offset="1" stop-color="#f1ebf8"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#122038" flood-opacity=".08"/></filter>
+    <style>
+      .ui{font-family:Inter,Arial,sans-serif;fill:#14243e}.muted{fill:#718096}.tiny{font-size:11px}.small{font-size:13px}.body{font-size:14px}.heading{font-size:22px;font-weight:700}.label{font-size:12px;font-weight:600}.white{fill:#fff}.teal{fill:#16877e}.navy{fill:#122038}.line{stroke:#e4e7eb;stroke-width:1}.pill{font-size:11px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1440" height="920" fill="#f6f7f8"/>
+  <text x="40" y="42" class="ui" font-size="12" font-weight="700" letter-spacing="1.6" fill="#16877e">SKILLPILOT AI · PRODUCT CONCEPT</text>
+  <text x="40" y="76" class="ui" font-size="25" font-weight="700">One career profile. A set of focused agents.</text>
+  <text x="40" y="101" class="ui muted small">Profile setup first; every later task uses the approved profile and active resume.</text>
+
+  <!-- Profile onboarding screen -->
+  <g transform="translate(36 130)" filter="url(#shadow)">
+    <rect width="660" height="748" rx="20" fill="#fff" stroke="#e3e5e8"/>
+    <path d="M20 0h620a20 20 0 0 1 20 20v48H0V20A20 20 0 0 1 20 0" fill="#fff"/>
+    <rect x="22" y="17" width="32" height="32" rx="10" fill="#122038"/>
+    <path d="M38 24l8 5v9l-8 5-8-5v-9z" fill="none" stroke="#71d4c9" stroke-width="2"/>
+    <text x="66" y="39" class="ui" font-size="15" font-weight="700">SkillPilot</text>
+    <text x="515" y="38" class="ui muted tiny">Save and exit</text>
+    <line x1="0" y1="68" x2="660" y2="68" class="line"/>
+    <text x="32" y="104" class="ui muted tiny" font-weight="700">CAREER PROFILE · STEP 2 OF 3</text>
+    <text x="32" y="139" class="ui heading">Review your resume profile</text>
+    <text x="32" y="162" class="ui muted small">We extracted these details. Correct anything before saving.</text>
+    <rect x="32" y="184" width="596" height="62" rx="12" fill="#f8fafb" stroke="#e6e9ed"/>
+    <rect x="46" y="197" width="34" height="36" rx="8" fill="#e9f6f4"/>
+    <text x="57" y="220" class="ui teal" font-size="17" font-weight="700">PDF</text>
+    <text x="94" y="208" class="ui small" font-weight="600">modified-resume-dec-09.pdf</text>
+    <text x="94" y="227" class="ui muted tiny">1 page · parsed successfully · 4 evidence sections</text>
+    <text x="32" y="278" class="ui label">Target role</text>
+    <rect x="32" y="288" width="596" height="42" rx="9" fill="#fff" stroke="#d9dee5"/>
+    <text x="46" y="314" class="ui body">Full-Stack Developer</text>
+    <text x="32" y="360" class="ui label">Experience</text>
+    <rect x="32" y="370" width="180" height="42" rx="9" fill="#fff" stroke="#d9dee5"/>
+    <text x="46" y="396" class="ui body">2 years</text>
+    <text x="232" y="360" class="ui label">Preferred location</text>
+    <rect x="232" y="370" width="396" height="42" rx="9" fill="#fff" stroke="#d9dee5"/>
+    <text x="246" y="396" class="ui muted body">Add city or remote preference</text>
+    <text x="32" y="443" class="ui label">Skills found in resume</text>
+    <rect x="32" y="454" width="105" height="28" rx="14" fill="#eaf5f3"/><text x="47" y="472" class="ui teal pill">React · strong</text>
+    <rect x="145" y="454" width="99" height="28" rx="14" fill="#eaf5f3"/><text x="160" y="472" class="ui teal pill">Node.js · strong</text>
+    <rect x="252" y="454" width="103" height="28" rx="14" fill="#edf2fa"/><text x="267" y="472" class="ui pill">PostgreSQL</text>
+    <rect x="363" y="454" width="86" height="28" rx="14" fill="#edf2fa"/><text x="378" y="472" class="ui pill">TypeScript</text>
+    <rect x="32" y="492" width="121" height="28" rx="14" fill="#edf2fa"/><text x="47" y="510" class="ui pill">LangGraph</text>
+    <rect x="32" y="542" width="596" height="84" rx="12" fill="#f7fafc" stroke="#e6e9ed"/>
+    <text x="48" y="568" class="ui label">Evidence preview</text>
+    <text x="48" y="590" class="ui muted tiny">“Built and maintained production HRMS and CRM applications with Next.js,</text>
+    <text x="48" y="607" class="ui muted tiny">React, TypeScript, Node.js and PostgreSQL.”</text>
+    <text x="32" y="657" class="ui muted tiny">Your resume is private to your account. Review extracted details before saving.</text>
+    <rect x="424" y="678" width="204" height="42" rx="10" fill="#122038"/>
+    <text x="461" y="704" class="white small" font-weight="700">Approve profile</text>
+  </g>
+
+  <!-- Workspace screen -->
+  <g transform="translate(722 130)" filter="url(#shadow)">
+    <rect width="682" height="748" rx="20" fill="#fff" stroke="#e3e5e8"/>
+    <path d="M20 0h642a20 20 0 0 1 20 20v48H0V20A20 20 0 0 1 20 0" fill="#fff"/>
+    <rect x="18" y="18" width="34" height="34" rx="10" fill="#122038"/>
+    <path d="M35 25l8 5v9l-8 5-8-5v-9z" fill="none" stroke="#71d4c9" stroke-width="2"/>
+    <text x="62" y="40" class="ui" font-size="15" font-weight="700">SkillPilot</text>
+    <text x="529" y="39" class="ui muted tiny">Profile · Sipu Rana</text>
+    <line x1="0" y1="68" x2="682" y2="68" class="line"/>
+    <rect x="0" y="69" width="156" height="679" fill="#fbfbfc"/>
+    <line x1="156" y1="69" x2="156" y2="748" class="line"/>
+    <text x="18" y="100" class="ui muted tiny" font-weight="700">CAREER TOOLS</text>
+    <rect x="10" y="113" width="136" height="35" rx="9" fill="#eaf5f3"/>
+    <text x="24" y="136" class="ui teal small" font-weight="700">✦ Assistant</text>
+    <text x="24" y="174" class="ui muted small">Resume review</text>
+    <text x="24" y="207" class="ui muted small">Job matches</text>
+    <text x="24" y="240" class="ui muted small">Career roadmap</text>
+    <text x="24" y="273" class="ui muted small">Interview practice</text>
+    <line x1="17" y1="300" x2="139" y2="300" class="line"/>
+    <text x="18" y="325" class="ui muted tiny" font-weight="700">RECENT CHATS</text>
+    <text x="24" y="350" class="ui small">React role search</text>
+    <text x="24" y="377" class="ui small">Resume improvements</text>
+    <rect x="174" y="86" width="483" height="34" rx="17" fill="#f5f7f9" stroke="#e8ebef"/>
+    <text x="190" y="108" class="ui muted tiny">Using approved profile · Resume v1 · Full-Stack Developer</text>
+    <text x="180" y="155" class="ui" font-size="19" font-weight="700">What should we work on?</text>
+    <rect x="178" y="171" width="126" height="30" rx="15" fill="#eaf5f3"/><text x="191" y="190" class="ui teal pill">Find matching jobs</text>
+    <rect x="312" y="171" width="111" height="30" rx="15" fill="#f3f4f7"/><text x="326" y="190" class="ui pill">Improve resume</text>
+    <rect x="431" y="171" width="109" height="30" rx="15" fill="#f3f4f7"/><text x="445" y="190" class="ui pill">Build roadmap</text>
+    <rect x="548" y="171" width="106" height="30" rx="15" fill="#f3f4f7"/><text x="561" y="190" class="ui pill">Interview prep</text>
+    <rect x="357" y="225" width="298" height="57" rx="18" fill="#122038"/>
+    <text x="375" y="249" class="white small">Find recent roles based on my resume</text>
+    <text x="375" y="268" fill="#d4ddeb" class="tiny">Using the approved profile; no file re-upload needed</text>
+    <circle cx="181" cy="310" r="12" fill="#eaf5f3"/><text x="177" y="314" class="ui teal tiny">✦</text>
+    <text x="202" y="308" class="ui small" font-weight="600">I found roles from your profile and searched current listings.</text>
+    <text x="202" y="328" class="ui muted tiny">Showing listings; fit is estimated from resume evidence and available job details.</text>
+    <rect x="198" y="345" width="459" height="271" rx="14" fill="#fff" stroke="#e2e6eb"/>
+    <rect x="198" y="345" width="459" height="36" rx="14" fill="#f7f9fa"/>
+    <path d="M198 367v14h459v-14" fill="#f7f9fa"/>
+    <text x="212" y="369" class="ui muted tiny" font-weight="700">ROLE</text>
+    <text x="343" y="369" class="ui muted tiny" font-weight="700">COMPANY · LOCATION</text>
+    <text x="486" y="369" class="ui muted tiny" font-weight="700">FIT</text>
+    <text x="558" y="369" class="ui muted tiny" font-weight="700">LINK</text>
+    <line x1="198" y1="381" x2="657" y2="381" class="line"/>
+    <text x="212" y="405" class="ui small" font-weight="600">Full-Stack Developer</text>
+    <text x="343" y="405" class="ui tiny">Example SaaS · Bengaluru</text>
+    <rect x="486" y="390" width="49" height="22" rx="11" fill="#eaf5f3"/><text x="499" y="405" class="ui teal tiny" font-weight="700">86%</text>
+    <text x="558" y="405" class="ui teal tiny" font-weight="700">View job ↗</text>
+    <line x1="198" y1="421" x2="657" y2="421" class="line"/>
+    <text x="212" y="446" class="ui small" font-weight="600">Node.js Engineer</text>
+    <text x="343" y="446" class="ui tiny">Example Cloud · Remote</text>
+    <rect x="486" y="431" width="49" height="22" rx="11" fill="#edf2fa"/><text x="499" y="446" class="ui tiny" font-weight="700">78%</text>
+    <text x="558" y="446" class="ui teal tiny" font-weight="700">View job ↗</text>
+    <line x1="198" y1="462" x2="657" y2="462" class="line"/>
+    <text x="212" y="487" class="ui small" font-weight="600">React Developer</text>
+    <text x="343" y="487" class="ui tiny">Example Product · Remote</text>
+    <rect x="486" y="472" width="49" height="22" rx="11" fill="#edf2fa"/><text x="499" y="487" class="ui tiny" font-weight="700">73%</text>
+    <text x="558" y="487" class="ui teal tiny" font-weight="700">View job ↗</text>
+    <line x1="198" y1="503" x2="657" y2="503" class="line"/>
+    <text x="212" y="528" class="ui small" font-weight="600">AI Integration Engineer</text>
+    <text x="343" y="528" class="ui tiny">Example Systems · Pune</text>
+    <rect x="486" y="513" width="49" height="22" rx="11" fill="#fff3df"/><text x="499" y="528" class="ui tiny" font-weight="700">64%</text>
+    <text x="558" y="528" class="ui teal tiny" font-weight="700">View job ↗</text>
+    <line x1="198" y1="544" x2="657" y2="544" class="line"/>
+    <text x="212" y="569" class="ui small" font-weight="600">Backend Developer</text>
+    <text x="343" y="569" class="ui tiny">Example Finance · Hybrid</text>
+    <rect x="486" y="554" width="49" height="22" rx="11" fill="#fff3df"/><text x="499" y="569" class="ui tiny" font-weight="700">61%</text>
+    <text x="558" y="569" class="ui teal tiny" font-weight="700">View job ↗</text>
+    <text x="212" y="600" class="ui muted tiny">Jobs by Adzuna · Match is based on the visible listing snippet.</text>
+    <rect x="178" y="644" width="479" height="72" rx="16" fill="#fff" stroke="#e3e5e8"/>
+    <text x="196" y="674" class="ui muted small">Message SkillPilot…</text>
+    <rect x="192" y="688" width="89" height="21" rx="10" fill="#f4f6f7"/><text x="205" y="703" class="ui muted tiny">Resume v1</text>
+    <rect x="586" y="677" width="49" height="29" rx="14" fill="#9ccfc9"/><text x="605" y="697" class="white small" font-weight="700">↑</text>
+  </g>
+</svg>

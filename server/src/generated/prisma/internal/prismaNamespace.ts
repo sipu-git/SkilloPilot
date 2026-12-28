@@ -399,6 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   AuthUser: 'AuthUser',
   CareerProfile: 'CareerProfile',
+  CareerExperience: 'CareerExperience',
+  CareerEducation: 'CareerEducation',
   CareerConversation: 'CareerConversation',
   CareerConversationMessage: 'CareerConversationMessage',
   ResumeChunk: 'ResumeChunk',
@@ -418,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "authUser" | "careerProfile" | "careerConversation" | "careerConversationMessage" | "resumeChunk" | "resume"
+    modelProps: "authUser" | "careerProfile" | "careerExperience" | "careerEducation" | "careerConversation" | "careerConversationMessage" | "resumeChunk" | "resume"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -567,6 +569,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CareerProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CareerProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerExperience: {
+      payload: Prisma.$CareerExperiencePayload<ExtArgs>
+      fields: Prisma.CareerExperienceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerExperienceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerExperienceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        findFirst: {
+          args: Prisma.CareerExperienceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerExperienceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        findMany: {
+          args: Prisma.CareerExperienceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+        }
+        create: {
+          args: Prisma.CareerExperienceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        createMany: {
+          args: Prisma.CareerExperienceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerExperienceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+        }
+        delete: {
+          args: Prisma.CareerExperienceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        update: {
+          args: Prisma.CareerExperienceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerExperienceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerExperienceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerExperienceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerExperienceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerExperiencePayload>
+        }
+        aggregate: {
+          args: Prisma.CareerExperienceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerExperience>
+        }
+        groupBy: {
+          args: Prisma.CareerExperienceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerExperienceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerExperienceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerExperienceCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerEducation: {
+      payload: Prisma.$CareerEducationPayload<ExtArgs>
+      fields: Prisma.CareerEducationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerEducationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerEducationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerEducationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerEducationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        findMany: {
+          args: Prisma.CareerEducationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>[]
+        }
+        create: {
+          args: Prisma.CareerEducationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        createMany: {
+          args: Prisma.CareerEducationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerEducationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerEducationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        update: {
+          args: Prisma.CareerEducationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerEducationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerEducationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerEducationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerEducationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerEducationPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerEducationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerEducation>
+        }
+        groupBy: {
+          args: Prisma.CareerEducationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerEducationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerEducationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerEducationCountAggregateOutputType> | number
         }
       }
     }
@@ -923,13 +1073,60 @@ export const CareerProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   displayName: 'displayName',
+  headline: 'headline',
+  professionalSummary: 'professionalSummary',
+  currentTitle: 'currentTitle',
+  industry: 'industry',
   targetRole: 'targetRole',
   experienceYears: 'experienceYears',
+  skills: 'skills',
+  preferredLocations: 'preferredLocations',
+  preferredWorkModes: 'preferredWorkModes',
+  employmentTypes: 'employmentTypes',
+  linkedinUrl: 'linkedinUrl',
+  githubUrl: 'githubUrl',
+  portfolioUrl: 'portfolioUrl',
+  activeResumeId: 'activeResumeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CareerProfileScalarFieldEnum = (typeof CareerProfileScalarFieldEnum)[keyof typeof CareerProfileScalarFieldEnum]
+
+
+export const CareerExperienceScalarFieldEnum = {
+  id: 'id',
+  careerProfileId: 'careerProfileId',
+  companyName: 'companyName',
+  jobTitle: 'jobTitle',
+  location: 'location',
+  employmentType: 'employmentType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isCurrent: 'isCurrent',
+  description: 'description',
+  achievements: 'achievements',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerExperienceScalarFieldEnum = (typeof CareerExperienceScalarFieldEnum)[keyof typeof CareerExperienceScalarFieldEnum]
+
+
+export const CareerEducationScalarFieldEnum = {
+  id: 'id',
+  careerProfileId: 'careerProfileId',
+  institution: 'institution',
+  degree: 'degree',
+  fieldOfStudy: 'fieldOfStudy',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  grade: 'grade',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerEducationScalarFieldEnum = (typeof CareerEducationScalarFieldEnum)[keyof typeof CareerEducationScalarFieldEnum]
 
 
 export const CareerConversationScalarFieldEnum = {
@@ -1054,6 +1251,13 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1251,6 +1455,8 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   authUser?: Prisma.AuthUserOmit
   careerProfile?: Prisma.CareerProfileOmit
+  careerExperience?: Prisma.CareerExperienceOmit
+  careerEducation?: Prisma.CareerEducationOmit
   careerConversation?: Prisma.CareerConversationOmit
   careerConversationMessage?: Prisma.CareerConversationMessageOmit
   resumeChunk?: Prisma.ResumeChunkOmit

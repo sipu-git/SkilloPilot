@@ -57,6 +57,8 @@
   --popover-foreground: #122038;
   --primary: #0f766e;
   --primary-foreground: #f8fafc;
+  --profile-score-start: #8b5cf6;
+  --profile-score-end: #0f766e;
   --secondary: #ece7dc;
   --secondary-foreground: #1d2c47;
   --muted: #efeae0;
@@ -98,6 +100,8 @@
   --popover-foreground: #e9edf5;
   --primary: #14b8a6;
   --primary-foreground: #06211e;
+  --profile-score-start: #818cf8;
+  --profile-score-end: #2dd4bf;
   --secondary: #1e2d48;
   --secondary-foreground: #e2e8f0;
   --muted: #1b2942;

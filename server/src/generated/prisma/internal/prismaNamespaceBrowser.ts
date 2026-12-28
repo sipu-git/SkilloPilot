@@ -53,6 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   AuthUser: 'AuthUser',
   CareerProfile: 'CareerProfile',
+  CareerExperience: 'CareerExperience',
+  CareerEducation: 'CareerEducation',
   CareerConversation: 'CareerConversation',
   CareerConversationMessage: 'CareerConversationMessage',
   ResumeChunk: 'ResumeChunk',
@@ -93,13 +95,60 @@ export const CareerProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   displayName: 'displayName',
+  headline: 'headline',
+  professionalSummary: 'professionalSummary',
+  currentTitle: 'currentTitle',
+  industry: 'industry',
   targetRole: 'targetRole',
   experienceYears: 'experienceYears',
+  skills: 'skills',
+  preferredLocations: 'preferredLocations',
+  preferredWorkModes: 'preferredWorkModes',
+  employmentTypes: 'employmentTypes',
+  linkedinUrl: 'linkedinUrl',
+  githubUrl: 'githubUrl',
+  portfolioUrl: 'portfolioUrl',
+  activeResumeId: 'activeResumeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CareerProfileScalarFieldEnum = (typeof CareerProfileScalarFieldEnum)[keyof typeof CareerProfileScalarFieldEnum]
+
+
+export const CareerExperienceScalarFieldEnum = {
+  id: 'id',
+  careerProfileId: 'careerProfileId',
+  companyName: 'companyName',
+  jobTitle: 'jobTitle',
+  location: 'location',
+  employmentType: 'employmentType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isCurrent: 'isCurrent',
+  description: 'description',
+  achievements: 'achievements',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerExperienceScalarFieldEnum = (typeof CareerExperienceScalarFieldEnum)[keyof typeof CareerExperienceScalarFieldEnum]
+
+
+export const CareerEducationScalarFieldEnum = {
+  id: 'id',
+  careerProfileId: 'careerProfileId',
+  institution: 'institution',
+  degree: 'degree',
+  fieldOfStudy: 'fieldOfStudy',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  grade: 'grade',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerEducationScalarFieldEnum = (typeof CareerEducationScalarFieldEnum)[keyof typeof CareerEducationScalarFieldEnum]
 
 
 export const CareerConversationScalarFieldEnum = {

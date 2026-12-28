@@ -1,35 +1,39 @@
-import { GraphQLError } from "graphql/error";
 import type { GraphQLContext } from "../../../core/graphql/schema.js";
 import { requireUserId } from "../../agents/agent.util.js";
+import { readCareerProfile, updateCareerProfile, type UpdateCareerProfileInput } from "../career-profile.service.js";
+import { deleteCareerResume } from "../../job-analysis/delete-resume.service.js";
 
-interface UpdateCareerProfileInput {
-  displayName?: string | null;
-  targetRole?: string | null;
-  experienceYears?: number | null;
-}
-
-function cleanOptional(value: string | null | undefined, maxLength: number, label: string) {
-  if (value == null) return value;
-  const clean = value.trim();
-  if (clean.length > maxLength) {
-    throw new GraphQLError(`${label} must be ${maxLength} characters or fewer.`, {
-      extensions: { code: "BAD_USER_INPUT" },
-    });
-  }
-  return clean || null;
-}
+const emptyProfile = {
+  fullName: null,
+  displayName: null,
+  headline: null,
+  professionalSummary: null,
+  currentTitle: null,
+  industry: null,
+  targetRole: null,
+  experienceYears: null,
+  skills: [] as string[],
+  preferredLocations: [] as string[],
+  preferredWorkModes: [] as string[],
+  employmentTypes: [] as string[],
+  linkedinUrl: null,
+  githubUrl: null,
+  portfolioUrl: null,
+  activeResumeId: null,
+  activeResume: null,
+  experiences: [],
+  education: [],
+  updatedAt: null,
+};
 
 export const DashboardResolver = {
   Query: {
     dashboardSummary: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
       const userId = requireUserId(context);
-      const [user, profile, resumeCount, readyResumeCount, conversationCount, latestResume, recentConversations] =
+
+      const [profile, resumeCount, readyResumeCount, conversationCount, latestResume, recentConversations] =
         await Promise.all([
-          context.prisma.authUser.findUnique({
-            where: { id: userId },
-            select: { fullname: true },
-          }),
-          context.prisma.careerProfile.findUnique({ where: { userId } }),
+          readCareerProfile(context.prisma, userId),
           context.prisma.resume.count({ where: { userId } }),
           context.prisma.resume.count({ where: { userId, status: "READY" } }),
           context.prisma.careerConversation.count({ where: { userId } }),
@@ -47,12 +51,7 @@ export const DashboardResolver = {
         ]);
 
       return {
-        profile: {
-          fullName: user?.fullname ?? null,
-          displayName: profile?.displayName ?? null,
-          targetRole: profile?.targetRole ?? null,
-          experienceYears: profile?.experienceYears ?? null,
-        },
+        profile: profile ?? emptyProfile,
         resumeCount,
         readyResumeCount,
         conversationCount,
@@ -65,54 +64,44 @@ export const DashboardResolver = {
         })),
       };
     },
+
+    careerProfile: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
+      const userId = requireUserId(context);
+      return (await readCareerProfile(context.prisma, userId)) ?? emptyProfile;
+    },
+
+    careerResumes: async (_parent: unknown, _args: unknown, context: GraphQLContext) => {
+      const userId = requireUserId(context);
+      const [resumes, profile] = await Promise.all([
+        context.prisma.resume.findMany({
+          where: { userId },
+          orderBy: { createdAt: "desc" },
+          select: { id: true, originalName: true, status: true, fileSizeBytes: true, createdAt: true, updatedAt: true },
+        }),
+        context.prisma.careerProfile.findUnique({ where: { userId }, select: { activeResumeId: true } }),
+      ]);
+      return resumes.map((resume) => ({
+        ...resume,
+        createdAt: resume.createdAt.toISOString(),
+        updatedAt: resume.updatedAt.toISOString(),
+        isActive: profile?.activeResumeId === resume.id,
+      }));
+    },
   },
+
   Mutation: {
     updateCareerProfile: async (
       _parent: unknown,
       args: { input: UpdateCareerProfileInput },
-      context: GraphQLContext
+      context: GraphQLContext,
     ) => {
       const userId = requireUserId(context);
-      const { input } = args;
-      const displayName = cleanOptional(input.displayName, 120, "Display name");
-      const targetRole = cleanOptional(input.targetRole, 160, "Target role");
-      const experienceYears = input.experienceYears;
+      return updateCareerProfile(context.prisma, userId, args.input);
+    },
 
-      if (
-        experienceYears !== undefined &&
-        experienceYears !== null &&
-        (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 80)
-      ) {
-        throw new GraphQLError("Experience years must be a whole number from 0 to 80.", {
-          extensions: { code: "BAD_USER_INPUT" },
-        });
-      }
-
-      const update: UpdateCareerProfileInput = {};
-      if (displayName !== undefined) update.displayName = displayName;
-      if (targetRole !== undefined) update.targetRole = targetRole;
-      if (experienceYears !== undefined) update.experienceYears = experienceYears;
-
-      const profile = await context.prisma.careerProfile.upsert({
-        where: { userId },
-        create: {
-          userId,
-          displayName: displayName ?? null,
-          targetRole: targetRole ?? null,
-          experienceYears: experienceYears ?? null,
-        },
-        update,
-      });
-      const user = await context.prisma.authUser.findUnique({
-        where: { id: userId },
-        select: { fullname: true },
-      });
-      return {
-        fullName: user?.fullname ?? null,
-        displayName: profile.displayName,
-        targetRole: profile.targetRole,
-        experienceYears: profile.experienceYears,
-      };
+    deleteCareerResume: async (_parent: unknown, args: { resumeId: string }, context: GraphQLContext) => {
+      const userId = requireUserId(context);
+      return deleteCareerResume(context.prisma, userId, args.resumeId);
     },
   },
 };

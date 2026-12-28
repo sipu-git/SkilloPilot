@@ -150,7 +150,11 @@ function WorkspaceChrome({ children }: { children: ReactNode }) {
   const { activeThread } = useChat();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const headerTitle = pathname === "/settings" ? "Settings" : activeThread?.title || "New chat";
+  const headerTitle = pathname === "/profile"
+    ? "Career profile"
+    : pathname === "/settings"
+      ? "Settings"
+      : activeThread?.title || "New chat";
 
   return (
     <div className="flex h-dvh w-full max-w-full overflow-hidden">

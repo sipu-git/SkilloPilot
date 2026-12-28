@@ -1,6 +1,6 @@
 enum ResumeStatus {
-    UPLOAD_PENDING
-    PROCESSING
-    READY
-    FAILED
+  UPLOAD_PENDING
+  PROCESSING
+  READY
+  FAILED
 }

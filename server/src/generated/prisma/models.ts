@@ -10,6 +10,8 @@
  */
 export type * from './models/AuthUser.js'
 export type * from './models/CareerProfile.js'
+export type * from './models/CareerExperience.js'
+export type * from './models/CareerEducation.js'
 export type * from './models/CareerConversation.js'
 export type * from './models/CareerConversationMessage.js'
 export type * from './models/ResumeChunk.js'

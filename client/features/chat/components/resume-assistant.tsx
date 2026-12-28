@@ -182,7 +182,11 @@ export function ResumeAssistant() {
       if (!uploaded || uploaded.status !== "READY") throw new Error("Resume processing did not finish successfully.");
 
       setResumeId(uploaded.id);
-      setActiveAttachedResume({ resumeId: uploaded.id, name: uploaded.originalName, sizeBytes: uploaded.fileSizeBytes });
+      setActiveAttachedResume({
+        resumeId: uploaded.id,
+        name: uploaded.originalName,
+        sizeBytes: uploaded.fileSizeBytes,
+      });
       setUploadStatus(null);
     } catch (error) {
       const parsed = parseApolloError(error, "Resume upload failed.");

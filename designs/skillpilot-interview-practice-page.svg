@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">SkillPilot interview practice page</title>
+  <desc id="desc">Interview preparation workspace with role context, a question, answer area, and grounded coaching feedback.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f4f5"/><stop offset="1" stop-color="#f0eaf8"/></linearGradient>
+    <style>
+      .navy{fill:#14223d}.ink{fill:#17233b}.muted{fill:#68768d}.teal{fill:#087f7a}.line{stroke:#e4e7ec}.card{fill:#fff;stroke:#e4e7ec}.soft{fill:#f7f8fa}.small{font:13px Arial,sans-serif}.body{font:15px Arial,sans-serif}.title{font:bold 23px Arial,sans-serif}.bold{font-weight:bold}.white{fill:#fff}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <rect width="280" height="900" fill="#fff"/><path d="M280 0v900" stroke="#dedfe4"/>
+  <rect x="20" y="18" width="38" height="38" rx="12" class="navy"/><text x="33" y="43" class="white bold body">S</text><text x="70" y="43" class="ink bold body">SkillPilot</text>
+  <rect x="16" y="82" width="248" height="46" rx="13" class="navy"/><text x="34" y="111" class="white body bold">＋ New chat</text>
+  <text x="24" y="164" class="muted small">CAREER TOOLS</text>
+  <text x="30" y="205" class="muted body">▱  Assistant</text><text x="30" y="250" class="muted body">▤  Resume review</text><text x="30" y="295" class="muted body">⌕  Job matches</text><text x="30" y="340" class="muted body">✓  Career roadmap</text>
+  <rect x="14" y="362" width="250" height="42" rx="10" fill="#e8f5f4"/><text x="30" y="389" class="teal body bold">◉  Interview practice</text>
+  <rect x="0" y="820" width="280" height="80" fill="#fff" stroke="#e4e7ec"/><circle cx="42" cy="860" r="20" fill="#e3f3f1"/><text x="31" y="865" class="teal small bold">SR</text><text x="72" y="856" class="ink body bold">Sipu Rana</text><text x="72" y="877" class="muted small">Career profile · approved</text>
+
+  <rect x="280" width="1160" height="64" fill="#ffffffcc"/><text x="310" y="40" class="ink body bold">Interview practice</text><rect x="1350" y="15" width="56" height="34" rx="9" class="card"/><text x="1367" y="38" class="ink body">☾</text>
+  <text x="324" y="112" class="muted small bold">PRACTICE SESSION</text><text x="324" y="146" class="ink title">Full-Stack Developer · Backend focus</text><text x="324" y="172" class="muted body">Questions use your approved profile and the selected job description.</text>
+  <rect x="324" y="195" width="1080" height="66" rx="13" class="card"/><text x="348" y="221" class="muted small">SESSION CONTEXT</text><text x="348" y="245" class="ink body">Resume: modified-resume.pdf</text><text x="670" y="245" class="ink body">Job description: Full-Stack Engineer</text><text x="1112" y="245" class="teal small bold">Change context</text>
+  <rect x="324" y="283" width="700" height="264" rx="16" class="card"/><text x="352" y="318" class="muted small bold">QUESTION 2 OF 8</text><rect x="897" y="300" width="95" height="28" rx="14" fill="#e8f5f4"/><text x="917" y="319" class="teal small bold">Backend</text>
+  <text x="352" y="365" class="ink body bold">How would you design an API endpoint that updates a</text><text x="352" y="390" class="ink body bold">company record while preventing access across tenants?</text>
+  <text x="352" y="438" class="muted small">Take a moment to structure your answer. You can type or use voice input.</text>
+  <rect x="352" y="461" width="642" height="62" rx="10" class="soft" stroke="#e4e7ec"/><text x="372" y="488" class="muted body">Write your answer…</text><text x="372" y="510" class="muted small">Use a clear approach, trade-off, and example.</text>
+  <rect x="352" y="564" width="140" height="40" rx="10" class="navy"/><text x="378" y="590" class="white small bold">Submit answer</text><rect x="502" y="564" width="115" height="40" rx="10" class="card"/><text x="524" y="590" class="ink small">Show hint</text><text x="642" y="590" class="muted small">Skip question</text>
+
+  <rect x="1044" y="283" width="360" height="321" rx="16" class="card"/><text x="1070" y="319" class="ink body bold">Coach feedback</text><text x="1070" y="345" class="muted small">After you submit, feedback appears here.</text>
+  <rect x="1070" y="373" width="308" height="62" rx="10" fill="#f2f8f7"/><text x="1086" y="398" class="teal small bold">Grounded in your profile</text><text x="1086" y="419" class="muted small">Evidence-backed strengths and gaps</text>
+  <text x="1070" y="468" class="ink small bold">Feedback will cover</text><text x="1070" y="496" class="muted small">• Clarity and technical correctness</text><text x="1070" y="522" class="muted small">• What your resume supports</text><text x="1070" y="548" class="muted small">• One practical improvement</text><text x="1070" y="583" class="teal small bold">No invented work history</text>
+
+  <rect x="324" y="630" width="1080" height="170" rx="16" class="card"/><text x="350" y="667" class="ink body bold">Your preparation plan</text><text x="350" y="691" class="muted small">Progress is saved to this session. Continue whenever you’re ready.</text>
+  <rect x="350" y="714" width="294" height="58" rx="10" class="soft"/><circle cx="375" cy="743" r="12" fill="#d9f0e4"/><text x="371" y="747" class="teal small bold">✓</text><text x="398" y="740" class="ink small bold">Resume walkthrough</text><text x="398" y="758" class="muted small">Completed · 4 questions</text>
+  <rect x="658" y="714" width="294" height="58" rx="10" class="soft"/><circle cx="683" cy="743" r="12" fill="#e8f5f4"/><text x="679" y="747" class="teal small bold">2</text><text x="706" y="740" class="ink small bold">Backend fundamentals</text><text x="706" y="758" class="muted small">In progress · 2 of 4</text>
+  <rect x="966" y="714" width="412" height="58" rx="10" class="soft"/><circle cx="991" cy="743" r="12" fill="#f1edfa"/><text x="987" y="747" class="muted small bold">3</text><text x="1014" y="740" class="ink small bold">System design and collaboration</text><text x="1014" y="758" class="muted small">Up next · 4 questions</text>
+</svg>

@@ -144,7 +144,7 @@ export function AccountMenu({
 
           <div className="py-1">
             <Link
-              href="/settings#profile"
+              href="/profile"
               role="menuitem"
               onClick={() => {
                 setOpen(false);

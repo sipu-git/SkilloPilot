@@ -1,12 +1,67 @@
 model CareerProfile {
-    id              String   @id @default(uuid()) @db.Uuid
-    userId          String   @unique @map("user_id") @db.Uuid
-    displayName     String?  @map("display_name") @db.VarChar(120)
-    targetRole      String?  @map("target_role") @db.VarChar(160)
-    experienceYears Int?     @map("experience_years")
-    createdAt       DateTime @default(now()) @map("created_at")
-    updatedAt       DateTime @updatedAt @map("updated_at")
-    authUsers       AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @unique @map("user_id") @db.Uuid
+  displayName         String?  @map("display_name") @db.VarChar(120)
+  headline            String?  @db.VarChar(180)
+  professionalSummary String?  @map("professional_summary") @db.Text
+  currentTitle        String?  @map("current_title") @db.VarChar(160)
+  industry            String?  @db.VarChar(120)
+  targetRole          String?  @map("target_role") @db.VarChar(160)
+  experienceYears     Int?     @map("experience_years")
+  skills              String[] @default([])
+  preferredLocations  String[] @default([]) @map("preferred_locations")
+  preferredWorkModes  String[] @default([]) @map("preferred_work_modes")
+  employmentTypes     String[] @default([]) @map("employment_types")
+  linkedinUrl         String?  @map("linkedin_url") @db.VarChar(512)
+  githubUrl           String?  @map("github_url") @db.VarChar(512)
+  portfolioUrl        String?  @map("portfolio_url") @db.VarChar(512)
+  activeResumeId      String?  @unique @map("active_resume_id") @db.Uuid
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
 
-    @@map("career_profiles")
+  user         AuthUser           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeResume Resume?            @relation("ActiveCareerResume", fields: [activeResumeId], references: [id], onDelete: SetNull)
+  experiences  CareerExperience[]
+  education    CareerEducation[]
+
+  @@map("career_profiles")
+}
+
+model CareerExperience {
+  id              String    @id @default(uuid()) @db.Uuid
+  careerProfileId String    @map("career_profile_id") @db.Uuid
+  companyName     String    @map("company_name") @db.VarChar(160)
+  jobTitle        String    @map("job_title") @db.VarChar(160)
+  location        String?   @db.VarChar(120)
+  employmentType  String?   @map("employment_type") @db.VarChar(40)
+  startDate       DateTime? @map("start_date") @db.Date
+  endDate         DateTime? @map("end_date") @db.Date
+  isCurrent       Boolean   @default(false) @map("is_current")
+  description     String?   @db.Text
+  achievements    String[]  @default([])
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  careerProfile CareerProfile @relation(fields: [careerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([careerProfileId, startDate])
+  @@map("career_experiences")
+}
+
+model CareerEducation {
+  id              String    @id @default(uuid()) @db.Uuid
+  careerProfileId String    @map("career_profile_id") @db.Uuid
+  institution     String    @db.VarChar(180)
+  degree          String?   @db.VarChar(160)
+  fieldOfStudy    String?   @map("field_of_study") @db.VarChar(160)
+  startDate       DateTime? @map("start_date") @db.Date
+  endDate         DateTime? @map("end_date") @db.Date
+  grade           String?   @db.VarChar(80)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  careerProfile CareerProfile @relation(fields: [careerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([careerProfileId, endDate])
+  @@map("career_education")
 }
