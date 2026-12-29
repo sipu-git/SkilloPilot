@@ -4,13 +4,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client/react";
 import { useAuth } from "@/features/auth/use-auth";
 import { useChat } from "@/features/chat/use-chat";
-import { useResume } from "@/features/agents/use-resume";
 import {
   CAREER_CONVERSATION,
   COMPARE_RESUME_TO_JOB_MUTATION,
-  COMPLETE_RESUME_UPLOAD_MUTATION,
   CREATE_CAREER_CONVERSATION,
-  CREATE_RESUME_UPLOAD_MUTATION,
   MY_CAREER_CONVERSATIONS,
   SEND_CAREER_MESSAGE,
 } from "@/features/agents/agents.graphql";
@@ -19,21 +16,18 @@ import type {
   CareerConversationVariables,
   CompareResumeToJobData,
   CompareResumeToJobVariables,
-  CompleteResumeUploadData,
-  CompleteResumeUploadVariables,
   CreateCareerConversationData,
   CreateCareerConversationVariables,
-  CreateResumeUploadData,
-  CreateResumeUploadVariables,
   MyCareerConversationsData,
   SendCareerMessageData,
   SendCareerMessageVariables,
 } from "@/features/agents/agents.types";
 import { parseApolloError } from "@/lib/graphql-errors";
-import { assistantQuestionSchema, generalQuestionSchema, jobMatchSchema } from "@/lib/validation";
+import { generalQuestionSchema } from "@/lib/validation";
 import { ChatComposer } from "@/features/chat/components/chat-composer";
 import { ChatEmptyState } from "@/features/chat/components/chat-empty-state";
 import { ChatMessageList } from "@/features/chat/components/chat-message-list";
+import { buildConversationTitle } from "../utils/conversation.util";
 
 export function ResumeAssistant() {
   const { user } = useAuth();
@@ -41,20 +35,14 @@ export function ResumeAssistant() {
     activeThread,
     getOrCreateThread,
     setThreadJobDescription,
-    setActiveAttachedResume,
     addMessage,
     loadServerConversations,
     linkServerConversation,
     loadConversationMessages,
     updateMessage,
   } = useChat();
-  const { setResumeId, clearResumeId } = useResume();
 
   const [draft, setDraft] = useState("");
-  const [showJdPanel, setShowJdPanel] = useState(false);
-  const [jdDraft, setJdDraft] = useState("");
-  const [uploadStatus, setUploadStatus] = useState<string | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const generationControllerRef = useRef<AbortController | null>(null);
@@ -79,21 +67,11 @@ export function ResumeAssistant() {
     CompareResumeToJobData,
     CompareResumeToJobVariables
   >(COMPARE_RESUME_TO_JOB_MUTATION);
-  const [createResumeUpload, { loading: requestingUpload }] = useMutation<
-    CreateResumeUploadData,
-    CreateResumeUploadVariables
-  >(CREATE_RESUME_UPLOAD_MUTATION);
-  const [completeResumeUpload, { loading: completingUpload }] = useMutation<
-    CompleteResumeUploadData,
-    CompleteResumeUploadVariables
-  >(COMPLETE_RESUME_UPLOAD_MUTATION);
-
   const messages = activeThread?.messages ?? [];
   const currentResume = activeThread?.attachedResume ?? null;
   const currentResumeId = currentResume?.resumeId ?? null;
   const firstName = user?.fullName?.trim().split(/\s+/)[0];
   const submitting = sendingMessage || comparing || creatingConversation;
-  const uploading = requestingUpload || completingUpload || uploadStatus !== null;
 
   useEffect(() => {
     if (conversationsData) {
@@ -150,65 +128,8 @@ export function ResumeAssistant() {
     }
   }
 
-  async function handleFileSelected(file: File) {
-    setFileError(null);
-    setSubmitError(null);
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      setFileError("Choose a PDF file for your resume.");
-      return;
-    }
-
-    setUploadStatus("Preparing secure upload…");
-    let sendingToS3 = false;
-    try {
-      const ticketResult = await createResumeUpload({
-        variables: { input: { originalName: file.name, fileSizeBytes: file.size } },
-      });
-      const ticket = ticketResult.data?.createResumeUpload;
-      if (!ticket) throw new Error("The API did not return an upload ticket.");
-
-      setUploadStatus("Uploading PDF to secure storage…");
-      const formData = new FormData();
-      for (const field of ticket.fields) formData.append(field.name, field.value);
-      formData.append("file", new File([file], file.name, { type: "application/pdf" }));
-      sendingToS3 = true;
-      const uploadResponse = await fetch(ticket.uploadUrl, { method: "POST", body: formData });
-      sendingToS3 = false;
-      if (!uploadResponse.ok) throw new Error(`S3 upload failed (${uploadResponse.status}).`);
-
-      setUploadStatus("Reading and indexing resume…");
-      const completionResult = await completeResumeUpload({ variables: { resumeId: ticket.resumeId } });
-      const uploaded = completionResult.data?.completeResumeUpload;
-      if (!uploaded || uploaded.status !== "READY") throw new Error("Resume processing did not finish successfully.");
-
-      setResumeId(uploaded.id);
-      setActiveAttachedResume({
-        resumeId: uploaded.id,
-        name: uploaded.originalName,
-        sizeBytes: uploaded.fileSizeBytes,
-      });
-      setUploadStatus(null);
-    } catch (error) {
-      const parsed = parseApolloError(error, "Resume upload failed.");
-      setFileError(sendingToS3
-        ? "Could not reach S3. Check that the bucket allows uploads from this app origin."
-        : parsed.isUnauthenticated
-          ? "Your sign-in session expired. Sign in again, then retry the upload."
-          : parsed.message);
-      setUploadStatus(null);
-    }
-  }
-
-  function removeAttachedFile() {
-    setActiveAttachedResume(null);
-    clearResumeId();
-    setFileError(null);
-    setUploadStatus(null);
-  }
-
-  function handleStarterClick(prompt: string, openJd: boolean) {
+  function handleStarterClick(prompt: string) {
     setDraft(prompt);
-    if (openJd) setShowJdPanel(true);
   }
 
   function stopGeneration() {
@@ -238,11 +159,10 @@ export function ResumeAssistant() {
     setSubmitError(null);
     try {
       if (activeThread.jobDescription.trim()) {
-        if (!currentResumeId) throw new Error("Attach a ready resume before regenerating this job comparison.");
         const result = await compareResumeToJob({
           variables: {
             conversationId,
-            resumeId: currentResumeId,
+            ...(currentResumeId ? { resumeId: currentResumeId } : {}),
             jobDescription: activeThread.jobDescription,
             regenerate: true,
           },
@@ -278,35 +198,17 @@ export function ResumeAssistant() {
     setSubmitError(null);
 
     const question = draft.trim();
-    const jobDescription = jdDraft.trim();
-    if (jobDescription) {
-      if (!currentResumeId) {
-        setSubmitError("Upload a resume to compare it with a job description. You can still ask general questions without one.");
-        return;
-      }
-      const parsed = jobMatchSchema.safeParse({ resumeId: currentResumeId, jobDescription });
-      if (!parsed.success) {
-        setSubmitError(parsed.error.issues[0]?.message ?? "Check the job description and try again.");
-        return;
-      }
-    } else if (currentResumeId) {
-      const parsed = assistantQuestionSchema.safeParse({ resumeId: currentResumeId, question });
-      if (!parsed.success) {
-        setSubmitError(parsed.error.issues[0]?.message ?? "Enter a question and try again.");
-        return;
-      }
-    } else {
-      const parsed = generalQuestionSchema.safeParse({ question });
-      if (!parsed.success) {
-        setSubmitError(parsed.error.issues[0]?.message ?? "Enter a question and try again.");
-        return;
-      }
+    const parsed = generalQuestionSchema.safeParse({ question });
+    if (!parsed.success) {
+      setSubmitError(parsed.error.issues[0]?.message ?? "Enter a message and try again.");
+      return;
     }
 
-    const userContent = question || "Compare my resume with this job description.";
-    const threadId = getOrCreateThread(userContent);
+    const userContent = question;
+    const conversationTitle = buildConversationTitle(userContent);
+    const threadId = getOrCreateThread(conversationTitle);
     const existingThread = activeThread?.id === threadId ? activeThread : null;
-    const threadJobDescription = jobDescription || existingThread?.jobDescription || null;
+
     const controller = new AbortController();
     generationControllerRef.current = controller;
 
@@ -317,8 +219,8 @@ export function ResumeAssistant() {
           variables: {
             input: {
               resumeId: currentResumeId,
-              jobDescription: threadJobDescription,
-              title: userContent,
+              jobDescription: existingThread?.jobDescription || null,
+              title: conversationTitle,
             },
           },
           context: { fetchOptions: { signal: controller.signal } },
@@ -328,45 +230,19 @@ export function ResumeAssistant() {
         linkServerConversation(threadId, conversationId);
       }
 
-      if (jobDescription) setThreadJobDescription(threadId, jobDescription);
-      const jdPreview = jobDescription
-        ? jobDescription.length > 160 ? `${jobDescription.slice(0, 157).trimEnd()}…` : jobDescription
-        : undefined;
-
       addMessage(threadId, {
         role: "user",
         content: userContent,
         attachedResumeName: currentResume?.name,
-        jobDescriptionPreview: jdPreview,
       });
       setDraft("");
-      setJdDraft("");
-      setShowJdPanel(false);
-
-      if (jobDescription) {
-        const resumeId = currentResume?.resumeId;
-        if (!resumeId) throw new Error("Upload a resume to compare it with this job description.");
-
-        const result = await compareResumeToJob({
-          variables: { conversationId, resumeId, jobDescription },
-          context: { fetchOptions: { signal: controller.signal } },
-        });
-        const comparison = result.data?.compareResumeToJob.comparison;
-        if (!comparison) throw new Error("The API returned no comparison result.");
-        addMessage(threadId, {
-          role: "assistant",
-          content: comparison.length ? "" : "No comparison results were returned.",
-          comparison,
-        });
-      } else {
-        const result = await sendCareerMessage({
-          variables: { input: { conversationId, question, resumeId: currentResumeId } },
-          context: { fetchOptions: { signal: controller.signal } },
-        });
-        const answer = result.data?.sendCareerMessage;
-        if (!answer) throw new Error("The API returned no answer.");
-        addMessage(threadId, { role: "assistant", content: answer.answer, sources: answer.sources });
-      }
+      const result = await sendCareerMessage({
+        variables: { input: { conversationId, question, resumeId: currentResumeId } },
+        context: { fetchOptions: { signal: controller.signal } },
+      });
+      const answer = result.data?.sendCareerMessage;
+      if (!answer) throw new Error("The API returned no answer.");
+      addMessage(threadId, { role: "assistant", content: answer.answer, sources: answer.sources });
     } catch (error) {
       if (!controller.signal.aborted) {
         setSubmitError(parseApolloError(error, "The career assistant request failed.").message);
@@ -406,19 +282,10 @@ export function ResumeAssistant() {
       <ChatComposer
         draft={draft}
         onDraftChange={setDraft}
-        jdDraft={jdDraft}
-        onJdDraftChange={setJdDraft}
-        showJdPanel={showJdPanel}
-        onShowJdPanelChange={setShowJdPanel}
-        attachedResume={currentResume}
-        uploadStatus={uploadStatus}
-        fileError={fileError}
         submitError={submitError}
-        submitting={submitting || uploading || loadingHistory}
+        submitting={submitting || loadingHistory}
         generating={submitting}
         onStopGeneration={stopGeneration}
-        onFileSelected={(file) => void handleFileSelected(file)}
-        onRemoveResume={removeAttachedFile}
         onSubmit={(submitEvent) => void handleSubmit(submitEvent)}
       />
     </div>

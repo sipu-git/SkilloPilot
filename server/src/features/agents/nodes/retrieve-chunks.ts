@@ -37,8 +37,11 @@ export const retrieveChunks = async (state: typeof CareerAssistantState.State) =
         .map((turn) => `${turn.role}: ${turn.content}`)
         .join("\n");
 
+    const boundedQuestion = question.length <= 1_800
+        ? question
+        : `${question.slice(0, 1_300)}\n\n${question.slice(-500)}`;
     const retrievalQuery = [
-        question,
+        boundedQuestion,
         recentContext,
         state.jobDescription ? `Job description:\n${state.jobDescription}` : "",
     ].filter(Boolean).join("\n\n");

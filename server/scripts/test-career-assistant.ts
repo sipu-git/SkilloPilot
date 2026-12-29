@@ -1,5 +1,5 @@
 import { prisma } from "../src/core/db/prisma.js";
-import { careerAssistantGraph } from "../src/features/agents/assistant.graph.js";
+import { careerAssistantGraph } from "../src/features/agents/graphs/assistant.graph.js";
 
 const [resumeId, userId, ...questionParts] = process.argv.slice(2);
 const question = questionParts.join(" ").trim();

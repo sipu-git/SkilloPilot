@@ -51,7 +51,7 @@ export interface CompareResumeToJobData {
 
 export interface CompareResumeToJobVariables {
   conversationId: string;
-  resumeId: string;
+  resumeId?: string | null;
   jobDescription: string;
   regenerate?: boolean;
 }

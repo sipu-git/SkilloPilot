@@ -1,5 +1,6 @@
 import { Annotation } from "@langchain/langgraph";
 import type { RetrievedResumeChunk } from "../../rag-integration/retrieval/resume-retrieval.service.js";
+import type { CareerProfileContext } from "../career-context.service.js";
 
 export type ConversationTurn = {
     role: "USER" | "ASSISTANT";
@@ -14,6 +15,10 @@ export const CareerAssistantState = Annotation.Root({
     userId: Annotation<string>,
     question: Annotation<string>,
     jobDescription: Annotation<string | null>({
+        value: (_current, update) => update,
+        default: () => null,
+    }),
+    careerProfile: Annotation<CareerProfileContext | null>({
         value: (_current, update) => update,
         default: () => null,
     }),

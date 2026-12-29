@@ -14,7 +14,7 @@ export const ASK_RESUME_QUESTION_QUERY = gql`
 `;
 
 export const COMPARE_RESUME_TO_JOB_MUTATION = gql`
-  mutation CompareResumeToJob($conversationId: ID!, $resumeId: ID!, $jobDescription: String!, $regenerate: Boolean) {
+  mutation CompareResumeToJob($conversationId: ID!, $resumeId: ID, $jobDescription: String!, $regenerate: Boolean) {
     compareResumeToJob(conversationId: $conversationId, resumeId: $resumeId, jobDescription: $jobDescription, regenerate: $regenerate) {
       comparison {
         requirementId

@@ -63,7 +63,7 @@ export const AgentTypesDef = `#graphql
     completeResumeUpload(resumeId: ID!): UploadedResume!
     compareResumeToJob(
       conversationId: ID!
-      resumeId: ID!
+      resumeId: ID
       jobDescription: String!
       regenerate: Boolean
     ): JobResumeMatchResult!

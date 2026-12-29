@@ -1,5 +1,6 @@
 import { Annotation } from "@langchain/langgraph";
 import { JobAnalysis } from "../../job-analysis/job-analysis.schema.js";
+import type { CareerProfileContext } from "../career-context.service.js";
 
 export type ResumeEvidenceChunk = {
   id: string;
@@ -39,6 +40,11 @@ export const JobResumeMatchState = Annotation.Root({
   resumeId: Annotation<string>,
 
   jobDescription: Annotation<string>,
+
+  careerProfile: Annotation<CareerProfileContext | null>({
+    value: (_current, update) => update,
+    default: () => null,
+  }),
 
   jobAnalysis: Annotation<JobAnalysis | null>({
     reducer: (_current, update) => update,

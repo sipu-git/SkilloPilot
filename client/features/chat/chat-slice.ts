@@ -5,6 +5,7 @@ import type {
   RequirementMatch,
   ResumeSource,
 } from "@/features/agents/agents.types";
+import { buildConversationTitle } from "./utils/conversation.util";
 
 export interface AttachedResumeMeta {
   resumeId: string;
@@ -46,11 +47,6 @@ interface ChatState {
 
 const initialState: ChatState = { threads: [], activeThreadId: null };
 
-function deriveTitle(text: string): string {
-  const cleaned = text.trim().replace(/\s+/g, " ");
-  if (!cleaned) return "New chat";
-  return cleaned.length > 42 ? `${cleaned.slice(0, 42).trimEnd()}…` : cleaned;
-}
 
 const chatSlice = createSlice({
   name: "chat",
@@ -99,7 +95,7 @@ const chatSlice = createSlice({
           return {
             ...existing,
             serverConversationId: summary.id,
-            title: summary.title,
+            title: buildConversationTitle(summary.title),
             updatedAt: new Date(summary.updatedAt).getTime(),
             attachedResume,
           };
@@ -108,7 +104,7 @@ const chatSlice = createSlice({
         return {
           id: summary.id,
           serverConversationId: summary.id,
-          title: summary.title,
+          title: buildConversationTitle(summary.title),
           updatedAt: new Date(summary.updatedAt).getTime(),
           attachedResume,
           jobDescription: "",
@@ -182,7 +178,7 @@ const chatSlice = createSlice({
       if (!thread) return;
       const { message } = action.payload;
       const firstUserMessage = message.role === "user" && !thread.messages.some((item) => item.role === "user");
-      if (firstUserMessage) thread.title = deriveTitle(message.content);
+      if (firstUserMessage) thread.title = buildConversationTitle(message.content);
       thread.updatedAt = message.createdAt;
       thread.messages.push(message);
     },

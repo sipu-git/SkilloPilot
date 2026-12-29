@@ -67,41 +67,44 @@ export function ChatMessageList({ messages, loading = false, onRegenerate }: { m
                   remarkPlugins={[remarkGfm]}
                   components={{
                     p: ({ children }) => (
-                      <p className="mb-2 last:mb-0">{children}</p>
+                      <p className="mb-3 leading-7 last:mb-0">{children}</p>
                     ),
                     h1: ({ children }) => (
-                      <h2 className="mb-2 mt-4 text-base font-semibold">{children}</h2>
+                      <h2 className="mb-2 mt-5 text-lg font-semibold tracking-tight text-foreground">{children}</h2>
                     ),
                     h2: ({ children }) => (
-                      <h3 className="mb-2 mt-3 text-sm font-semibold">{children}</h3>
+                      <h3 className="mb-2 mt-5 text-base font-semibold tracking-tight text-foreground">{children}</h3>
                     ),
                     h3: ({ children }) => (
-                      <h3 className="mb-2 mt-3 text-sm font-semibold">{children}</h3>
+                      <h4 className="mb-1.5 mt-4 text-sm font-semibold text-foreground">{children}</h4>
                     ),
                     ul: ({ children }) => (
-                      <ul className="mb-2 list-disc space-y-1 pl-5">{children}</ul>
+                      <ul className="mb-3 list-disc space-y-1.5 pl-6 marker:text-primary">{children}</ul>
                     ),
                     ol: ({ children }) => (
-                      <ol className="mb-2 list-decimal space-y-1 pl-5">{children}</ol>
+                      <ol className="mb-3 list-decimal space-y-1.5 pl-6 marker:font-semibold marker:text-primary">{children}</ol>
                     ),
-                    li: ({ children }) => <li>{children}</li>,
+                    li: ({ children }) => <li className="pl-1 leading-7">{children}</li>,
                     strong: ({ children }) => (
-                      <strong className="font-semibold">{children}</strong>
+                      <strong className="font-semibold text-foreground">{children}</strong>
+                    ),
+                    blockquote: ({ children }) => (
+                      <blockquote className="my-3 border-l-2 border-primary/50 pl-4 text-muted-foreground">{children}</blockquote>
                     ),
                     table: ({ children }) => (
-                      <div className="my-3 overflow-x-auto">
-                        <table className="w-full border-collapse text-left text-sm">
+                      <div className="my-4 overflow-x-auto rounded-xl border border-border">
+                        <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                           {children}
                         </table>
                       </div>
                     ),
                     th: ({ children }) => (
-                      <th className="border border-border bg-surface-subtle px-3 py-2 font-semibold">
+                      <th className="border-b border-border bg-surface-subtle px-3 py-2.5 font-semibold text-foreground">
                         {children}
                       </th>
                     ),
                     td: ({ children }) => (
-                      <td className="border border-border px-3 py-2 align-top">
+                      <td className="border-b border-border px-3 py-2.5 align-top leading-6 last:border-b-0">
                         {children}
                       </td>
                     ),

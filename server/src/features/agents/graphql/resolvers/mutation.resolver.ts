@@ -5,6 +5,7 @@ import { requireUserId } from "../../agent.util.js";
 import z from "zod/v3";
 import { jobResumeMatchGraph } from "../../graphs/job-resume.comparison.graph.js";
 import { careerAssistantGraph } from "../../graphs/assistant.graph.js";
+import { resolveCareerContext } from "../../career-context.service.js";
 
 export const mutationResolver = {
   Mutation: {
@@ -19,32 +20,18 @@ export const mutationResolver = {
     },
     compareResumeToJob: async (
       _parent: unknown,
-      args: { conversationId: string; resumeId: string; jobDescription: string; regenerate?: boolean },
+      args: { conversationId: string; resumeId?: string | null; jobDescription: string; regenerate?: boolean },
       context: GraphQLContext,
     ) => {
       const userId = requireUserId(context);
-      const conversation = await context.prisma.careerConversation.findFirst({
-        where: { id: args.conversationId, userId },
-        select: { id: true },
+      const careerContext = await resolveCareerContext(context.prisma, userId, {
+        conversationId: args.conversationId,
+        requestedResumeId: args.resumeId,
       });
-      const ownedResume = await context.prisma.resume.findFirst({
-        where: {
-          id: args.resumeId,
-          userId,
-          status: "READY",
-        },
-        select: { id: true },
-      });
-
-      if (!conversation) {
-        throw new GraphQLError("Conversation was not found for this user.", {
-          extensions: { code: "NOT_FOUND" },
-        });
-      }
-
-      if (!ownedResume) {
-        throw new GraphQLError("A ready resume was not found for this user.", {
-          extensions: { code: "NOT_FOUND" },
+      const conversation = careerContext.conversation;
+      if (!conversation || !careerContext.resumeId) {
+        throw new GraphQLError("Choose a ready resume in your career profile before comparing a job description.", {
+          extensions: { code: "BAD_USER_INPUT" },
         });
       }
 
@@ -64,7 +51,7 @@ export const mutationResolver = {
 
       const graphStart = performance.now();
       const result = await jobResumeMatchGraph.invoke({
-        resumeId: args.resumeId,
+        resumeId: careerContext.resumeId,
         userId,
         jobDescription: args.jobDescription,
       }, { signal: context.signal });
@@ -100,7 +87,7 @@ export const mutationResolver = {
         context.prisma.careerConversation.update({
           where: { id: conversation.id },
           data: {
-            resumeId: ownedResume.id,
+            resumeId: careerContext.resumeId,
             jobDescription: args.jobDescription,
             updatedAt: new Date(),
           },
@@ -135,24 +122,10 @@ export const mutationResolver = {
         });
       }
 
-      const resumeId = parsed.data.resumeId ?? null;
-
-      if (resumeId) {
-        const resume = await context.prisma.resume.findFirst({
-          where: {
-            id: resumeId,
-            userId,
-            status: "READY",
-          },
-          select: { id: true },
-        });
-
-        if (!resume) {
-          throw new GraphQLError("Resume was not found for this user.", {
-            extensions: { code: "BAD_USER_INPUT" },
-          });
-        }
-      }
+      const careerContext = await resolveCareerContext(context.prisma, userId, {
+        requestedResumeId: parsed.data.resumeId,
+      });
+      const resumeId = careerContext.resumeId;
 
       const jobDescription = parsed.data.jobDescription?.trim() || null;
 
@@ -190,7 +163,7 @@ export const mutationResolver = {
 
       const parsed = z.object({
         conversationId: z.string().uuid(),
-        question: z.string().trim().min(1).max(4_000),
+        question: z.string().trim().min(1).max(25_000),
         resumeId: z.string().uuid().nullable().optional(),
         regenerate: z.boolean().optional(),
       }).safeParse(args.input);
@@ -201,38 +174,17 @@ export const mutationResolver = {
         });
       }
 
-      const conversation = await context.prisma.careerConversation.findFirst({
-        where: {
-          id: parsed.data.conversationId,
-          userId,
-        },
-        select: {
-          id: true,
-          resumeId: true,
-          jobDescription: true,
-        },
+      const careerContext = await resolveCareerContext(context.prisma, userId, {
+        conversationId: parsed.data.conversationId,
+        requestedResumeId: parsed.data.resumeId,
       });
-
+      const conversation = careerContext.conversation;
       if (!conversation) {
         throw new GraphQLError("Conversation was not found.", {
           extensions: { code: "NOT_FOUND" },
         });
       }
-
-      // Prefer the resume currently attached in the client. This also handles
-      // a resume added to a conversation that was originally created without one.
-      const resumeId = parsed.data.resumeId ?? conversation.resumeId;
-      if (resumeId) {
-        const ownedResume = await context.prisma.resume.findFirst({
-          where: { id: resumeId, userId, status: "READY" },
-          select: { id: true },
-        });
-        if (!ownedResume) {
-          throw new GraphQLError("A ready resume was not found for this user.", {
-            extensions: { code: "NOT_FOUND" },
-          });
-        }
-      }
+      const resumeId = careerContext.resumeId;
 
       const previousMessages = await context.prisma.careerConversationMessage.findMany({
         where: { conversationId: conversation.id },

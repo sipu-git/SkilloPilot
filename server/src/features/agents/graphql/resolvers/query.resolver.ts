@@ -1,8 +1,8 @@
 import { GraphQLError } from "graphql/error";
 import { GraphQLContext } from "../../../../core/graphql/schema.js";
 import { requireUserId } from "../../agent.util.js";
-import { answerGeneralQuestion } from "../../general-chat.service.js";
 import { careerAssistantGraph } from "../../graphs/assistant.graph.js";
+import { resolveCareerContext } from "../../career-context.service.js";
 
 export const QueryResolver = {
     // agent query
@@ -11,18 +11,15 @@ export const QueryResolver = {
             context: GraphQLContext,
         ) => {
             const userId = requireUserId(context);
-            if (!args.resumeId) {
-                return {
-                    answer: await answerGeneralQuestion(args.question),
-                    sources: [],
-                };
-            }
+            const careerContext = await resolveCareerContext(context.prisma, userId, {
+                requestedResumeId: args.resumeId,
+            });
             const graphStart = performance.now();
             const result = await careerAssistantGraph.invoke({
-                resumeId: args.resumeId,
+                resumeId: careerContext.resumeId,
                 userId,
                 question: args.question,
-            });
+            }, { signal: context.signal });
             console.info("ai_latency", {
                 stage: "resume_assistant_graph_total",
                 durationMs: Math.round(performance.now() - graphStart),

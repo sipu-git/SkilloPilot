@@ -47,7 +47,7 @@ export const assistantQuestionSchema = z.object({
     .string()
     .trim()
     .min(3, "Enter a question of at least 3 characters.")
-    .max(2000, "Question must be 2,000 characters or fewer."),
+    .max(25000, "Message must be 25,000 characters or fewer."),
 });
 
 export const generalQuestionSchema = z.object({
@@ -55,11 +55,11 @@ export const generalQuestionSchema = z.object({
     .string()
     .trim()
     .min(1, "Enter a message.")
-    .max(2000, "Message must be 2,000 characters or fewer."),
+    .max(25000, "Message must be 25,000 characters or fewer."),
 });
 
 export const jobMatchSchema = z.object({
-  resumeId: resumeIdSchema,
+  resumeId: resumeIdSchema.nullable().optional(),
   jobDescription: z
     .string()
     .trim()
