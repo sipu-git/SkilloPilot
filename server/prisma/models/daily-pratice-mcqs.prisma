@@ -1,0 +1,50 @@
+model CareerPracticeSession {
+    id          String              @id @default(uuid()) @db.Uuid
+    userId      String              @map("user_id") @db.Uuid
+    localDate   DateTime            @map("local_date") @db.Date
+    status      DailyPracticeStatus @default(PENDING)
+    topics      String[]            @default([])
+    score       Int?
+    completedAt DateTime?           @map("completed_at")
+    createdAt   DateTime            @default(now()) @map("created_at")
+    updatedAt   DateTime            @updatedAt @map("updated_at")
+
+    user      AuthUser                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+    questions CareerPracticeQuestion[]
+
+    @@unique([userId, localDate])
+    @@index([userId, localDate, status])
+    @@map("career_practice_sessions")
+}
+
+model CareerPracticeQuestion {
+    id                 String                  @id @default(uuid()) @db.Uuid
+    sessionId          String                  @map("session_id") @db.Uuid
+    position           Int
+    topic              String                  @db.VarChar(120)
+    difficulty         DailyPracticeDifficulty
+    prompt             String                  @db.Text
+    options            String[]
+    correctOptionIndex Int                     @map("correct_option_index")
+    explanation        String                  @db.Text
+    createdAt          DateTime                @default(now()) @map("created_at")
+
+    session CareerPracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+    answer  CareerPracticeAnswer?
+
+    @@unique([sessionId, position])
+    @@index([sessionId, topic])
+    @@map("career_practice_questions")
+}
+
+model CareerPracticeAnswer {
+    id                  String   @id @default(uuid()) @db.Uuid
+    questionId          String   @unique @map("question_id") @db.Uuid
+    selectedOptionIndex Int      @map("selected_option_index")
+    isCorrect           Boolean  @map("is_correct")
+    answeredAt          DateTime @default(now()) @map("answered_at")
+
+    question CareerPracticeQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+    @@map("career_practice_answers")
+}

@@ -403,6 +403,9 @@ export const ModelName = {
   CareerEducation: 'CareerEducation',
   CareerConversation: 'CareerConversation',
   CareerConversationMessage: 'CareerConversationMessage',
+  CareerPracticeSession: 'CareerPracticeSession',
+  CareerPracticeQuestion: 'CareerPracticeQuestion',
+  CareerPracticeAnswer: 'CareerPracticeAnswer',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -420,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "authUser" | "careerProfile" | "careerExperience" | "careerEducation" | "careerConversation" | "careerConversationMessage" | "resumeChunk" | "resume"
+    modelProps: "authUser" | "careerProfile" | "careerExperience" | "careerEducation" | "careerConversation" | "careerConversationMessage" | "careerPracticeSession" | "careerPracticeQuestion" | "careerPracticeAnswer" | "resumeChunk" | "resume"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -868,6 +871,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CareerPracticeSession: {
+      payload: Prisma.$CareerPracticeSessionPayload<ExtArgs>
+      fields: Prisma.CareerPracticeSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerPracticeSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerPracticeSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerPracticeSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerPracticeSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        findMany: {
+          args: Prisma.CareerPracticeSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>[]
+        }
+        create: {
+          args: Prisma.CareerPracticeSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        createMany: {
+          args: Prisma.CareerPracticeSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerPracticeSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerPracticeSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        update: {
+          args: Prisma.CareerPracticeSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerPracticeSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerPracticeSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerPracticeSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerPracticeSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerPracticeSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerPracticeSession>
+        }
+        groupBy: {
+          args: Prisma.CareerPracticeSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerPracticeSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerPracticeQuestion: {
+      payload: Prisma.$CareerPracticeQuestionPayload<ExtArgs>
+      fields: Prisma.CareerPracticeQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerPracticeQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerPracticeQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerPracticeQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerPracticeQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.CareerPracticeQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.CareerPracticeQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.CareerPracticeQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerPracticeQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerPracticeQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        update: {
+          args: Prisma.CareerPracticeQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerPracticeQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerPracticeQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerPracticeQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerPracticeQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerPracticeQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerPracticeQuestion>
+        }
+        groupBy: {
+          args: Prisma.CareerPracticeQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerPracticeQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CareerPracticeAnswer: {
+      payload: Prisma.$CareerPracticeAnswerPayload<ExtArgs>
+      fields: Prisma.CareerPracticeAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerPracticeAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerPracticeAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerPracticeAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerPracticeAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.CareerPracticeAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.CareerPracticeAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.CareerPracticeAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerPracticeAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerPracticeAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        update: {
+          args: Prisma.CareerPracticeAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerPracticeAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerPracticeAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerPracticeAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerPracticeAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerPracticeAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerPracticeAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerPracticeAnswer>
+        }
+        groupBy: {
+          args: Prisma.CareerPracticeAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerPracticeAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerPracticeAnswerCountAggregateOutputType> | number
+        }
+      }
+    }
     ResumeChunk: {
       payload: Prisma.$ResumeChunkPayload<ExtArgs>
       fields: Prisma.ResumeChunkFieldRefs
@@ -1153,6 +1378,48 @@ export const CareerConversationMessageScalarFieldEnum = {
 export type CareerConversationMessageScalarFieldEnum = (typeof CareerConversationMessageScalarFieldEnum)[keyof typeof CareerConversationMessageScalarFieldEnum]
 
 
+export const CareerPracticeSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  localDate: 'localDate',
+  status: 'status',
+  topics: 'topics',
+  score: 'score',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerPracticeSessionScalarFieldEnum = (typeof CareerPracticeSessionScalarFieldEnum)[keyof typeof CareerPracticeSessionScalarFieldEnum]
+
+
+export const CareerPracticeQuestionScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  topic: 'topic',
+  difficulty: 'difficulty',
+  prompt: 'prompt',
+  options: 'options',
+  correctOptionIndex: 'correctOptionIndex',
+  explanation: 'explanation',
+  createdAt: 'createdAt'
+} as const
+
+export type CareerPracticeQuestionScalarFieldEnum = (typeof CareerPracticeQuestionScalarFieldEnum)[keyof typeof CareerPracticeQuestionScalarFieldEnum]
+
+
+export const CareerPracticeAnswerScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  selectedOptionIndex: 'selectedOptionIndex',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt'
+} as const
+
+export type CareerPracticeAnswerScalarFieldEnum = (typeof CareerPracticeAnswerScalarFieldEnum)[keyof typeof CareerPracticeAnswerScalarFieldEnum]
+
+
 export const ResumeChunkScalarFieldEnum = {
   id: 'id',
   resumeId: 'resumeId',
@@ -1272,6 +1539,34 @@ export type EnumConversationMessageRoleFieldRefInput<$PrismaModel> = FieldRefInp
  * Reference to a field of type 'ConversationMessageRole[]'
  */
 export type ListEnumConversationMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationMessageRole[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyPracticeStatus'
+ */
+export type EnumDailyPracticeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyPracticeStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyPracticeStatus[]'
+ */
+export type ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyPracticeStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyPracticeDifficulty'
+ */
+export type EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyPracticeDifficulty'>
+    
+
+
+/**
+ * Reference to a field of type 'DailyPracticeDifficulty[]'
+ */
+export type ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyPracticeDifficulty[]'>
     
 
 
@@ -1459,6 +1754,9 @@ export type GlobalOmitConfig = {
   careerEducation?: Prisma.CareerEducationOmit
   careerConversation?: Prisma.CareerConversationOmit
   careerConversationMessage?: Prisma.CareerConversationMessageOmit
+  careerPracticeSession?: Prisma.CareerPracticeSessionOmit
+  careerPracticeQuestion?: Prisma.CareerPracticeQuestionOmit
+  careerPracticeAnswer?: Prisma.CareerPracticeAnswerOmit
   resumeChunk?: Prisma.ResumeChunkOmit
   resume?: Prisma.ResumeOmit
 }

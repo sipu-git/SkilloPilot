@@ -72,6 +72,21 @@ export type CareerConversation = Prisma.CareerConversationModel
  */
 export type CareerConversationMessage = Prisma.CareerConversationMessageModel
 /**
+ * Model CareerPracticeSession
+ * 
+ */
+export type CareerPracticeSession = Prisma.CareerPracticeSessionModel
+/**
+ * Model CareerPracticeQuestion
+ * 
+ */
+export type CareerPracticeQuestion = Prisma.CareerPracticeQuestionModel
+/**
+ * Model CareerPracticeAnswer
+ * 
+ */
+export type CareerPracticeAnswer = Prisma.CareerPracticeAnswerModel
+/**
  * Model ResumeChunk
  * 
  */

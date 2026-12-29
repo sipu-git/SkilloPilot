@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 
 export default function InterviewRedirectPage() {
-  redirect("/dashboard");
+ return (
+  <div className="">Under development,Comming Soon...</div>
+ )
 }

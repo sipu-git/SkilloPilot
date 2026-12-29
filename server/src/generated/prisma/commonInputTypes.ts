@@ -246,6 +246,23 @@ export type EnumConversationMessageRoleWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumConversationMessageRoleFilter<$PrismaModel>
 }
 
+export type EnumDailyPracticeStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeStatus | Prisma.EnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel> | $Enums.DailyPracticeStatus
+}
+
+export type EnumDailyPracticeStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeStatus | Prisma.EnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeStatusWithAggregatesFilter<$PrismaModel> | $Enums.DailyPracticeStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel>
+}
+
 export type IntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -255,6 +272,13 @@ export type IntFilter<$PrismaModel = never> = {
   gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
   gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
   not?: Prisma.NestedIntFilter<$PrismaModel> | number
+}
+
+export type EnumDailyPracticeDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeDifficulty | Prisma.EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel> | $Enums.DailyPracticeDifficulty
 }
 
 export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -271,6 +295,16 @@ export type IntWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedIntFilter<$PrismaModel>
   _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type EnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeDifficulty | Prisma.EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.DailyPracticeDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
 }
 
 export type EnumResumeStatusFilter<$PrismaModel = never> = {
@@ -531,6 +565,30 @@ export type NestedEnumConversationMessageRoleWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumConversationMessageRoleFilter<$PrismaModel>
 }
 
+export type NestedEnumDailyPracticeStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeStatus | Prisma.EnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel> | $Enums.DailyPracticeStatus
+}
+
+export type NestedEnumDailyPracticeStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeStatus | Prisma.EnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeStatus[] | Prisma.ListEnumDailyPracticeStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeStatusWithAggregatesFilter<$PrismaModel> | $Enums.DailyPracticeStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDailyPracticeStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumDailyPracticeDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeDifficulty | Prisma.EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel> | $Enums.DailyPracticeDifficulty
+}
+
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -556,6 +614,16 @@ export type NestedFloatFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DailyPracticeDifficulty | Prisma.EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DailyPracticeDifficulty[] | Prisma.ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.DailyPracticeDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
 }
 
 export type NestedEnumResumeStatusFilter<$PrismaModel = never> = {

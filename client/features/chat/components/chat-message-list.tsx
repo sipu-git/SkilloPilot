@@ -141,7 +141,7 @@ export function ChatMessageList({ messages, loading = false, onRegenerate }: { m
         <div className="flex items-start gap-3" role="status" aria-label="Generating response">
           <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-3.5" /></span>
           <div className="flex items-center gap-2 pt-1 text-sm text-muted-foreground">
-            <span className="shimmer font-medium" aria-label="Analyzing your resume">Analyzing your resume…</span>
+            <span className="shimmer font-medium" aria-label="Analyzing your resume">Analyzing…</span>
           </div>
         </div> : null}
     </div>

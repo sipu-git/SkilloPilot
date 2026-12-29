@@ -1,4 +1,6 @@
 import { UserRound } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
 function initialsFor(fullName: string, email: string) {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
@@ -17,15 +19,19 @@ export function ProfileIdentityCard({
   const initials = initialsFor(fullName, email);
 
   return (
-    <section className="rounded-2xl border border-border/75 bg-transparent p-4 sm:p-5">
-      <div className="flex flex-col items-center text-center">
-        <div className="grid size-20 place-items-center rounded-full border border-border/80 bg-transparent font-display text-xl font-semibold text-primary">
+    <Card>
+      <CardContent className="flex flex-col items-center p-5 text-center sm:p-6">
+        <div className="grid size-20 place-items-center rounded-full border-2 border-primary/20 bg-accent font-display text-xl font-semibold text-accent-foreground shadow-xs">
           {initials || <UserRound className="size-7" />}
         </div>
-        <h2 className="mt-3 max-w-full truncate font-display text-base font-semibold text-foreground">{fullName || "Your profile"}</h2>
+        <h2 className="mt-3.5 max-w-full truncate font-display text-base font-semibold text-foreground">
+          {fullName || "Your profile"}
+        </h2>
         <p className="mt-1 max-w-full break-all text-xs text-muted-foreground">{email}</p>
-        <span className="mt-3 rounded-full border border-border/70 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Personal career profile</span>
-      </div>
-    </section>
+        <Badge variant="accent" className="mt-3.5">
+          Personal career profile
+        </Badge>
+      </CardContent>
+    </Card>
   );
 }

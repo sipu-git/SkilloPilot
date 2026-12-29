@@ -5,6 +5,7 @@ import { useQuery } from "@apollo/client/react";
 import { ArrowRight, BriefcaseBusiness, FileText, MessageSquareText, Sparkles } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { MetricCard } from "@/components/shared/metric-card";
 import { DASHBOARD_SUMMARY_QUERY, type DashboardSummaryData } from "@/features/dashboard/dashboard.graphql";
 import { useAuth } from "@/features/auth/use-auth";
 import { useChat } from "@/features/chat/use-chat";
@@ -50,10 +51,10 @@ export function DashboardOverview() {
   }
 
   const cards = [
-    { label: "Resumes uploaded", value: summary.resumeCount, detail: `${summary.readyResumeCount} ready to use`, icon: FileText, tone: "bg-emerald-50 text-emerald-700" },
-    { label: "Career conversations", value: summary.conversationCount, detail: "Saved and ready to continue", icon: MessageSquareText, tone: "bg-sky-50 text-sky-700" },
-    { label: "Current target", value: summary.profile.targetRole || "Add a role", detail: "Personalize your guidance", icon: BriefcaseBusiness, tone: "bg-amber-50 text-amber-700", textValue: true },
-    { label: "Experience", value: summary.profile.experienceYears == null ? "Add years" : `${summary.profile.experienceYears} years`, detail: "Used to tailor career advice", icon: Sparkles, tone: "bg-violet-50 text-violet-700", textValue: true },
+    { label: "Resumes uploaded", value: summary.resumeCount, detail: `${summary.readyResumeCount} ready to use`, icon: FileText, tone: "bg-emerald-100/85 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300" },
+    { label: "Career conversations", value: summary.conversationCount, detail: "Saved and ready to continue", icon: MessageSquareText, tone: "bg-sky-100/85 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300" },
+    { label: "Current target", value: summary.profile.targetRole || "Add a role", detail: "Personalize your guidance", icon: BriefcaseBusiness, tone: "bg-amber-100/85 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300", textValue: true },
+    { label: "Experience", value: summary.profile.experienceYears == null ? "Add years" : `${summary.profile.experienceYears} years`, detail: "Used to tailor career advice", icon: Sparkles, tone: "bg-violet-100/85 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300", textValue: true },
   ];
 
   return (
@@ -65,17 +66,8 @@ export function DashboardOverview() {
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(({ label, value, detail, icon: Icon, tone, textValue }) => (
-          <Card key={label} className="overflow-hidden">
-            <CardContent className="flex min-h-32 items-start gap-3 p-4 sm:p-5">
-              <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl ${tone}`}><Icon className="size-5" /></span>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-muted-foreground">{label}</p>
-                <p className={`mt-1 truncate font-display font-semibold text-foreground ${textValue ? "text-lg" : "text-3xl"}`}>{value}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{detail}</p>
-              </div>
-            </CardContent>
-          </Card>
+        {cards.map((card) => (
+          <MetricCard key={card.label} {...card} />
         ))}
       </div>
 

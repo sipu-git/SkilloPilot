@@ -11,6 +11,8 @@ import { DashboardTypesDef } from "../../features/dashboard/graphql/dashboard.qu
 import { DashboardResolver } from "../../features/dashboard/graphql/dashboard.resolver.js";
 import { JobFinderTypesDef } from "../../features/job-finder/graphql/job-finder.query.js";
 import { JobFinderResolver } from "../../features/job-finder/graphql/job-finder.resolver.js";
+import { DailyPracticeTypesDef } from "../../features/career-pratice-mcqs/graphql/career-pratice.query.js";
+import { DailyPracticeResolver } from "../../features/career-pratice-mcqs/graphql/career-pratice.resolver.js";
 
 export interface GraphQLContext {
   prisma: PrismaClient;
@@ -37,7 +39,9 @@ const baseResolvers = {
   },
 };
 
-export const typeDefs = [baseTypeDefs, AuthTypesDef, AgentTypesDef, ConversationTypesDef, DashboardTypesDef, JobFinderTypesDef];
+export const typeDefs = [baseTypeDefs, AuthTypesDef,
+  AgentTypesDef, ConversationTypesDef, DashboardTypesDef,
+  JobFinderTypesDef, DailyPracticeTypesDef];
 
 export const resolvers = {
   Query: {
@@ -51,5 +55,6 @@ export const resolvers = {
     ...authResolver.Mutation,
     ...mutationResolver.Mutation,
     ...DashboardResolver.Mutation,
+    ...DailyPracticeResolver.Mutation
   },
 };

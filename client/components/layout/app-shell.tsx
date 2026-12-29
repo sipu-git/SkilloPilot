@@ -5,12 +5,7 @@ import { useMutation } from "@apollo/client/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Menu,
-  MessageSquare,
-  PanelLeftClose,
-  PanelLeftOpen,
-  SquarePen,
-  Trash2,
+  Menu, BookOpenCheck, MessageSquare, Mic2, PanelLeftClose, PanelLeftOpen, SquarePen, Trash2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useChat } from "@/features/chat/use-chat";
@@ -19,22 +14,16 @@ import { BrandMark } from "@/components/states/feedback-states";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarProvider,
-  useSidebar,
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup,
+  SidebarGroupLabel, SidebarHeader, SidebarProvider, useSidebar
 } from "@/components/ui/sidebar";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Separator } from "../ui/separator";
+
+const toolNavItems = [
+  { label: "Daily practice", href: "/daily-practice", icon: BookOpenCheck },
+  { label: "AI Interview", href: "/interview", icon: Mic2 },
+] as const;
 
 function SidebarInnerContent({
   collapsed,
@@ -46,10 +35,7 @@ function SidebarInnerContent({
   const router = useRouter();
   const pathname = usePathname();
   const { threads, activeThreadId, createNewThread, selectThread, deleteThread } = useChat();
-  const [deleteCareerConversation] = useMutation<
-    { deleteCareerConversation: boolean },
-    { id: string }
-  >(DELETE_CAREER_CONVERSATION);
+  const [deleteCareerConversation] = useMutation<{ deleteCareerConversation: boolean }, { id: string }>(DELETE_CAREER_CONVERSATION);
 
   function handleNewChat() {
     createNewThread();
@@ -91,7 +77,7 @@ function SidebarInnerContent({
         onClick={handleNewChat}
         title={collapsed ? "New chat" : undefined}
         className={cn(
-          "mb-3 flex items-center gap-2.5 rounded-xl bg-sidebar-active px-3 py-2.5 text-sm font-medium text-sidebar-active-fg shadow-xs transition-opacity hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+          "mb-3 flex w-full items-center gap-2.5 rounded-xl bg-sidebar-active px-3 py-2.5 text-sm font-medium text-sidebar-active-fg shadow-xs transition-all hover:opacity-92 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
           collapsed && "justify-center px-2"
         )}
       >
@@ -99,6 +85,35 @@ function SidebarInnerContent({
         {!collapsed ? <span>New chat</span> : null}
       </button>
 
+      <SidebarGroup className="pb-1">
+        {!collapsed ? <SidebarGroupLabel>Tools</SidebarGroupLabel> : null}
+        <nav aria-label="Tools" className="space-y-0.5">
+          {toolNavItems.map(({ label, href, icon: Icon }) => {
+            const isActive = pathname === href || pathname.startsWith(`${href}/`);
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => onNavigate?.()}
+                title={collapsed ? label : undefined}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm transition-colors",
+                  collapsed && "justify-center px-2",
+                  isActive
+                    ? "bg-accent font-medium text-accent-foreground"
+                    : "text-muted-foreground hover:bg-surface-muted/60 hover:text-foreground",
+                )}
+              >
+                <Icon className="size-4 shrink-0" />
+                {!collapsed ? <span>{label}</span> : null}
+              </Link>
+            );
+          })}
+        </nav>
+      </SidebarGroup>
+      <Separator orientation="horizontal" className="my-3" />
       {!collapsed ? (
         <SidebarGroup className="flex-1">
           <SidebarGroupLabel>Recents</SidebarGroupLabel>
@@ -154,7 +169,11 @@ function WorkspaceChrome({ children }: { children: ReactNode }) {
     ? "Career profile"
     : pathname === "/settings"
       ? "Settings"
-      : activeThread?.title || "New chat";
+      : pathname === "/daily-practice"
+        ? "Daily practice"
+        : pathname === "/interview"
+          ? "AI Interview"
+          : activeThread?.title || "New chat";
 
   return (
     <div className="flex h-dvh w-full max-w-full overflow-hidden">

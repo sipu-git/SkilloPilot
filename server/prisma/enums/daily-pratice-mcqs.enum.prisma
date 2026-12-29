@@ -1,0 +1,11 @@
+enum DailyPracticeStatus {
+  PENDING
+  READY
+  FAILED
+}
+
+enum DailyPracticeDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}

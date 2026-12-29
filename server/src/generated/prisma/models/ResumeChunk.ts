@@ -395,14 +395,6 @@ export type ResumeChunkOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ResumeChunkCreateNestedManyWithoutResumeInput = {
   create?: Prisma.XOR<Prisma.ResumeChunkCreateWithoutResumeInput, Prisma.ResumeChunkUncheckedCreateWithoutResumeInput> | Prisma.ResumeChunkCreateWithoutResumeInput[] | Prisma.ResumeChunkUncheckedCreateWithoutResumeInput[]
   connectOrCreate?: Prisma.ResumeChunkCreateOrConnectWithoutResumeInput | Prisma.ResumeChunkCreateOrConnectWithoutResumeInput[]

@@ -47,6 +47,8 @@
   );
   --app-glow-1: rgb(20 184 166 / 16%);
   --app-glow-2: rgb(99 102 241 / 13%);
+  --profile-score-start: #0f766e;
+  --profile-score-end: #2dd4bf;
   --foreground: #122038;
   --surface: #ffffff;
   --surface-muted: #efeae0;
@@ -90,6 +92,8 @@
   );
   --app-glow-1: rgb(20 184 166 / 20%);
   --app-glow-2: rgb(129 140 248 / 16%);
+  --profile-score-start: #14b8a6;
+  --profile-score-end: #5eead4;
   --foreground: #e9edf5;
   --surface: #131e33;
   --surface-muted: #1b2942;
@@ -228,8 +232,286 @@
   }
 }
 
+/* SkillPilotAgentOrb — calm, theme-aware gravity ghost assistant orb */
+.sp-orb-root {
+  --orb-c1: var(--profile-score-start, var(--primary));
+  --orb-c2: var(--profile-score-end, var(--primary));
+  --orb-core: color-mix(in srgb, var(--accent-foreground) 18%, white);
+}
+
+.dark .sp-orb-root {
+  --orb-core: color-mix(in srgb, var(--profile-score-end, #5eead4) 68%, white);
+}
+
+.sp-orb-aura {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orb-c1) 28%, transparent) 0%,
+    color-mix(in srgb, var(--orb-c2) 16%, transparent) 45%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  animation: sp-orb-aura-breathe 5.5s ease-in-out infinite;
+}
+
+.sp-orb-body {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      color-mix(in srgb, white 78%, var(--accent)) 0%,
+      color-mix(in srgb, var(--orb-c2) 52%, var(--surface)) 44%,
+      color-mix(in srgb, var(--orb-c1) 72%, var(--foreground) 10%) 100%
+    );
+  box-shadow:
+    inset 0 -10px 22px color-mix(in srgb, var(--orb-c1) 28%, transparent),
+    0 10px 28px color-mix(in srgb, var(--orb-c1) 22%, transparent);
+  animation: sp-orb-float 6s ease-in-out infinite;
+}
+
+.dark .sp-orb-body {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      color-mix(in srgb, var(--orb-c2) 58%, white 18%) 0%,
+      color-mix(in srgb, var(--orb-c1) 64%, var(--surface)) 48%,
+      color-mix(in srgb, var(--background-base) 82%, var(--orb-c1) 18%) 100%
+    );
+  box-shadow:
+    inset 0 -10px 24px color-mix(in srgb, var(--orb-c1) 36%, transparent),
+    0 12px 32px color-mix(in srgb, var(--orb-c1) 28%, transparent);
+}
+
+.sp-orb-sheen {
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--orb-c1) 30%, transparent),
+    transparent 32%,
+    color-mix(in srgb, var(--orb-c2) 38%, transparent) 58%,
+    transparent 84%,
+    color-mix(in srgb, var(--orb-c1) 30%, transparent)
+  );
+  opacity: 0.72;
+  filter: blur(8px);
+  animation: sp-orb-spin 14s linear infinite;
+}
+
+.sp-orb-core {
+  background: radial-gradient(
+    circle,
+    var(--orb-core) 0%,
+    color-mix(in srgb, var(--orb-c2) 48%, transparent) 58%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  animation: sp-orb-core-glow 4.6s ease-in-out infinite;
+}
+
+.sp-orb-shadow {
+  background: color-mix(in srgb, var(--orb-c1) 24%, transparent);
+  animation: sp-orb-shadow-breathe 6s ease-in-out infinite;
+}
+
+.sp-orb-orbit-a {
+  animation: sp-orb-spin 15s linear infinite;
+}
+
+.sp-orb-orbit-b {
+  animation: sp-orb-spin-reverse 21s linear infinite;
+}
+
+.sp-orb-orbit-c {
+  animation: sp-orb-spin 18s linear infinite;
+}
+
+.sp-orb-particle {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.sp-orb-particle-primary {
+  top: -2.5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: var(--orb-c2);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--orb-c2) 80%, transparent);
+}
+
+.sp-orb-particle-soft {
+  bottom: 10%;
+  right: 4%;
+  width: 4px;
+  height: 4px;
+  background: var(--orb-c1);
+  opacity: 0.85;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--orb-c1) 70%, transparent);
+}
+
+.sp-orb-particle-tiny {
+  top: 22%;
+  left: -1px;
+  width: 3px;
+  height: 3px;
+  background: color-mix(in srgb, var(--orb-core) 80%, var(--orb-c2));
+  opacity: 0.8;
+}
+
+/* Thinking state: slightly quicker orbits + soft pulse */
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-orbit-a {
+  animation-duration: 4.8s;
+}
+
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-orbit-b {
+  animation-duration: 6.4s;
+}
+
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-orbit-c {
+  animation-duration: 5.5s;
+}
+
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-sheen {
+  animation-duration: 5.5s;
+}
+
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-body {
+  animation: sp-orb-think-pulse 2.2s ease-in-out infinite;
+}
+
+.sp-orb-root[data-orb-state="thinking"] .sp-orb-aura {
+  animation: sp-orb-aura-pulse 2.2s ease-in-out infinite;
+}
+
+/* Speaking state: gentle expanding and contracting glow */
+.sp-orb-root[data-orb-state="speaking"] .sp-orb-body {
+  animation: sp-orb-speak-swell 1.8s ease-in-out infinite;
+}
+
+.sp-orb-root[data-orb-state="speaking"] .sp-orb-aura {
+  animation: sp-orb-aura-speak 1.8s ease-in-out infinite;
+}
+
+.sp-orb-root[data-orb-state="speaking"] .sp-orb-core {
+  animation: sp-orb-core-speak 1.8s ease-in-out infinite;
+}
+
+@keyframes sp-orb-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sp-orb-shadow-breathe {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.42;
+  }
+}
+
+@keyframes sp-orb-aura-breathe {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes sp-orb-core-glow {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes sp-orb-think-pulse {
+  0%, 100% {
+    transform: translateY(-1px) scale(0.97);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@keyframes sp-orb-aura-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sp-orb-speak-swell {
+  0%, 100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes sp-orb-aura-speak {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes sp-orb-core-speak {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes sp-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sp-orb-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
+  .sp-orb-aura,
+  .sp-orb-body,
+  .sp-orb-sheen,
+  .sp-orb-core,
+  .sp-orb-shadow,
+  .sp-orb-orbit-a,
+  .sp-orb-orbit-b,
+  .sp-orb-orbit-c {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

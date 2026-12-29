@@ -9,6 +9,24 @@
 * 🟢 You can import this file directly.
 */
 
+export const DailyPracticeStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY',
+  FAILED: 'FAILED'
+} as const
+
+export type DailyPracticeStatus = (typeof DailyPracticeStatus)[keyof typeof DailyPracticeStatus]
+
+
+export const DailyPracticeDifficulty = {
+  EASY: 'EASY',
+  MEDIUM: 'MEDIUM',
+  HARD: 'HARD'
+} as const
+
+export type DailyPracticeDifficulty = (typeof DailyPracticeDifficulty)[keyof typeof DailyPracticeDifficulty]
+
+
 export const ConversationMessageRole = {
   USER: 'USER',
   ASSISTANT: 'ASSISTANT'

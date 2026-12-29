@@ -57,6 +57,9 @@ export const ModelName = {
   CareerEducation: 'CareerEducation',
   CareerConversation: 'CareerConversation',
   CareerConversationMessage: 'CareerConversationMessage',
+  CareerPracticeSession: 'CareerPracticeSession',
+  CareerPracticeQuestion: 'CareerPracticeQuestion',
+  CareerPracticeAnswer: 'CareerPracticeAnswer',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -173,6 +176,48 @@ export const CareerConversationMessageScalarFieldEnum = {
 } as const
 
 export type CareerConversationMessageScalarFieldEnum = (typeof CareerConversationMessageScalarFieldEnum)[keyof typeof CareerConversationMessageScalarFieldEnum]
+
+
+export const CareerPracticeSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  localDate: 'localDate',
+  status: 'status',
+  topics: 'topics',
+  score: 'score',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerPracticeSessionScalarFieldEnum = (typeof CareerPracticeSessionScalarFieldEnum)[keyof typeof CareerPracticeSessionScalarFieldEnum]
+
+
+export const CareerPracticeQuestionScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  topic: 'topic',
+  difficulty: 'difficulty',
+  prompt: 'prompt',
+  options: 'options',
+  correctOptionIndex: 'correctOptionIndex',
+  explanation: 'explanation',
+  createdAt: 'createdAt'
+} as const
+
+export type CareerPracticeQuestionScalarFieldEnum = (typeof CareerPracticeQuestionScalarFieldEnum)[keyof typeof CareerPracticeQuestionScalarFieldEnum]
+
+
+export const CareerPracticeAnswerScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  selectedOptionIndex: 'selectedOptionIndex',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt'
+} as const
+
+export type CareerPracticeAnswerScalarFieldEnum = (typeof CareerPracticeAnswerScalarFieldEnum)[keyof typeof CareerPracticeAnswerScalarFieldEnum]
 
 
 export const ResumeChunkScalarFieldEnum = {
