@@ -87,6 +87,16 @@ export type CareerPracticeQuestion = Prisma.CareerPracticeQuestionModel
  */
 export type CareerPracticeAnswer = Prisma.CareerPracticeAnswerModel
 /**
+ * Model MockInterviewSession
+ * 
+ */
+export type MockInterviewSession = Prisma.MockInterviewSessionModel
+/**
+ * Model MockInterviewTurn
+ * 
+ */
+export type MockInterviewTurn = Prisma.MockInterviewTurnModel
+/**
  * Model ResumeChunk
  * 
  */

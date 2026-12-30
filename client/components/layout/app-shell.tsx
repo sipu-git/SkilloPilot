@@ -21,8 +21,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Separator } from "../ui/separator";
 
 const toolNavItems = [
-  { label: "Daily practice", href: "/daily-practice", icon: BookOpenCheck },
-  { label: "AI Interview", href: "/interview", icon: Mic2 },
+  { label: "Daily practice", href: "/pratices-quizes", icon: BookOpenCheck },
+  { label: "AI Interview", href: "/mock-interview", icon: Mic2 },
 ] as const;
 
 function SidebarInnerContent({
@@ -87,7 +87,7 @@ function SidebarInnerContent({
 
       <SidebarGroup className="pb-1">
         {!collapsed ? <SidebarGroupLabel>Tools</SidebarGroupLabel> : null}
-        <nav aria-label="Tools" className="space-y-0.5">
+        <nav aria-label="Tools" className="space-y-2">
           {toolNavItems.map(({ label, href, icon: Icon }) => {
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
 

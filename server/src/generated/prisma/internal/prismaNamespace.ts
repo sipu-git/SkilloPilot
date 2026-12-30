@@ -406,6 +406,8 @@ export const ModelName = {
   CareerPracticeSession: 'CareerPracticeSession',
   CareerPracticeQuestion: 'CareerPracticeQuestion',
   CareerPracticeAnswer: 'CareerPracticeAnswer',
+  MockInterviewSession: 'MockInterviewSession',
+  MockInterviewTurn: 'MockInterviewTurn',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "authUser" | "careerProfile" | "careerExperience" | "careerEducation" | "careerConversation" | "careerConversationMessage" | "careerPracticeSession" | "careerPracticeQuestion" | "careerPracticeAnswer" | "resumeChunk" | "resume"
+    modelProps: "authUser" | "careerProfile" | "careerExperience" | "careerEducation" | "careerConversation" | "careerConversationMessage" | "careerPracticeSession" | "careerPracticeQuestion" | "careerPracticeAnswer" | "mockInterviewSession" | "mockInterviewTurn" | "resumeChunk" | "resume"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1093,6 +1095,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MockInterviewSession: {
+      payload: Prisma.$MockInterviewSessionPayload<ExtArgs>
+      fields: Prisma.MockInterviewSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MockInterviewSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MockInterviewSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.MockInterviewSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MockInterviewSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        findMany: {
+          args: Prisma.MockInterviewSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>[]
+        }
+        create: {
+          args: Prisma.MockInterviewSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        createMany: {
+          args: Prisma.MockInterviewSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MockInterviewSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.MockInterviewSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        update: {
+          args: Prisma.MockInterviewSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MockInterviewSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MockInterviewSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MockInterviewSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MockInterviewSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.MockInterviewSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMockInterviewSession>
+        }
+        groupBy: {
+          args: Prisma.MockInterviewSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MockInterviewSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MockInterviewSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MockInterviewSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MockInterviewTurn: {
+      payload: Prisma.$MockInterviewTurnPayload<ExtArgs>
+      fields: Prisma.MockInterviewTurnFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MockInterviewTurnFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MockInterviewTurnFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        findFirst: {
+          args: Prisma.MockInterviewTurnFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MockInterviewTurnFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        findMany: {
+          args: Prisma.MockInterviewTurnFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>[]
+        }
+        create: {
+          args: Prisma.MockInterviewTurnCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        createMany: {
+          args: Prisma.MockInterviewTurnCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MockInterviewTurnCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>[]
+        }
+        delete: {
+          args: Prisma.MockInterviewTurnDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        update: {
+          args: Prisma.MockInterviewTurnUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        deleteMany: {
+          args: Prisma.MockInterviewTurnDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MockInterviewTurnUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MockInterviewTurnUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>[]
+        }
+        upsert: {
+          args: Prisma.MockInterviewTurnUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MockInterviewTurnPayload>
+        }
+        aggregate: {
+          args: Prisma.MockInterviewTurnAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMockInterviewTurn>
+        }
+        groupBy: {
+          args: Prisma.MockInterviewTurnGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MockInterviewTurnGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MockInterviewTurnCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MockInterviewTurnCountAggregateOutputType> | number
+        }
+      }
+    }
     ResumeChunk: {
       payload: Prisma.$ResumeChunkPayload<ExtArgs>
       fields: Prisma.ResumeChunkFieldRefs
@@ -1420,6 +1570,43 @@ export const CareerPracticeAnswerScalarFieldEnum = {
 export type CareerPracticeAnswerScalarFieldEnum = (typeof CareerPracticeAnswerScalarFieldEnum)[keyof typeof CareerPracticeAnswerScalarFieldEnum]
 
 
+export const MockInterviewSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  resumeId: 'resumeId',
+  resumeName: 'resumeName',
+  targetRole: 'targetRole',
+  jobDescription: 'jobDescription',
+  status: 'status',
+  questionCount: 'questionCount',
+  overallScore: 'overallScore',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type MockInterviewSessionScalarFieldEnum = (typeof MockInterviewSessionScalarFieldEnum)[keyof typeof MockInterviewSessionScalarFieldEnum]
+
+
+export const MockInterviewTurnScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  topic: 'topic',
+  difficulty: 'difficulty',
+  question: 'question',
+  isFollowUp: 'isFollowUp',
+  candidateAnswer: 'candidateAnswer',
+  feedback: 'feedback',
+  score: 'score',
+  rubric: 'rubric',
+  createdAt: 'createdAt',
+  answeredAt: 'answeredAt'
+} as const
+
+export type MockInterviewTurnScalarFieldEnum = (typeof MockInterviewTurnScalarFieldEnum)[keyof typeof MockInterviewTurnScalarFieldEnum]
+
+
 export const ResumeChunkScalarFieldEnum = {
   id: 'id',
   resumeId: 'resumeId',
@@ -1457,6 +1644,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1471,6 +1666,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1567,6 +1771,48 @@ export type EnumDailyPracticeDifficultyFieldRefInput<$PrismaModel> = FieldRefInp
  * Reference to a field of type 'DailyPracticeDifficulty[]'
  */
 export type ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DailyPracticeDifficulty[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MockInterviewSessionStatus'
+ */
+export type EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewSessionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MockInterviewSessionStatus[]'
+ */
+export type ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewSessionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MockInterviewDifficulty'
+ */
+export type EnumMockInterviewDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewDifficulty'>
+    
+
+
+/**
+ * Reference to a field of type 'MockInterviewDifficulty[]'
+ */
+export type ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewDifficulty[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1757,6 +2003,8 @@ export type GlobalOmitConfig = {
   careerPracticeSession?: Prisma.CareerPracticeSessionOmit
   careerPracticeQuestion?: Prisma.CareerPracticeQuestionOmit
   careerPracticeAnswer?: Prisma.CareerPracticeAnswerOmit
+  mockInterviewSession?: Prisma.MockInterviewSessionOmit
+  mockInterviewTurn?: Prisma.MockInterviewTurnOmit
   resumeChunk?: Prisma.ResumeChunkOmit
   resume?: Prisma.ResumeOmit
 }

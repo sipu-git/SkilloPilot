@@ -307,6 +307,91 @@ export type EnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
 }
 
+export type EnumMockInterviewSessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+}
+
+export type EnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
+}
+
+export type EnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+}
+
+export type JsonNullableFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonNullableFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonNullableFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type EnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+}
+
+export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedJsonNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
+}
+
 export type EnumResumeStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ResumeStatus | Prisma.EnumResumeStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ResumeStatus[] | Prisma.ListEnumResumeStatusFieldRefInput<$PrismaModel>
@@ -624,6 +709,64 @@ export type NestedEnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
   _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
+}
+
+export type NestedEnumMockInterviewSessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+}
+
+export type NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+}
+
+export type NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+}
+
+export type NestedJsonNullableFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+    Required<NestedJsonNullableFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
 }
 
 export type NestedEnumResumeStatusFilter<$PrismaModel = never> = {

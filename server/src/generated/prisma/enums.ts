@@ -35,6 +35,25 @@ export const ConversationMessageRole = {
 export type ConversationMessageRole = (typeof ConversationMessageRole)[keyof typeof ConversationMessageRole]
 
 
+export const MockInterviewSessionStatus = {
+  PREPARING: 'PREPARING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type MockInterviewSessionStatus = (typeof MockInterviewSessionStatus)[keyof typeof MockInterviewSessionStatus]
+
+
+export const MockInterviewDifficulty = {
+  EASY: 'EASY',
+  MEDIUM: 'MEDIUM',
+  HARD: 'HARD'
+} as const
+
+export type MockInterviewDifficulty = (typeof MockInterviewDifficulty)[keyof typeof MockInterviewDifficulty]
+
+
 export const ResumeStatus = {
   UPLOAD_PENDING: 'UPLOAD_PENDING',
   PROCESSING: 'PROCESSING',

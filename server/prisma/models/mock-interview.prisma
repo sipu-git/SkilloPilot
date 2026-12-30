@@ -1,0 +1,44 @@
+model MockInterviewSession {
+    id             String                     @id @default(uuid()) @db.Uuid
+    userId         String                     @map("user_id") @db.Uuid
+    resumeId       String?                    @map("resume_id") @db.Uuid
+    resumeName     String?                    @map("resume_name") @db.VarChar(255)
+    targetRole     String?                    @map("target_role") @db.VarChar(160)
+    jobDescription String                     @map("job_description") @db.Text
+    status         MockInterviewSessionStatus @default(PREPARING)
+    questionCount  Int                        @default(8) @map("question_count")
+    overallScore   Int?                       @map("overall_score")
+    createdAt      DateTime                   @default(now()) @map("created_at")
+    updatedAt      DateTime                   @updatedAt @map("updated_at")
+    completedAt    DateTime?                  @map("completed_at")
+
+    user   AuthUser            @relation(fields: [userId], references: [id], onDelete: Cascade)
+    resume Resume?             @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+    turns  MockInterviewTurn[]
+
+    @@index([userId, updatedAt])
+    @@index([userId, status])
+    @@map("mock_interview_sessions")
+}
+
+model MockInterviewTurn {
+    id              String                  @id @default(uuid()) @db.Uuid
+    sessionId       String                  @map("session_id") @db.Uuid
+    position        Int
+    topic           String                  @db.VarChar(120)
+    difficulty      MockInterviewDifficulty
+    question        String                  @db.Text
+    isFollowUp      Boolean                 @default(false) @map("is_follow_up")
+    candidateAnswer String?                 @map("candidate_answer") @db.Text
+    feedback        String?                 @db.Text
+    score           Int?
+    rubric          Json?
+    createdAt       DateTime                @default(now()) @map("created_at")
+    answeredAt      DateTime?               @map("answered_at")
+
+    session MockInterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+    @@unique([sessionId, position])
+    @@index([sessionId, position])
+    @@map("mock_interview_turns")
+}

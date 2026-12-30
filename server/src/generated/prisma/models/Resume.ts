@@ -268,6 +268,7 @@ export type ResumeWhereInput = {
   chunks?: Prisma.ResumeChunkListRelationFilter
   careerConversations?: Prisma.CareerConversationListRelationFilter
   activeForCareerProfile?: Prisma.XOR<Prisma.CareerProfileNullableScalarRelationFilter, Prisma.CareerProfileWhereInput> | null
+  mockInterView?: Prisma.MockInterviewSessionListRelationFilter
 }
 
 export type ResumeOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type ResumeOrderByWithRelationInput = {
   chunks?: Prisma.ResumeChunkOrderByRelationAggregateInput
   careerConversations?: Prisma.CareerConversationOrderByRelationAggregateInput
   activeForCareerProfile?: Prisma.CareerProfileOrderByWithRelationInput
+  mockInterView?: Prisma.MockInterviewSessionOrderByRelationAggregateInput
 }
 
 export type ResumeWhereUniqueInput = Prisma.AtLeast<{
@@ -307,6 +309,7 @@ export type ResumeWhereUniqueInput = Prisma.AtLeast<{
   chunks?: Prisma.ResumeChunkListRelationFilter
   careerConversations?: Prisma.CareerConversationListRelationFilter
   activeForCareerProfile?: Prisma.XOR<Prisma.CareerProfileNullableScalarRelationFilter, Prisma.CareerProfileWhereInput> | null
+  mockInterView?: Prisma.MockInterviewSessionListRelationFilter
 }, "id" | "objectKey">
 
 export type ResumeOrderByWithAggregationInput = {
@@ -360,6 +363,7 @@ export type ResumeCreateInput = {
   chunks?: Prisma.ResumeChunkCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateInput = {
@@ -377,6 +381,7 @@ export type ResumeUncheckedCreateInput = {
   chunks?: Prisma.ResumeChunkUncheckedCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUpdateInput = {
@@ -394,6 +399,7 @@ export type ResumeUpdateInput = {
   chunks?: Prisma.ResumeChunkUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateInput = {
@@ -411,6 +417,7 @@ export type ResumeUncheckedUpdateInput = {
   chunks?: Prisma.ResumeChunkUncheckedUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateManyInput = {
@@ -598,6 +605,22 @@ export type ResumeUpdateOneWithoutCareerConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResumeUpdateToOneWithWhereWithoutCareerConversationsInput, Prisma.ResumeUpdateWithoutCareerConversationsInput>, Prisma.ResumeUncheckedUpdateWithoutCareerConversationsInput>
 }
 
+export type ResumeCreateNestedOneWithoutMockInterViewInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutMockInterViewInput, Prisma.ResumeUncheckedCreateWithoutMockInterViewInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutMockInterViewInput
+  connect?: Prisma.ResumeWhereUniqueInput
+}
+
+export type ResumeUpdateOneWithoutMockInterViewNestedInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutMockInterViewInput, Prisma.ResumeUncheckedCreateWithoutMockInterViewInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutMockInterViewInput
+  upsert?: Prisma.ResumeUpsertWithoutMockInterViewInput
+  disconnect?: Prisma.ResumeWhereInput | boolean
+  delete?: Prisma.ResumeWhereInput | boolean
+  connect?: Prisma.ResumeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResumeUpdateToOneWithWhereWithoutMockInterViewInput, Prisma.ResumeUpdateWithoutMockInterViewInput>, Prisma.ResumeUncheckedUpdateWithoutMockInterViewInput>
+}
+
 export type ResumeCreateNestedOneWithoutChunksInput = {
   create?: Prisma.XOR<Prisma.ResumeCreateWithoutChunksInput, Prisma.ResumeUncheckedCreateWithoutChunksInput>
   connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutChunksInput
@@ -630,6 +653,7 @@ export type ResumeCreateWithoutUserInput = {
   chunks?: Prisma.ResumeChunkCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutUserInput = {
@@ -646,6 +670,7 @@ export type ResumeUncheckedCreateWithoutUserInput = {
   chunks?: Prisma.ResumeChunkUncheckedCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutUserInput = {
@@ -705,6 +730,7 @@ export type ResumeCreateWithoutActiveForCareerProfileInput = {
   user: Prisma.AuthUserCreateNestedOneWithoutResumesInput
   chunks?: Prisma.ResumeChunkCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutResumeInput
+  mockInterView?: Prisma.MockInterviewSessionCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutActiveForCareerProfileInput = {
@@ -721,6 +747,7 @@ export type ResumeUncheckedCreateWithoutActiveForCareerProfileInput = {
   updatedAt?: Date | string
   chunks?: Prisma.ResumeChunkUncheckedCreateNestedManyWithoutResumeInput
   careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutResumeInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutActiveForCareerProfileInput = {
@@ -753,6 +780,7 @@ export type ResumeUpdateWithoutActiveForCareerProfileInput = {
   user?: Prisma.AuthUserUpdateOneRequiredWithoutResumesNestedInput
   chunks?: Prisma.ResumeChunkUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUpdateManyWithoutResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutActiveForCareerProfileInput = {
@@ -769,6 +797,7 @@ export type ResumeUncheckedUpdateWithoutActiveForCareerProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chunks?: Prisma.ResumeChunkUncheckedUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateWithoutCareerConversationsInput = {
@@ -785,6 +814,7 @@ export type ResumeCreateWithoutCareerConversationsInput = {
   user: Prisma.AuthUserCreateNestedOneWithoutResumesInput
   chunks?: Prisma.ResumeChunkCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutCareerConversationsInput = {
@@ -801,6 +831,7 @@ export type ResumeUncheckedCreateWithoutCareerConversationsInput = {
   updatedAt?: Date | string
   chunks?: Prisma.ResumeChunkUncheckedCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutCareerConversationsInput = {
@@ -833,6 +864,7 @@ export type ResumeUpdateWithoutCareerConversationsInput = {
   user?: Prisma.AuthUserUpdateOneRequiredWithoutResumesNestedInput
   chunks?: Prisma.ResumeChunkUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutCareerConversationsInput = {
@@ -848,6 +880,91 @@ export type ResumeUncheckedUpdateWithoutCareerConversationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chunks?: Prisma.ResumeChunkUncheckedUpdateManyWithoutResumeNestedInput
+  activeForCareerProfile?: Prisma.CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedUpdateManyWithoutResumeNestedInput
+}
+
+export type ResumeCreateWithoutMockInterViewInput = {
+  id?: string
+  objectKey: string
+  originalName: string
+  contentType?: string
+  fileSizeBytes: number
+  status?: $Enums.ResumeStatus
+  extractedText?: string | null
+  processingError?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.AuthUserCreateNestedOneWithoutResumesInput
+  chunks?: Prisma.ResumeChunkCreateNestedManyWithoutResumeInput
+  careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutResumeInput
+  activeForCareerProfile?: Prisma.CareerProfileCreateNestedOneWithoutActiveResumeInput
+}
+
+export type ResumeUncheckedCreateWithoutMockInterViewInput = {
+  id?: string
+  userId: string
+  objectKey: string
+  originalName: string
+  contentType?: string
+  fileSizeBytes: number
+  status?: $Enums.ResumeStatus
+  extractedText?: string | null
+  processingError?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chunks?: Prisma.ResumeChunkUncheckedCreateNestedManyWithoutResumeInput
+  careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutResumeInput
+  activeForCareerProfile?: Prisma.CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput
+}
+
+export type ResumeCreateOrConnectWithoutMockInterViewInput = {
+  where: Prisma.ResumeWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutMockInterViewInput, Prisma.ResumeUncheckedCreateWithoutMockInterViewInput>
+}
+
+export type ResumeUpsertWithoutMockInterViewInput = {
+  update: Prisma.XOR<Prisma.ResumeUpdateWithoutMockInterViewInput, Prisma.ResumeUncheckedUpdateWithoutMockInterViewInput>
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutMockInterViewInput, Prisma.ResumeUncheckedCreateWithoutMockInterViewInput>
+  where?: Prisma.ResumeWhereInput
+}
+
+export type ResumeUpdateToOneWithWhereWithoutMockInterViewInput = {
+  where?: Prisma.ResumeWhereInput
+  data: Prisma.XOR<Prisma.ResumeUpdateWithoutMockInterViewInput, Prisma.ResumeUncheckedUpdateWithoutMockInterViewInput>
+}
+
+export type ResumeUpdateWithoutMockInterViewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  contentType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumResumeStatusFieldUpdateOperationsInput | $Enums.ResumeStatus
+  extractedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.AuthUserUpdateOneRequiredWithoutResumesNestedInput
+  chunks?: Prisma.ResumeChunkUpdateManyWithoutResumeNestedInput
+  careerConversations?: Prisma.CareerConversationUpdateManyWithoutResumeNestedInput
+  activeForCareerProfile?: Prisma.CareerProfileUpdateOneWithoutActiveResumeNestedInput
+}
+
+export type ResumeUncheckedUpdateWithoutMockInterViewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  contentType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumResumeStatusFieldUpdateOperationsInput | $Enums.ResumeStatus
+  extractedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chunks?: Prisma.ResumeChunkUncheckedUpdateManyWithoutResumeNestedInput
+  careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput
 }
 
@@ -865,6 +982,7 @@ export type ResumeCreateWithoutChunksInput = {
   user: Prisma.AuthUserCreateNestedOneWithoutResumesInput
   careerConversations?: Prisma.CareerConversationCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutChunksInput = {
@@ -881,6 +999,7 @@ export type ResumeUncheckedCreateWithoutChunksInput = {
   updatedAt?: Date | string
   careerConversations?: Prisma.CareerConversationUncheckedCreateNestedManyWithoutResumeInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedCreateNestedOneWithoutActiveResumeInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutChunksInput = {
@@ -913,6 +1032,7 @@ export type ResumeUpdateWithoutChunksInput = {
   user?: Prisma.AuthUserUpdateOneRequiredWithoutResumesNestedInput
   careerConversations?: Prisma.CareerConversationUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutChunksInput = {
@@ -929,6 +1049,7 @@ export type ResumeUncheckedUpdateWithoutChunksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateManyUserInput = {
@@ -958,6 +1079,7 @@ export type ResumeUpdateWithoutUserInput = {
   chunks?: Prisma.ResumeChunkUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutUserInput = {
@@ -974,6 +1096,7 @@ export type ResumeUncheckedUpdateWithoutUserInput = {
   chunks?: Prisma.ResumeChunkUncheckedUpdateManyWithoutResumeNestedInput
   careerConversations?: Prisma.CareerConversationUncheckedUpdateManyWithoutResumeNestedInput
   activeForCareerProfile?: Prisma.CareerProfileUncheckedUpdateOneWithoutActiveResumeNestedInput
+  mockInterView?: Prisma.MockInterviewSessionUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateManyWithoutUserInput = {
@@ -997,11 +1120,13 @@ export type ResumeUncheckedUpdateManyWithoutUserInput = {
 export type ResumeCountOutputType = {
   chunks: number
   careerConversations: number
+  mockInterView: number
 }
 
 export type ResumeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chunks?: boolean | ResumeCountOutputTypeCountChunksArgs
   careerConversations?: boolean | ResumeCountOutputTypeCountCareerConversationsArgs
+  mockInterView?: boolean | ResumeCountOutputTypeCountMockInterViewArgs
 }
 
 /**
@@ -1028,6 +1153,13 @@ export type ResumeCountOutputTypeCountCareerConversationsArgs<ExtArgs extends ru
   where?: Prisma.CareerConversationWhereInput
 }
 
+/**
+ * ResumeCountOutputType without action
+ */
+export type ResumeCountOutputTypeCountMockInterViewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MockInterviewSessionWhereInput
+}
+
 
 export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1045,6 +1177,7 @@ export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   chunks?: boolean | Prisma.Resume$chunksArgs<ExtArgs>
   careerConversations?: boolean | Prisma.Resume$careerConversationsArgs<ExtArgs>
   activeForCareerProfile?: boolean | Prisma.Resume$activeForCareerProfileArgs<ExtArgs>
+  mockInterView?: boolean | Prisma.Resume$mockInterViewArgs<ExtArgs>
   _count?: boolean | Prisma.ResumeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resume"]>
 
@@ -1098,6 +1231,7 @@ export type ResumeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   chunks?: boolean | Prisma.Resume$chunksArgs<ExtArgs>
   careerConversations?: boolean | Prisma.Resume$careerConversationsArgs<ExtArgs>
   activeForCareerProfile?: boolean | Prisma.Resume$activeForCareerProfileArgs<ExtArgs>
+  mockInterView?: boolean | Prisma.Resume$mockInterViewArgs<ExtArgs>
   _count?: boolean | Prisma.ResumeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ResumeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1114,6 +1248,7 @@ export type $ResumePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     chunks: Prisma.$ResumeChunkPayload<ExtArgs>[]
     careerConversations: Prisma.$CareerConversationPayload<ExtArgs>[]
     activeForCareerProfile: Prisma.$CareerProfilePayload<ExtArgs> | null
+    mockInterView: Prisma.$MockInterviewSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1525,6 +1660,7 @@ export interface Prisma__ResumeClient<T, Null = never, ExtArgs extends runtime.T
   chunks<T extends Prisma.Resume$chunksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$chunksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumeChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   careerConversations<T extends Prisma.Resume$careerConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$careerConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CareerConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activeForCareerProfile<T extends Prisma.Resume$activeForCareerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$activeForCareerProfileArgs<ExtArgs>>): Prisma.Prisma__CareerProfileClient<runtime.Types.Result.GetResult<Prisma.$CareerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  mockInterView<T extends Prisma.Resume$mockInterViewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$mockInterViewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MockInterviewSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2030,6 +2166,30 @@ export type Resume$activeForCareerProfileArgs<ExtArgs extends runtime.Types.Exte
    */
   include?: Prisma.CareerProfileInclude<ExtArgs> | null
   where?: Prisma.CareerProfileWhereInput
+}
+
+/**
+ * Resume.mockInterView
+ */
+export type Resume$mockInterViewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MockInterviewSession
+   */
+  select?: Prisma.MockInterviewSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MockInterviewSession
+   */
+  omit?: Prisma.MockInterviewSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MockInterviewSessionInclude<ExtArgs> | null
+  where?: Prisma.MockInterviewSessionWhereInput
+  orderBy?: Prisma.MockInterviewSessionOrderByWithRelationInput | Prisma.MockInterviewSessionOrderByWithRelationInput[]
+  cursor?: Prisma.MockInterviewSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MockInterviewSessionScalarFieldEnum | Prisma.MockInterviewSessionScalarFieldEnum[]
 }
 
 /**

@@ -14,7 +14,8 @@ model Resume {
   chunks          ResumeChunk[]
 
   careerConversations    CareerConversation[]
-  activeForCareerProfile CareerProfile?       @relation("ActiveCareerResume")
+  activeForCareerProfile CareerProfile?         @relation("ActiveCareerResume")
+  mockInterView          MockInterviewSession[]
 
   @@index([userId, createdAt])
   @@map("resumes")

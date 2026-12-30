@@ -60,6 +60,8 @@ export const ModelName = {
   CareerPracticeSession: 'CareerPracticeSession',
   CareerPracticeQuestion: 'CareerPracticeQuestion',
   CareerPracticeAnswer: 'CareerPracticeAnswer',
+  MockInterviewSession: 'MockInterviewSession',
+  MockInterviewTurn: 'MockInterviewTurn',
   ResumeChunk: 'ResumeChunk',
   Resume: 'Resume'
 } as const
@@ -220,6 +222,43 @@ export const CareerPracticeAnswerScalarFieldEnum = {
 export type CareerPracticeAnswerScalarFieldEnum = (typeof CareerPracticeAnswerScalarFieldEnum)[keyof typeof CareerPracticeAnswerScalarFieldEnum]
 
 
+export const MockInterviewSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  resumeId: 'resumeId',
+  resumeName: 'resumeName',
+  targetRole: 'targetRole',
+  jobDescription: 'jobDescription',
+  status: 'status',
+  questionCount: 'questionCount',
+  overallScore: 'overallScore',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type MockInterviewSessionScalarFieldEnum = (typeof MockInterviewSessionScalarFieldEnum)[keyof typeof MockInterviewSessionScalarFieldEnum]
+
+
+export const MockInterviewTurnScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  topic: 'topic',
+  difficulty: 'difficulty',
+  question: 'question',
+  isFollowUp: 'isFollowUp',
+  candidateAnswer: 'candidateAnswer',
+  feedback: 'feedback',
+  score: 'score',
+  rubric: 'rubric',
+  createdAt: 'createdAt',
+  answeredAt: 'answeredAt'
+} as const
+
+export type MockInterviewTurnScalarFieldEnum = (typeof MockInterviewTurnScalarFieldEnum)[keyof typeof MockInterviewTurnScalarFieldEnum]
+
+
 export const ResumeChunkScalarFieldEnum = {
   id: 'id',
   resumeId: 'resumeId',
@@ -257,6 +296,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -271,4 +318,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

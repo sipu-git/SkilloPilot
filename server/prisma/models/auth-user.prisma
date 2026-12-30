@@ -12,6 +12,7 @@ model AuthUser {
   resumes              Resume[]
   careerConversations  CareerConversation[]
   careerPraticeSession CareerPracticeSession[]
+  mockInterView        MockInterviewSession[]
 
   @@map("auth_users")
 }

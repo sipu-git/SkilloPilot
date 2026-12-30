@@ -1,0 +1,12 @@
+enum MockInterviewSessionStatus {
+    PREPARING
+    IN_PROGRESS
+    COMPLETED
+    FAILED
+}
+
+enum MockInterviewDifficulty {
+    EASY
+    MEDIUM
+    HARD
+}
