@@ -1,8 +1,8 @@
-import { chatModel } from "../rag-integration/generations/chat-model.service.js";
+import { geminiModel } from "../../core/llm-models/gemini-model.js";
 
 export async function answerGeneralQuestion(question: string): Promise<string> {
   const generationStart = performance.now();
-  const response = await chatModel.invoke([
+  const response = await geminiModel.invoke([
     [
       "system",
       "You are SkillPilot, a helpful career and general-purpose assistant. Answer the user's question directly and concisely. Do not claim to know personal resume details unless they were provided in the current conversation.",

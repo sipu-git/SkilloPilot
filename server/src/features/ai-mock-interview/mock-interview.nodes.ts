@@ -2,15 +2,18 @@ import z from "zod/v3";
 import { prisma } from "../../core/db/prisma.js";
 import { readCareerProfileContext } from "../agents/career-context.service.js";
 import { analyzeJobDescription } from "../job-analysis/analysis.service.js";
-import { chatModel } from "../rag-integration/generations/chat-model.service.js";
 import { loadResumeChunks } from "../rag-integration/retrieval/resume-retrieval.service.js";
-import { evaluationSchema, InterviewEvaluation, interviewPlanSchema } from "./mock-interview.schema.js";
+import {
+    CommunicationEvaluation, communicationEvaluationSchema,
+    evaluationSchema, InterviewEvaluation, interviewPlanSchema
+} from "./mock-interview.schema.js";
 import { InterviewState } from "./mock-interview.states.js";
+import { groqModel } from "../../core/llm-models/groq.models.js";
 
-const planModel = chatModel.withStructuredOutput<z.infer<typeof interviewPlanSchema>>(interviewPlanSchema);
+const planModel = groqModel.withStructuredOutput<z.infer<typeof interviewPlanSchema>>(interviewPlanSchema);
 
-const answerEvaluationModel = chatModel.withStructuredOutput<InterviewEvaluation>(evaluationSchema);
-
+const answerEvaluationModel = groqModel.withStructuredOutput<InterviewEvaluation>(evaluationSchema);
+const communicationModel = groqModel.withStructuredOutput<CommunicationEvaluation>(communicationEvaluationSchema);
 type InterviewStateType = typeof InterviewState.State;
 
 export const MockInterviewNodes = {
@@ -149,5 +152,37 @@ export const MockInterviewNodes = {
         });
 
         return { evaluation };
+    },
+    async evaluateInterviewCommunicationNode(state: InterviewStateType) {
+        if (!state.rawTranscript || !state.speechMetrics) {
+            throw new Error("Voice transcript and speech measurements are required.");
+        }
+
+        const communicationEvaluation = await communicationModel.invoke([
+            [
+                "system",
+                [
+                    "Coach the candidate's spoken interview communication.",
+                    "Evaluate fluency, grammar, vocabulary, clarity, answer structure, filler control, and pace.",
+                    "Use the supplied speech measurements as estimates and explain their limits.",
+                    "Use the raw transcript for communication scoring.",
+                    "Do not infer accent, pronunciation, emotion, or confidence from transcript text.",
+                    "Do not treat transcript recognition errors as candidate mistakes.",
+                    "Give specific, respectful, actionable advice.",
+                    "Return every score from 0 to 100.",
+                ].join(" "),
+            ],
+            [
+                "human",
+                JSON.stringify({
+                    question: state.currentQuestion,
+                    topic: state.currentTopic,
+                    transcript: state.rawTranscript,
+                    speechMetrics: state.speechMetrics,
+                }),
+            ],
+        ]);
+
+        return { communicationEvaluation };
     }
 }

@@ -110,6 +110,20 @@ export function InterviewFeedbackCard({ turn, className }: { turn: MockInterview
             ))}
           </ul>
         ) : null}
+        {turn.communicationScore !== null ? (
+          <section className="rounded-xl border border-primary/15 bg-accent/35 p-4" aria-label="Speaking communication feedback">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-sm font-semibold text-foreground">Speaking feedback</h4>
+              <Badge variant="accent">{turn.communicationScore}/100</Badge>
+            </div>
+            {turn.communicationFeedback ? <p className="mt-2 text-sm leading-6 text-muted-foreground">{turn.communicationFeedback}</p> : null}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {turn.wordsPerMinute !== null ? <Badge variant="outline">{turn.wordsPerMinute} words/min</Badge> : null}
+              {turn.fillerWordCount !== null ? <Badge variant="outline">{turn.fillerWordCount} filler words</Badge> : null}
+              {turn.pauseCount !== null ? <Badge variant="outline">{turn.pauseCount} pauses</Badge> : null}
+            </div>
+          </section>
+        ) : null}
       </CardContent>
     </Card>
   );

@@ -9,9 +9,26 @@ const MOCK_INTERVIEW_TURN_FIELDS = gql`
     question
     isFollowUp
     candidateAnswer
+    rawTranscript
+    voiceStatus
+    audioContentType
+    audioSizeBytes
+    audioDurationMs
+    transcriptionError
+    wordsPerMinute
+    fillerWordCount
+    pauseCount
+    longPauseCount
     feedback
     score
     rubric {
+      criterion
+      score
+      feedback
+    }
+    communicationScore
+    communicationFeedback
+    communicationRubric {
       criterion
       score
       feedback
@@ -28,9 +45,11 @@ const MOCK_INTERVIEW_SESSION_FIELDS = gql`
     resumeName
     targetRole
     jobDescription
+    mode
     status
     questionCount
     overallScore
+    communicationScore
     createdAt
     updatedAt
     completedAt
@@ -65,6 +84,55 @@ export const SUBMIT_MOCK_INTERVIEW_ANSWER = gql`
       sessionId
       status
       overallScore
+      communicationScore
+      answeredTurn {
+        ...MockInterviewTurnFields
+      }
+      nextTurn {
+        ...MockInterviewTurnFields
+      }
+    }
+  }
+  ${MOCK_INTERVIEW_TURN_FIELDS}
+`;
+
+export const CREATE_MOCK_INTERVIEW_AUDIO_UPLOAD = gql`
+  mutation CreateMockInterviewAudioUpload(
+    $input: CreateMockInterviewAudioUploadInput!
+  ) {
+    createMockInterviewAudioUpload(input: $input) {
+      sessionId
+      turnId
+      uploadUrl
+      voiceStatus
+      fields {
+        name
+        value
+      }
+    }
+  }
+`;
+
+export const COMPLETE_MOCK_INTERVIEW_AUDIO_UPLOAD = gql`
+  mutation CompleteMockInterviewAudioUpload(
+    $input: CompleteMockInterviewAudioUploadInput!
+  ) {
+    completeMockInterviewAudioUpload(input: $input) {
+      ...MockInterviewTurnFields
+    }
+  }
+  ${MOCK_INTERVIEW_TURN_FIELDS}
+`;
+
+export const SUBMIT_MOCK_INTERVIEW_VOICE_ANSWER = gql`
+  mutation SubmitMockInterviewVoiceAnswer(
+    $input: SubmitMockInterviewVoiceAnswerInput!
+  ) {
+    submitMockInterviewVoiceAnswer(input: $input) {
+      sessionId
+      status
+      overallScore
+      communicationScore
       answeredTurn {
         ...MockInterviewTurnFields
       }

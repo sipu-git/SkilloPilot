@@ -1,9 +1,9 @@
 import { GraphQLError } from "graphql/error";
 import { z } from "zod";
 import { prisma } from "../../../core/db/prisma.js";
-import { nvidiaChatModel } from "../../job-finder/nvidia-model.js";
 import { JobFinderState, RankedJob } from "../states/job-finder.states.js";
 import { searchAdzunaJobs } from "../../job-finder/adzuna-job.service.js";
+import { nvidiaChatModel } from "../../../core/llm-models/nvidia-model.js";
 
 const rankingSchema = z.object({
     matches: z.array(

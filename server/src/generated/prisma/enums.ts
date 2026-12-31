@@ -54,6 +54,27 @@ export const MockInterviewDifficulty = {
 export type MockInterviewDifficulty = (typeof MockInterviewDifficulty)[keyof typeof MockInterviewDifficulty]
 
 
+export const MockInterviewMode = {
+  TEXT: 'TEXT',
+  VOICE: 'VOICE'
+} as const
+
+export type MockInterviewMode = (typeof MockInterviewMode)[keyof typeof MockInterviewMode]
+
+
+export const MockInterviewVoiceStatus = {
+  NOT_REQUIRED: 'NOT_REQUIRED',
+  UPLOAD_PENDING: 'UPLOAD_PENDING',
+  TRANSCRIBING: 'TRANSCRIBING',
+  TRANSCRIBED: 'TRANSCRIBED',
+  EVALUATING: 'EVALUATING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type MockInterviewVoiceStatus = (typeof MockInterviewVoiceStatus)[keyof typeof MockInterviewVoiceStatus]
+
+
 export const ResumeStatus = {
   UPLOAD_PENDING: 'UPLOAD_PENDING',
   PROCESSING: 'PROCESSING',

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono, Geist } from "next/font/google";
 import { ApolloWrapper } from "@/lib/apollo/apollo-wrapper";
 import { AuthSessionSync } from "@/features/auth/auth-session-sync";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ReduxProvider } from "@/lib/redux/provider";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,7 +53,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={cn(inter.variable, plusJakarta.variable, jetbrainsMono.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-dvh bg-background text-foreground antialiased transition-colors duration-150">
         <a

@@ -1,9 +1,7 @@
-import { chatModel } from "../rag-integration/generations/chat-model.service.js";
+import { geminiModel } from "../../core/llm-models/gemini-model.js";
 import { jobAnalysisSchema, type JobAnalysis } from "./job-analysis.schema.js";
 
-const structuredJobAnalysisModel = chatModel.withStructuredOutput<JobAnalysis>(
-  jobAnalysisSchema,
-);
+const structuredJobAnalysisModel = geminiModel.withStructuredOutput<JobAnalysis>(jobAnalysisSchema);
 
 function normalizeText(value: string): string {
   return value.trim().replace(/\s+/g, " ").toLowerCase();

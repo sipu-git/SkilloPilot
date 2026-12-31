@@ -1,4 +1,4 @@
-import { chatModel } from "../generations/chat-model.service.js";
+import { geminiModel } from "../../../core/llm-models/gemini-model.js";
 import { searchResumeChunks, type RetrievedResumeChunk } from "../retrieval/resume-retrieval.service.js";
 
 interface AnswerResumeQuestionInput {
@@ -51,7 +51,7 @@ export async function answerResumeQuestion({ resumeId, userId, question }: Answe
     })
         .join("\n\n---\n\n");
 
-    const response = await chatModel.invoke([
+    const response = await geminiModel.invoke([
         [
             "system",
             [

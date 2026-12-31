@@ -13,8 +13,10 @@ import { JobFinderTypesDef } from "../../features/job-finder/graphql/job-finder.
 import { JobFinderResolver } from "../../features/job-finder/graphql/job-finder.resolver.js";
 import { DailyPracticeTypesDef } from "../../features/career-pratice-mcqs/graphql/career-pratice.query.js";
 import { DailyPracticeResolver } from "../../features/career-pratice-mcqs/graphql/career-pratice.resolver.js";
-import { MockInterviewTypesDef } from "../../features/ai-mock-interview/graphql/mock-interview.query.js";
-import { MockInterviewResolver } from "../../features/ai-mock-interview/graphql/mock-interview.resolver.js";
+import { MockInterviewTypesDef } from "../../features/ai-mock-interview/graphql/queries/mock-interview.query.js";
+import { MockInterviewMutationResolver } from "../../features/ai-mock-interview/graphql/resolvers/mutation.resolver.js";
+import { MockInterviewQueryResolver } from "../../features/ai-mock-interview/graphql/resolvers/query.resolver.js";
+import { uploadResolver as MockInterviewUploadResolver } from "../../features/ai-mock-interview/graphql/resolvers/upload.resolver.js";
 
 export interface GraphQLContext {
   prisma: PrismaClient;
@@ -52,13 +54,14 @@ export const resolvers = {
     ...QueryResolver.Query,
     ...DashboardResolver.Query,
     ...JobFinderResolver.Query,
-    ...MockInterviewResolver.Query
+    ...MockInterviewQueryResolver
   },
   Mutation: {
     ...authResolver.Mutation,
     ...mutationResolver.Mutation,
     ...DashboardResolver.Mutation,
     ...DailyPracticeResolver.Mutation,
-    ...MockInterviewResolver.Mutation
+    ...MockInterviewMutationResolver,
+    ...MockInterviewUploadResolver
   },
 };

@@ -22,7 +22,9 @@ const envSchema = z.object({
   ADZUNA_APP_KEY: z.string().min(1, "ADZUNA_APP_KEY is required"),
   ADZUNA_COUNTRY: z.string().regex(/^[a-z]{2}$/, "ADZUNA_COUNTRY must be a two-letter lowercase country code").default("in"),
   NVIDIA_API_KEY: z.string().min(1, "NVIDIA_API_KEY is required"),
+  GROQ_API_KEY: z.string().min(1, "GROQ_API_KEY is required"),
   NVIDIA_MODEL: z.string().min(1).default("deepseek-ai/deepseek-v4-flash"),
+  GROQ_MODEL: z.string().min(1).default("openai/gpt-oss-120b"),
 });
 
 export const env = envSchema.parse(process.env);

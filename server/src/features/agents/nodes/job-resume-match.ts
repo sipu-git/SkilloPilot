@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { JobResumeMatchState, RequirementCategory } from "../states/job-resume-match.state.js";
-import { chatModel } from "../../rag-integration/generations/chat-model.service.js";
+import { RequirementCategory } from "../states/job-resume-match.state.js";
 import { EvidenceItem, JobAnalysis } from "../../job-analysis/job-analysis.schema.js";
+import { geminiModel } from "../../../core/llm-models/gemini-model.js";
 
 
 type JobRequirement = {
@@ -32,7 +32,7 @@ const comparisonOutputSchema = z.object({
 
 type ComparisonOutput = z.infer<typeof comparisonOutputSchema>;
 
-export const comparisonModel =chatModel.withStructuredOutput<ComparisonOutput>(comparisonOutputSchema);
+export const comparisonModel = geminiModel.withStructuredOutput<ComparisonOutput>(comparisonOutputSchema);
 
 export function normalizeText(value: string): string {
   return value.trim().replace(/\s+/g, " ").toLowerCase();
@@ -41,7 +41,7 @@ export function normalizeText(value: string): string {
 export function buildRequirements(analysis: JobAnalysis): JobRequirement[] {
   const requirements: JobRequirement[] = [];
 
-  const addItems = (prefix: string,category: RequirementCategory,items: EvidenceItem[]) => {
+  const addItems = (prefix: string, category: RequirementCategory, items: EvidenceItem[]) => {
     items.forEach((item, index) => {
       requirements.push({
         id: `${prefix}-${index + 1}`,
@@ -55,7 +55,7 @@ export function buildRequirements(analysis: JobAnalysis): JobRequirement[] {
   addItems("required-skill", "required_skill", analysis.requiredSkills);
   addItems("preferred-skill", "preferred_skill", analysis.preferredSkills);
   addItems("responsibility", "responsibility", analysis.responsibilities);
-  addItems("experience","experience",  analysis.experienceRequirements);
+  addItems("experience", "experience", analysis.experienceRequirements);
   addItems("education", "education", analysis.educationRequirements);
 
   return requirements;

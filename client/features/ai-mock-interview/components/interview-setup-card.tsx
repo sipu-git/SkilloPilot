@@ -1,30 +1,36 @@
-import { FileText, Sparkles } from "lucide-react";
+import { FileText, Mic2, Sparkles, Type } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import type { MockInterviewMode } from "../mock-interview.types";
+import { Spinner } from "@/components/ui/spinner";
 
 export function InterviewSetupCard({
   resumes,
   selectedResumeId,
   jobDescription,
   questionCount,
+  mode,
   loading,
   resumesLoading,
   onResumeChange,
   onJobDescriptionChange,
   onQuestionCountChange,
+  onModeChange,
   onStart,
 }: {
   resumes: Array<{ id: string; originalName: string; status: string; isActive: boolean }>;
   selectedResumeId: string;
   jobDescription: string;
   questionCount: number;
+  mode: MockInterviewMode;
   loading: boolean;
   resumesLoading: boolean;
   onResumeChange: (resumeId: string) => void;
   onJobDescriptionChange: (value: string) => void;
   onQuestionCountChange: (value: number) => void;
+  onModeChange: (value: MockInterviewMode) => void;
   onStart: () => void;
 }) {
   const selectedResume = resumes.find((resume) => resume.id === selectedResumeId);
@@ -45,6 +51,36 @@ export function InterviewSetupCard({
         </div>
       </CardHeader>
       <CardContent className="space-y-5 p-5 sm:p-6">
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-medium text-foreground">Choose your practice format</legend>
+          <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Interview answer format">
+            {([
+              { value: "TEXT", label: "Text interview", description: "Write each answer and get feedback on its content.", Icon: Type },
+              { value: "VOICE", label: "Voice interview", description: "Speak your answer and review communication feedback too.", Icon: Mic2 },
+            ] as const).map(({ value, label, description, Icon }) => {
+              const selected = mode === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  disabled={loading}
+                  onClick={() => onModeChange(value)}
+                  className={`flex min-h-24 items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 ${selected ? "border-primary/50 bg-accent/55 shadow-sm" : "border-border/70 bg-surface/60 hover:border-primary/25 hover:bg-surface-muted/40"}`}
+                >
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${selected ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-foreground">{label}</span>
+                    <span className="mt-1 block text-xs leading-5 text-muted-foreground">{description}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
         <section aria-labelledby="interview-resume-label" className="space-y-3 rounded-xl border border-border bg-surface/70 p-4">
           <div className="flex items-center gap-3">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary" aria-hidden="true">
@@ -129,7 +165,7 @@ export function InterviewSetupCard({
             </select>
           </div>
           <Button type="button" onClick={onStart} disabled={!canStart} className="min-h-11 sm:min-w-52">
-            {loading ? "Preparing your interview…" : "Start mock interview"}
+            {loading ? <span><Spinner />Preparing your interview…</span> : "Start mock interview"}
             {!loading ? <Sparkles aria-hidden="true" /> : null}
           </Button>
         </div>

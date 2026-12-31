@@ -10,3 +10,18 @@ enum MockInterviewDifficulty {
     MEDIUM
     HARD
 }
+
+enum MockInterviewMode {
+    TEXT
+    VOICE
+}
+
+enum MockInterviewVoiceStatus {
+    NOT_REQUIRED
+    UPLOAD_PENDING
+    TRANSCRIBING
+    TRANSCRIBED
+    EVALUATING
+    COMPLETED
+    FAILED
+}

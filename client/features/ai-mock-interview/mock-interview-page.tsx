@@ -16,6 +16,8 @@ import {
   SUBMIT_MOCK_INTERVIEW_ANSWER,
 } from "./mock-interview.graphql";
 import type {
+  MockInterviewAnswerResult,
+  MockInterviewMode,
   MockInterviewSession,
   MockInterviewTurn,
   MyMockInterviewSessionsData,
@@ -28,6 +30,7 @@ import type {
 import { InterviewFeedbackCard, InterviewQuestionCard } from "./components/interview-question-card";
 import { InterviewResultsPanel } from "./components/interview-results-panel";
 import { InterviewSetupCard } from "./components/interview-setup-card";
+import { VoiceAnswerCard } from "./components/voice-answer-card";
 import { useRouter } from "next/navigation";
 
 function formatSessionDate(value: string) {
@@ -67,7 +70,7 @@ function RecentInterviewSessions({
               <span className="flex items-start justify-between gap-2">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-foreground">{session.targetRole || "Role-based interview"}</span>
-                  <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><Clock3 className="size-3" aria-hidden="true" />{formatSessionDate(session.updatedAt)}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-1 text-xs text-muted-foreground"><Clock3 className="size-3" aria-hidden="true" />{formatSessionDate(session.updatedAt)}<span aria-hidden="true">·</span>{session.mode === "VOICE" ? "Voice" : "Text"}</span>
                 </span>
                 <Badge variant={session.status === "COMPLETED" ? "supported" : session.status === "IN_PROGRESS" ? "accent" : "unavailable"}>
                   {session.status === "COMPLETED" ? `${session.overallScore ?? 0}%` : session.status === "IN_PROGRESS" ? "In progress" : session.status.toLowerCase()}
@@ -86,6 +89,7 @@ export function MockInterviewPage() {
   const [selectedResumeId, setSelectedResumeId] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [questionCount, setQuestionCount] = useState(8);
+  const [mode, setMode] = useState<MockInterviewMode>("TEXT");
   const [answer, setAnswer] = useState("");
   const [latestFeedbackId, setLatestFeedbackId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -103,8 +107,8 @@ export function MockInterviewPage() {
 
   const resumes = resumesQuery.data?.careerResumes ?? [];
   const sessions = sessionsQuery.data?.myMockInterviewSessions ?? [];
-  const currentTurn = session?.turns.find((turn) => !turn.candidateAnswer) ?? null;
-  const answeredTurns = session?.turns.filter((turn) => Boolean(turn.candidateAnswer)) ?? [];
+  const currentTurn = session?.turns.find((turn) => !turn.answeredAt) ?? null;
+  const answeredTurns = session?.turns.filter((turn) => Boolean(turn.answeredAt)) ?? [];
   const feedbackTurn = session?.turns.find((turn) => turn.id === latestFeedbackId)
     ?? answeredTurns[answeredTurns.length - 1]
     ?? null;
@@ -126,6 +130,7 @@ export function MockInterviewPage() {
             resumeId: selectedResumeId,
             jobDescription,
             questionCount,
+            mode,
           },
         },
       });
@@ -155,32 +160,38 @@ export function MockInterviewPage() {
       });
       const result = response.data?.submitMockInterviewAnswer;
       if (!result) throw new Error("The server did not return feedback for your answer.");
-
-      setSession((previous) => previous ? {
-        ...previous,
-        status: result.status,
-        overallScore: result.overallScore ?? previous.overallScore,
-        completedAt: result.status === "COMPLETED" ? new Date().toISOString() : previous.completedAt,
-        turns: previous.turns.map((turn) => turn.id === result.answeredTurn.id ? result.answeredTurn : turn),
-      } : previous);
-      setLatestFeedbackId(result.answeredTurn.id);
-      setAnswer("");
-      void sessionsQuery.refetch().catch(() => undefined);
+      applyAnswerResult(result);
     } catch (error) {
       setActionError(parseApolloError(error, "Could not submit your answer.").message);
     }
   }
 
+  function applyAnswerResult(result: MockInterviewAnswerResult) {
+    setSession((previous) => previous ? {
+      ...previous,
+      status: result.status,
+      overallScore: result.overallScore ?? previous.overallScore,
+      communicationScore: result.communicationScore ?? previous.communicationScore,
+      completedAt: result.status === "COMPLETED" ? new Date().toISOString() : previous.completedAt,
+      turns: previous.turns.map((turn) => turn.id === result.answeredTurn.id ? result.answeredTurn : turn),
+    } : previous);
+    setLatestFeedbackId(result.answeredTurn.id);
+    setAnswer("");
+    void sessionsQuery.refetch().catch(() => undefined);
+  }
+
   function handleSelectSession(selected: MockInterviewSession) {
     setSession(selected);
+    setMode(selected.mode);
     setAnswer("");
-    const previousAnswers = selected.turns.filter((turn) => Boolean(turn.candidateAnswer));
+    const previousAnswers = selected.turns.filter((turn) => Boolean(turn.answeredAt));
     setLatestFeedbackId(previousAnswers[previousAnswers.length - 1]?.id ?? null);
     setActionError(null);
   }
 
   function handleStartAnother() {
     setSession(null);
+    setMode("TEXT");
     setLatestFeedbackId(null);
     setAnswer("");
     setActionError(null);
@@ -221,11 +232,13 @@ export function MockInterviewPage() {
                 selectedResumeId={selectedResumeId}
                 jobDescription={jobDescription}
                 questionCount={questionCount}
+                mode={mode}
                 loading={starting}
                 resumesLoading={resumesQuery.loading}
                 onResumeChange={setSelectedResumeId}
                 onJobDescriptionChange={setJobDescription}
                 onQuestionCountChange={setQuestionCount}
+                onModeChange={setMode}
                 onStart={() => void handleStart()}
               />
             ) : session.status === "COMPLETED" ? (
@@ -233,14 +246,24 @@ export function MockInterviewPage() {
             ) : currentTurn ? (
               <>
                 {feedbackTurn ? <InterviewFeedbackCard turn={feedbackTurn} /> : null}
-                <InterviewQuestionCard
-                  turn={currentTurn}
-                  total={session.questionCount}
-                  answer={answer}
-                  submitting={submitting}
-                  onAnswerChange={setAnswer}
-                  onSubmit={() => void handleSubmitAnswer()}
-                />
+                {session.mode === "VOICE" ? (
+                  <VoiceAnswerCard
+                    sessionId={session.id}
+                    turn={currentTurn}
+                    total={session.questionCount}
+                    submitting={submitting}
+                    onAnswerSubmitted={applyAnswerResult}
+                  />
+                ) : (
+                  <InterviewQuestionCard
+                    turn={currentTurn}
+                    total={session.questionCount}
+                    answer={answer}
+                    submitting={submitting}
+                    onAnswerChange={setAnswer}
+                    onSubmit={() => void handleSubmitAnswer()}
+                  />
+                )}
               </>
             ) : (
               <Card><CardContent className="space-y-3 p-6">
@@ -256,8 +279,8 @@ export function MockInterviewPage() {
               <Card>
                 <CardContent className="space-y-4 p-4">
                   <div className="flex items-start gap-3">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-primary" aria-hidden="true"><FileText className="size-4" /></div>
-                    <div className="min-w-0"><p className="text-sm font-semibold text-foreground">Interview context</p><p className="mt-1 break-all text-xs text-muted-foreground">{session.resumeName || "Saved resume"}</p></div>
+                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-primary" aria-hidden="true">{session.mode === "VOICE" ? <Mic2 className="size-4" /> : <FileText className="size-4" />}</div>
+                    <div className="min-w-0"><p className="text-sm font-semibold text-foreground">{session.mode === "VOICE" ? "Voice interview" : "Text interview"}</p><p className="mt-1 break-all text-xs text-muted-foreground">{session.resumeName || "Saved resume"}</p></div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 border-t border-border/70 pt-3">
                     <div className="rounded-xl bg-surface-muted/50 p-3"><p className="text-xs text-muted-foreground">Questions</p><p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{session.questionCount}</p></div>
@@ -267,8 +290,8 @@ export function MockInterviewPage() {
                 </CardContent>
               </Card>
             ) : (
-              <Card className="border-primary/15 bg-gradient-to-br from-accent/55 via-card/90 to-card">
-                <CardContent className="p-5">
+              <Card className="border-primary/15 bg-gradient-to-br p-2 from-accent/55 via-card/90 to-card">
+                <CardContent className="">
                   <div className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary" aria-hidden="true"><Sparkles className="size-5" /></div>
                   <h2 className="mt-3 text-sm font-semibold text-foreground">A focused practice loop</h2>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">One question at a time. Feedback after each answer. Your interview history stays available here.</p>

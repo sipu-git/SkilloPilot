@@ -29,11 +29,13 @@ export type AggregateMockInterviewSession = {
 export type MockInterviewSessionAvgAggregateOutputType = {
   questionCount: number | null
   overallScore: number | null
+  communicationScore: number | null
 }
 
 export type MockInterviewSessionSumAggregateOutputType = {
   questionCount: number | null
   overallScore: number | null
+  communicationScore: number | null
 }
 
 export type MockInterviewSessionMinAggregateOutputType = {
@@ -43,9 +45,11 @@ export type MockInterviewSessionMinAggregateOutputType = {
   resumeName: string | null
   targetRole: string | null
   jobDescription: string | null
+  mode: $Enums.MockInterviewMode | null
   status: $Enums.MockInterviewSessionStatus | null
   questionCount: number | null
   overallScore: number | null
+  communicationScore: number | null
   createdAt: Date | null
   updatedAt: Date | null
   completedAt: Date | null
@@ -58,9 +62,11 @@ export type MockInterviewSessionMaxAggregateOutputType = {
   resumeName: string | null
   targetRole: string | null
   jobDescription: string | null
+  mode: $Enums.MockInterviewMode | null
   status: $Enums.MockInterviewSessionStatus | null
   questionCount: number | null
   overallScore: number | null
+  communicationScore: number | null
   createdAt: Date | null
   updatedAt: Date | null
   completedAt: Date | null
@@ -73,9 +79,12 @@ export type MockInterviewSessionCountAggregateOutputType = {
   resumeName: number
   targetRole: number
   jobDescription: number
+  mode: number
   status: number
   questionCount: number
   overallScore: number
+  communicationScore: number
+  communicationReport: number
   createdAt: number
   updatedAt: number
   completedAt: number
@@ -86,11 +95,13 @@ export type MockInterviewSessionCountAggregateOutputType = {
 export type MockInterviewSessionAvgAggregateInputType = {
   questionCount?: true
   overallScore?: true
+  communicationScore?: true
 }
 
 export type MockInterviewSessionSumAggregateInputType = {
   questionCount?: true
   overallScore?: true
+  communicationScore?: true
 }
 
 export type MockInterviewSessionMinAggregateInputType = {
@@ -100,9 +111,11 @@ export type MockInterviewSessionMinAggregateInputType = {
   resumeName?: true
   targetRole?: true
   jobDescription?: true
+  mode?: true
   status?: true
   questionCount?: true
   overallScore?: true
+  communicationScore?: true
   createdAt?: true
   updatedAt?: true
   completedAt?: true
@@ -115,9 +128,11 @@ export type MockInterviewSessionMaxAggregateInputType = {
   resumeName?: true
   targetRole?: true
   jobDescription?: true
+  mode?: true
   status?: true
   questionCount?: true
   overallScore?: true
+  communicationScore?: true
   createdAt?: true
   updatedAt?: true
   completedAt?: true
@@ -130,9 +145,12 @@ export type MockInterviewSessionCountAggregateInputType = {
   resumeName?: true
   targetRole?: true
   jobDescription?: true
+  mode?: true
   status?: true
   questionCount?: true
   overallScore?: true
+  communicationScore?: true
+  communicationReport?: true
   createdAt?: true
   updatedAt?: true
   completedAt?: true
@@ -232,9 +250,12 @@ export type MockInterviewSessionGroupByOutputType = {
   resumeName: string | null
   targetRole: string | null
   jobDescription: string
+  mode: $Enums.MockInterviewMode
   status: $Enums.MockInterviewSessionStatus
   questionCount: number
   overallScore: number | null
+  communicationScore: number | null
+  communicationReport: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   completedAt: Date | null
@@ -270,9 +291,12 @@ export type MockInterviewSessionWhereInput = {
   resumeName?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   targetRole?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   jobDescription?: Prisma.StringFilter<"MockInterviewSession"> | string
+  mode?: Prisma.EnumMockInterviewModeFilter<"MockInterviewSession"> | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFilter<"MockInterviewSession"> | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFilter<"MockInterviewSession"> | number
   overallScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationReport?: Prisma.JsonNullableFilter<"MockInterviewSession">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"MockInterviewSession"> | Date | string | null
@@ -288,9 +312,12 @@ export type MockInterviewSessionOrderByWithRelationInput = {
   resumeName?: Prisma.SortOrderInput | Prisma.SortOrder
   targetRole?: Prisma.SortOrderInput | Prisma.SortOrder
   jobDescription?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationReport?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -309,9 +336,12 @@ export type MockInterviewSessionWhereUniqueInput = Prisma.AtLeast<{
   resumeName?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   targetRole?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   jobDescription?: Prisma.StringFilter<"MockInterviewSession"> | string
+  mode?: Prisma.EnumMockInterviewModeFilter<"MockInterviewSession"> | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFilter<"MockInterviewSession"> | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFilter<"MockInterviewSession"> | number
   overallScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationReport?: Prisma.JsonNullableFilter<"MockInterviewSession">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"MockInterviewSession"> | Date | string | null
@@ -327,9 +357,12 @@ export type MockInterviewSessionOrderByWithAggregationInput = {
   resumeName?: Prisma.SortOrderInput | Prisma.SortOrder
   targetRole?: Prisma.SortOrderInput | Prisma.SortOrder
   jobDescription?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationReport?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -350,9 +383,12 @@ export type MockInterviewSessionScalarWhereWithAggregatesInput = {
   resumeName?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewSession"> | string | null
   targetRole?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewSession"> | string | null
   jobDescription?: Prisma.StringWithAggregatesFilter<"MockInterviewSession"> | string
+  mode?: Prisma.EnumMockInterviewModeWithAggregatesFilter<"MockInterviewSession"> | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusWithAggregatesFilter<"MockInterviewSession"> | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntWithAggregatesFilter<"MockInterviewSession"> | number
   overallScore?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewSession"> | number | null
+  communicationScore?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewSession"> | number | null
+  communicationReport?: Prisma.JsonNullableWithAggregatesFilter<"MockInterviewSession">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MockInterviewSession"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MockInterviewSession"> | Date | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MockInterviewSession"> | Date | string | null
@@ -363,9 +399,12 @@ export type MockInterviewSessionCreateInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -381,9 +420,12 @@ export type MockInterviewSessionUncheckedCreateInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -395,9 +437,12 @@ export type MockInterviewSessionUpdateInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -413,9 +458,12 @@ export type MockInterviewSessionUncheckedUpdateInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -429,9 +477,12 @@ export type MockInterviewSessionCreateManyInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -442,9 +493,12 @@ export type MockInterviewSessionUpdateManyMutationInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -457,9 +511,12 @@ export type MockInterviewSessionUncheckedUpdateManyInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -482,9 +539,12 @@ export type MockInterviewSessionCountOrderByAggregateInput = {
   resumeName?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   jobDescription?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
+  communicationReport?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -493,6 +553,7 @@ export type MockInterviewSessionCountOrderByAggregateInput = {
 export type MockInterviewSessionAvgOrderByAggregateInput = {
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
 }
 
 export type MockInterviewSessionMaxOrderByAggregateInput = {
@@ -502,9 +563,11 @@ export type MockInterviewSessionMaxOrderByAggregateInput = {
   resumeName?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   jobDescription?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -517,9 +580,11 @@ export type MockInterviewSessionMinOrderByAggregateInput = {
   resumeName?: Prisma.SortOrder
   targetRole?: Prisma.SortOrder
   jobDescription?: Prisma.SortOrder
+  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -528,6 +593,7 @@ export type MockInterviewSessionMinOrderByAggregateInput = {
 export type MockInterviewSessionSumOrderByAggregateInput = {
   questionCount?: Prisma.SortOrder
   overallScore?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
 }
 
 export type MockInterviewSessionScalarRelationFilter = {
@@ -575,6 +641,10 @@ export type MockInterviewSessionUncheckedUpdateManyWithoutUserNestedInput = {
   update?: Prisma.MockInterviewSessionUpdateWithWhereUniqueWithoutUserInput | Prisma.MockInterviewSessionUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.MockInterviewSessionUpdateManyWithWhereWithoutUserInput | Prisma.MockInterviewSessionUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.MockInterviewSessionScalarWhereInput | Prisma.MockInterviewSessionScalarWhereInput[]
+}
+
+export type EnumMockInterviewModeFieldUpdateOperationsInput = {
+  set?: $Enums.MockInterviewMode
 }
 
 export type EnumMockInterviewSessionStatusFieldUpdateOperationsInput = {
@@ -642,9 +712,12 @@ export type MockInterviewSessionCreateWithoutUserInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -658,9 +731,12 @@ export type MockInterviewSessionUncheckedCreateWithoutUserInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -703,9 +779,12 @@ export type MockInterviewSessionScalarWhereInput = {
   resumeName?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   targetRole?: Prisma.StringNullableFilter<"MockInterviewSession"> | string | null
   jobDescription?: Prisma.StringFilter<"MockInterviewSession"> | string
+  mode?: Prisma.EnumMockInterviewModeFilter<"MockInterviewSession"> | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFilter<"MockInterviewSession"> | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFilter<"MockInterviewSession"> | number
   overallScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewSession"> | number | null
+  communicationReport?: Prisma.JsonNullableFilter<"MockInterviewSession">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MockInterviewSession"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"MockInterviewSession"> | Date | string | null
@@ -716,9 +795,12 @@ export type MockInterviewSessionCreateWithoutTurnsInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -733,9 +815,12 @@ export type MockInterviewSessionUncheckedCreateWithoutTurnsInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -762,9 +847,12 @@ export type MockInterviewSessionUpdateWithoutTurnsInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -779,9 +867,12 @@ export type MockInterviewSessionUncheckedUpdateWithoutTurnsInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -792,9 +883,12 @@ export type MockInterviewSessionCreateWithoutResumeInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -808,9 +902,12 @@ export type MockInterviewSessionUncheckedCreateWithoutResumeInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -849,9 +946,12 @@ export type MockInterviewSessionCreateManyUserInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -862,9 +962,12 @@ export type MockInterviewSessionUpdateWithoutUserInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -878,9 +981,12 @@ export type MockInterviewSessionUncheckedUpdateWithoutUserInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -893,9 +999,12 @@ export type MockInterviewSessionUncheckedUpdateManyWithoutUserInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -907,9 +1016,12 @@ export type MockInterviewSessionCreateManyResumeInput = {
   resumeName?: string | null
   targetRole?: string | null
   jobDescription: string
+  mode?: $Enums.MockInterviewMode
   status?: $Enums.MockInterviewSessionStatus
   questionCount?: number
   overallScore?: number | null
+  communicationScore?: number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   completedAt?: Date | string | null
@@ -920,9 +1032,12 @@ export type MockInterviewSessionUpdateWithoutResumeInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -936,9 +1051,12 @@ export type MockInterviewSessionUncheckedUpdateWithoutResumeInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -951,9 +1069,12 @@ export type MockInterviewSessionUncheckedUpdateManyWithoutResumeInput = {
   resumeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   targetRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumMockInterviewModeFieldUpdateOperationsInput | $Enums.MockInterviewMode
   status?: Prisma.EnumMockInterviewSessionStatusFieldUpdateOperationsInput | $Enums.MockInterviewSessionStatus
   questionCount?: Prisma.IntFieldUpdateOperationsInput | number
   overallScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationReport?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -997,9 +1118,12 @@ export type MockInterviewSessionSelect<ExtArgs extends runtime.Types.Extensions.
   resumeName?: boolean
   targetRole?: boolean
   jobDescription?: boolean
+  mode?: boolean
   status?: boolean
   questionCount?: boolean
   overallScore?: boolean
+  communicationScore?: boolean
+  communicationReport?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   completedAt?: boolean
@@ -1016,9 +1140,12 @@ export type MockInterviewSessionSelectCreateManyAndReturn<ExtArgs extends runtim
   resumeName?: boolean
   targetRole?: boolean
   jobDescription?: boolean
+  mode?: boolean
   status?: boolean
   questionCount?: boolean
   overallScore?: boolean
+  communicationScore?: boolean
+  communicationReport?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   completedAt?: boolean
@@ -1033,9 +1160,12 @@ export type MockInterviewSessionSelectUpdateManyAndReturn<ExtArgs extends runtim
   resumeName?: boolean
   targetRole?: boolean
   jobDescription?: boolean
+  mode?: boolean
   status?: boolean
   questionCount?: boolean
   overallScore?: boolean
+  communicationScore?: boolean
+  communicationReport?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   completedAt?: boolean
@@ -1050,15 +1180,18 @@ export type MockInterviewSessionSelectScalar = {
   resumeName?: boolean
   targetRole?: boolean
   jobDescription?: boolean
+  mode?: boolean
   status?: boolean
   questionCount?: boolean
   overallScore?: boolean
+  communicationScore?: boolean
+  communicationReport?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   completedAt?: boolean
 }
 
-export type MockInterviewSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "resumeId" | "resumeName" | "targetRole" | "jobDescription" | "status" | "questionCount" | "overallScore" | "createdAt" | "updatedAt" | "completedAt", ExtArgs["result"]["mockInterviewSession"]>
+export type MockInterviewSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "resumeId" | "resumeName" | "targetRole" | "jobDescription" | "mode" | "status" | "questionCount" | "overallScore" | "communicationScore" | "communicationReport" | "createdAt" | "updatedAt" | "completedAt", ExtArgs["result"]["mockInterviewSession"]>
 export type MockInterviewSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.AuthUserDefaultArgs<ExtArgs>
   resume?: boolean | Prisma.MockInterviewSession$resumeArgs<ExtArgs>
@@ -1088,9 +1221,12 @@ export type $MockInterviewSessionPayload<ExtArgs extends runtime.Types.Extension
     resumeName: string | null
     targetRole: string | null
     jobDescription: string
+    mode: $Enums.MockInterviewMode
     status: $Enums.MockInterviewSessionStatus
     questionCount: number
     overallScore: number | null
+    communicationScore: number | null
+    communicationReport: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
     completedAt: Date | null
@@ -1526,9 +1662,12 @@ export interface MockInterviewSessionFieldRefs {
   readonly resumeName: Prisma.FieldRef<"MockInterviewSession", 'String'>
   readonly targetRole: Prisma.FieldRef<"MockInterviewSession", 'String'>
   readonly jobDescription: Prisma.FieldRef<"MockInterviewSession", 'String'>
+  readonly mode: Prisma.FieldRef<"MockInterviewSession", 'MockInterviewMode'>
   readonly status: Prisma.FieldRef<"MockInterviewSession", 'MockInterviewSessionStatus'>
   readonly questionCount: Prisma.FieldRef<"MockInterviewSession", 'Int'>
   readonly overallScore: Prisma.FieldRef<"MockInterviewSession", 'Int'>
+  readonly communicationScore: Prisma.FieldRef<"MockInterviewSession", 'Int'>
+  readonly communicationReport: Prisma.FieldRef<"MockInterviewSession", 'Json'>
   readonly createdAt: Prisma.FieldRef<"MockInterviewSession", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MockInterviewSession", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"MockInterviewSession", 'DateTime'>

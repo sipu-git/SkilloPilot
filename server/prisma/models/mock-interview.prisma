@@ -1,16 +1,19 @@
 model MockInterviewSession {
-    id             String                     @id @default(uuid()) @db.Uuid
-    userId         String                     @map("user_id") @db.Uuid
-    resumeId       String?                    @map("resume_id") @db.Uuid
-    resumeName     String?                    @map("resume_name") @db.VarChar(255)
-    targetRole     String?                    @map("target_role") @db.VarChar(160)
-    jobDescription String                     @map("job_description") @db.Text
-    status         MockInterviewSessionStatus @default(PREPARING)
-    questionCount  Int                        @default(8) @map("question_count")
-    overallScore   Int?                       @map("overall_score")
-    createdAt      DateTime                   @default(now()) @map("created_at")
-    updatedAt      DateTime                   @updatedAt @map("updated_at")
-    completedAt    DateTime?                  @map("completed_at")
+    id                 String                     @id @default(uuid()) @db.Uuid
+    userId             String                     @map("user_id") @db.Uuid
+    resumeId           String?                    @map("resume_id") @db.Uuid
+    resumeName         String?                    @map("resume_name") @db.VarChar(255)
+    targetRole         String?                    @map("target_role") @db.VarChar(160)
+    jobDescription     String                     @map("job_description") @db.Text
+    mode               MockInterviewMode          @default(TEXT)
+    status             MockInterviewSessionStatus @default(PREPARING)
+    questionCount      Int                        @default(8) @map("question_count")
+    overallScore       Int?                       @map("overall_score")
+    communicationScore Int?                       @map("communication_score")
+    communicationReport Json?                     @map("communication_report")
+    createdAt          DateTime                   @default(now()) @map("created_at")
+    updatedAt          DateTime                   @updatedAt @map("updated_at")
+    completedAt        DateTime?                  @map("completed_at")
 
     user   AuthUser            @relation(fields: [userId], references: [id], onDelete: Cascade)
     resume Resume?             @relation(fields: [resumeId], references: [id], onDelete: SetNull)
@@ -30,9 +33,23 @@ model MockInterviewTurn {
     question        String                  @db.Text
     isFollowUp      Boolean                 @default(false) @map("is_follow_up")
     candidateAnswer String?                 @map("candidate_answer") @db.Text
+    rawTranscript   String?                 @map("raw_transcript") @db.Text
+    voiceStatus     MockInterviewVoiceStatus @default(NOT_REQUIRED) @map("voice_status")
+    audioObjectKey  String?                 @unique @map("audio_object_key") @db.VarChar(512)
+    audioContentType String?                @map("audio_content_type") @db.VarChar(100)
+    audioSizeBytes  Int?                    @map("audio_size_bytes")
+    audioDurationMs Int?                    @map("audio_duration_ms")
+    transcriptionError String?              @map("transcription_error") @db.VarChar(300)
+    wordsPerMinute  Int?                    @map("words_per_minute")
+    fillerWordCount Int?                    @map("filler_word_count")
+    pauseCount      Int?                    @map("pause_count")
+    longPauseCount  Int?                    @map("long_pause_count")
     feedback        String?                 @db.Text
     score           Int?
     rubric          Json?
+    communicationScore Int?                 @map("communication_score")
+    communicationFeedback String?           @map("communication_feedback") @db.Text
+    communicationRubric Json?               @map("communication_rubric")
     createdAt       DateTime                @default(now()) @map("created_at")
     answeredAt      DateTime?               @map("answered_at")
 

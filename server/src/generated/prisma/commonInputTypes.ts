@@ -307,28 +307,18 @@ export type EnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
 }
 
+export type EnumMockInterviewModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewMode | Prisma.EnumMockInterviewModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel> | $Enums.MockInterviewMode
+}
+
 export type EnumMockInterviewSessionStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
-}
-
-export type EnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
-}
-
-export type EnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
-  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
 }
 
 export type JsonNullableFilter<$PrismaModel = never> =
@@ -355,14 +345,24 @@ export type JsonNullableFilterBase<$PrismaModel = never> = {
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
 }
 
-export type EnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+export type EnumMockInterviewModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewMode | Prisma.EnumMockInterviewModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewModeWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewMode
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel>
+}
+
+export type EnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
 }
 
 export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
@@ -390,6 +390,40 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedJsonNullableFilter<$PrismaModel>
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
+}
+
+export type EnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+}
+
+export type EnumMockInterviewVoiceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewVoiceStatus | Prisma.EnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel> | $Enums.MockInterviewVoiceStatus
+}
+
+export type EnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+}
+
+export type EnumMockInterviewVoiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewVoiceStatus | Prisma.EnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewVoiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewVoiceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel>
 }
 
 export type EnumResumeStatusFilter<$PrismaModel = never> = {
@@ -711,11 +745,28 @@ export type NestedEnumDailyPracticeDifficultyWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumDailyPracticeDifficultyFilter<$PrismaModel>
 }
 
+export type NestedEnumMockInterviewModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewMode | Prisma.EnumMockInterviewModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel> | $Enums.MockInterviewMode
+}
+
 export type NestedEnumMockInterviewSessionStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.MockInterviewSessionStatus | Prisma.EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.MockInterviewSessionStatus[] | Prisma.ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel> | $Enums.MockInterviewSessionStatus
+}
+
+export type NestedEnumMockInterviewModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewMode | Prisma.EnumMockInterviewModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewMode[] | Prisma.ListEnumMockInterviewModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewModeWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewModeFilter<$PrismaModel>
 }
 
 export type NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -726,23 +777,6 @@ export type NestedEnumMockInterviewSessionStatusWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumMockInterviewSessionStatusFilter<$PrismaModel>
-}
-
-export type NestedEnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
-  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
-}
-
-export type NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
 }
 
 export type NestedJsonNullableFilter<$PrismaModel = never> =
@@ -767,6 +801,40 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumMockInterviewDifficultyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+}
+
+export type NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewVoiceStatus | Prisma.EnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel> | $Enums.MockInterviewVoiceStatus
+}
+
+export type NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewDifficulty | Prisma.EnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewDifficulty[] | Prisma.ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewDifficultyWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewDifficulty
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewDifficultyFilter<$PrismaModel>
+}
+
+export type NestedEnumMockInterviewVoiceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MockInterviewVoiceStatus | Prisma.EnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MockInterviewVoiceStatus[] | Prisma.ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMockInterviewVoiceStatusWithAggregatesFilter<$PrismaModel> | $Enums.MockInterviewVoiceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMockInterviewVoiceStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumResumeStatusFilter<$PrismaModel = never> = {

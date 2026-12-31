@@ -1577,9 +1577,12 @@ export const MockInterviewSessionScalarFieldEnum = {
   resumeName: 'resumeName',
   targetRole: 'targetRole',
   jobDescription: 'jobDescription',
+  mode: 'mode',
   status: 'status',
   questionCount: 'questionCount',
   overallScore: 'overallScore',
+  communicationScore: 'communicationScore',
+  communicationReport: 'communicationReport',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   completedAt: 'completedAt'
@@ -1597,9 +1600,23 @@ export const MockInterviewTurnScalarFieldEnum = {
   question: 'question',
   isFollowUp: 'isFollowUp',
   candidateAnswer: 'candidateAnswer',
+  rawTranscript: 'rawTranscript',
+  voiceStatus: 'voiceStatus',
+  audioObjectKey: 'audioObjectKey',
+  audioContentType: 'audioContentType',
+  audioSizeBytes: 'audioSizeBytes',
+  audioDurationMs: 'audioDurationMs',
+  transcriptionError: 'transcriptionError',
+  wordsPerMinute: 'wordsPerMinute',
+  fillerWordCount: 'fillerWordCount',
+  pauseCount: 'pauseCount',
+  longPauseCount: 'longPauseCount',
   feedback: 'feedback',
   score: 'score',
   rubric: 'rubric',
+  communicationScore: 'communicationScore',
+  communicationFeedback: 'communicationFeedback',
+  communicationRubric: 'communicationRubric',
   createdAt: 'createdAt',
   answeredAt: 'answeredAt'
 } as const
@@ -1775,6 +1792,20 @@ export type ListEnumDailyPracticeDifficultyFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
+ * Reference to a field of type 'MockInterviewMode'
+ */
+export type EnumMockInterviewModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MockInterviewMode[]'
+ */
+export type ListEnumMockInterviewModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewMode[]'>
+    
+
+
+/**
  * Reference to a field of type 'MockInterviewSessionStatus'
  */
 export type EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewSessionStatus'>
@@ -1785,6 +1816,20 @@ export type EnumMockInterviewSessionStatusFieldRefInput<$PrismaModel> = FieldRef
  * Reference to a field of type 'MockInterviewSessionStatus[]'
  */
 export type ListEnumMockInterviewSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewSessionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1803,16 +1848,16 @@ export type ListEnumMockInterviewDifficultyFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
- * Reference to a field of type 'Json'
+ * Reference to a field of type 'MockInterviewVoiceStatus'
  */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+export type EnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewVoiceStatus'>
     
 
 
 /**
- * Reference to a field of type 'QueryMode'
+ * Reference to a field of type 'MockInterviewVoiceStatus[]'
  */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+export type ListEnumMockInterviewVoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MockInterviewVoiceStatus[]'>
     
 
 

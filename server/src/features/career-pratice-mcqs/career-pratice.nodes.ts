@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { chatModel } from "../rag-integration/generations/chat-model.service.js";
 import { dailyPracticeOutputSchema } from "./career-pratice.schema.js";
 import { DailyPracticeState } from "./career-pratice.state.js";
 import { readCareerProfileContext } from "../agents/career-context.service.js";
 import { prisma } from "../../core/db/prisma.js";
+import { geminiModel } from "../../core/llm-models/gemini-model.js";
 
-const structuredPracticeModel = chatModel.withStructuredOutput(dailyPracticeOutputSchema);
+const structuredPracticeModel = geminiModel.withStructuredOutput(dailyPracticeOutputSchema);
 
 function toDatabaseDate(dateKey: string): Date {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {

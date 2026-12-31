@@ -25,6 +25,28 @@ export const evaluationSchema = z.object({
     ).min(2).max(5),
 });
 
+export const communicationEvaluationSchema = z.object({
+    overallScore: z.number().int().min(0).max(100),
+    fluencyScore: z.number().int().min(0).max(100),
+    grammarScore: z.number().int().min(0).max(100),
+    vocabularyScore: z.number().int().min(0).max(100),
+    clarityScore: z.number().int().min(0).max(100),
+    structureScore: z.number().int().min(0).max(100),
+    fillerControlScore: z.number().int().min(0).max(100),
+    paceScore: z.number().int().min(0).max(100),
+    feedback: z.string().min(1).max(1800),
+    strengths: z.array(z.string().min(1).max(300)).max(5),
+    improvements: z.array(z.string().min(1).max(300)).max(5),
+    rubric: z.array(
+        z.object({
+            criterion: z.string().min(1).max(100),
+            score: z.number().int().min(0).max(100),
+            feedback: z.string().min(1).max(300),
+        }),
+    ).min(4).max(7),
+});
+
+export type CommunicationEvaluation = z.infer<typeof communicationEvaluationSchema>;
 export type InterviewQuestionDraft = z.infer<typeof questionSchema>;
 export type InterviewEvaluation = z.infer<typeof evaluationSchema>;
 

@@ -1,6 +1,6 @@
 import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
-import { chatModel } from "../../rag-integration/generations/chat-model.service.js";
 import { CareerAssistantState } from "../states/embed-chunks.state.js";
+import { geminiModel } from "../../../core/llm-models/gemini-model.js";
 
 export const generateAnswer = async (state: typeof CareerAssistantState.State) => {
     const context = state.chunks.map((chunk) => {
@@ -17,7 +17,7 @@ export const generateAnswer = async (state: typeof CareerAssistantState.State) =
         turn.role === "USER" ? new HumanMessage(turn.content) : new AIMessage(turn.content),
     );
 
-    const response = await chatModel.invoke([
+    const response = await geminiModel.invoke([
         new SystemMessage([
             "You are SkillPilot, a career development assistant.",
             "Answer the user's actual request directly and use recent conversation history to resolve references.",

@@ -28,12 +28,26 @@ export type AggregateMockInterviewTurn = {
 
 export type MockInterviewTurnAvgAggregateOutputType = {
   position: number | null
+  audioSizeBytes: number | null
+  audioDurationMs: number | null
+  wordsPerMinute: number | null
+  fillerWordCount: number | null
+  pauseCount: number | null
+  longPauseCount: number | null
   score: number | null
+  communicationScore: number | null
 }
 
 export type MockInterviewTurnSumAggregateOutputType = {
   position: number | null
+  audioSizeBytes: number | null
+  audioDurationMs: number | null
+  wordsPerMinute: number | null
+  fillerWordCount: number | null
+  pauseCount: number | null
+  longPauseCount: number | null
   score: number | null
+  communicationScore: number | null
 }
 
 export type MockInterviewTurnMinAggregateOutputType = {
@@ -45,8 +59,21 @@ export type MockInterviewTurnMinAggregateOutputType = {
   question: string | null
   isFollowUp: boolean | null
   candidateAnswer: string | null
+  rawTranscript: string | null
+  voiceStatus: $Enums.MockInterviewVoiceStatus | null
+  audioObjectKey: string | null
+  audioContentType: string | null
+  audioSizeBytes: number | null
+  audioDurationMs: number | null
+  transcriptionError: string | null
+  wordsPerMinute: number | null
+  fillerWordCount: number | null
+  pauseCount: number | null
+  longPauseCount: number | null
   feedback: string | null
   score: number | null
+  communicationScore: number | null
+  communicationFeedback: string | null
   createdAt: Date | null
   answeredAt: Date | null
 }
@@ -60,8 +87,21 @@ export type MockInterviewTurnMaxAggregateOutputType = {
   question: string | null
   isFollowUp: boolean | null
   candidateAnswer: string | null
+  rawTranscript: string | null
+  voiceStatus: $Enums.MockInterviewVoiceStatus | null
+  audioObjectKey: string | null
+  audioContentType: string | null
+  audioSizeBytes: number | null
+  audioDurationMs: number | null
+  transcriptionError: string | null
+  wordsPerMinute: number | null
+  fillerWordCount: number | null
+  pauseCount: number | null
+  longPauseCount: number | null
   feedback: string | null
   score: number | null
+  communicationScore: number | null
+  communicationFeedback: string | null
   createdAt: Date | null
   answeredAt: Date | null
 }
@@ -75,9 +115,23 @@ export type MockInterviewTurnCountAggregateOutputType = {
   question: number
   isFollowUp: number
   candidateAnswer: number
+  rawTranscript: number
+  voiceStatus: number
+  audioObjectKey: number
+  audioContentType: number
+  audioSizeBytes: number
+  audioDurationMs: number
+  transcriptionError: number
+  wordsPerMinute: number
+  fillerWordCount: number
+  pauseCount: number
+  longPauseCount: number
   feedback: number
   score: number
   rubric: number
+  communicationScore: number
+  communicationFeedback: number
+  communicationRubric: number
   createdAt: number
   answeredAt: number
   _all: number
@@ -86,12 +140,26 @@ export type MockInterviewTurnCountAggregateOutputType = {
 
 export type MockInterviewTurnAvgAggregateInputType = {
   position?: true
+  audioSizeBytes?: true
+  audioDurationMs?: true
+  wordsPerMinute?: true
+  fillerWordCount?: true
+  pauseCount?: true
+  longPauseCount?: true
   score?: true
+  communicationScore?: true
 }
 
 export type MockInterviewTurnSumAggregateInputType = {
   position?: true
+  audioSizeBytes?: true
+  audioDurationMs?: true
+  wordsPerMinute?: true
+  fillerWordCount?: true
+  pauseCount?: true
+  longPauseCount?: true
   score?: true
+  communicationScore?: true
 }
 
 export type MockInterviewTurnMinAggregateInputType = {
@@ -103,8 +171,21 @@ export type MockInterviewTurnMinAggregateInputType = {
   question?: true
   isFollowUp?: true
   candidateAnswer?: true
+  rawTranscript?: true
+  voiceStatus?: true
+  audioObjectKey?: true
+  audioContentType?: true
+  audioSizeBytes?: true
+  audioDurationMs?: true
+  transcriptionError?: true
+  wordsPerMinute?: true
+  fillerWordCount?: true
+  pauseCount?: true
+  longPauseCount?: true
   feedback?: true
   score?: true
+  communicationScore?: true
+  communicationFeedback?: true
   createdAt?: true
   answeredAt?: true
 }
@@ -118,8 +199,21 @@ export type MockInterviewTurnMaxAggregateInputType = {
   question?: true
   isFollowUp?: true
   candidateAnswer?: true
+  rawTranscript?: true
+  voiceStatus?: true
+  audioObjectKey?: true
+  audioContentType?: true
+  audioSizeBytes?: true
+  audioDurationMs?: true
+  transcriptionError?: true
+  wordsPerMinute?: true
+  fillerWordCount?: true
+  pauseCount?: true
+  longPauseCount?: true
   feedback?: true
   score?: true
+  communicationScore?: true
+  communicationFeedback?: true
   createdAt?: true
   answeredAt?: true
 }
@@ -133,9 +227,23 @@ export type MockInterviewTurnCountAggregateInputType = {
   question?: true
   isFollowUp?: true
   candidateAnswer?: true
+  rawTranscript?: true
+  voiceStatus?: true
+  audioObjectKey?: true
+  audioContentType?: true
+  audioSizeBytes?: true
+  audioDurationMs?: true
+  transcriptionError?: true
+  wordsPerMinute?: true
+  fillerWordCount?: true
+  pauseCount?: true
+  longPauseCount?: true
   feedback?: true
   score?: true
   rubric?: true
+  communicationScore?: true
+  communicationFeedback?: true
+  communicationRubric?: true
   createdAt?: true
   answeredAt?: true
   _all?: true
@@ -236,9 +344,23 @@ export type MockInterviewTurnGroupByOutputType = {
   question: string
   isFollowUp: boolean
   candidateAnswer: string | null
+  rawTranscript: string | null
+  voiceStatus: $Enums.MockInterviewVoiceStatus
+  audioObjectKey: string | null
+  audioContentType: string | null
+  audioSizeBytes: number | null
+  audioDurationMs: number | null
+  transcriptionError: string | null
+  wordsPerMinute: number | null
+  fillerWordCount: number | null
+  pauseCount: number | null
+  longPauseCount: number | null
   feedback: string | null
   score: number | null
   rubric: runtime.JsonValue | null
+  communicationScore: number | null
+  communicationFeedback: string | null
+  communicationRubric: runtime.JsonValue | null
   createdAt: Date
   answeredAt: Date | null
   _count: MockInterviewTurnCountAggregateOutputType | null
@@ -275,9 +397,23 @@ export type MockInterviewTurnWhereInput = {
   question?: Prisma.StringFilter<"MockInterviewTurn"> | string
   isFollowUp?: Prisma.BoolFilter<"MockInterviewTurn"> | boolean
   candidateAnswer?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  rawTranscript?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFilter<"MockInterviewTurn"> | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  audioContentType?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  audioSizeBytes?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  audioDurationMs?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  transcriptionError?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  wordsPerMinute?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  fillerWordCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  pauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  longPauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   feedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
   score?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   rubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  communicationFeedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  communicationRubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewTurn"> | Date | string
   answeredAt?: Prisma.DateTimeNullableFilter<"MockInterviewTurn"> | Date | string | null
   session?: Prisma.XOR<Prisma.MockInterviewSessionScalarRelationFilter, Prisma.MockInterviewSessionWhereInput>
@@ -292,9 +428,23 @@ export type MockInterviewTurnOrderByWithRelationInput = {
   question?: Prisma.SortOrder
   isFollowUp?: Prisma.SortOrder
   candidateAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawTranscript?: Prisma.SortOrderInput | Prisma.SortOrder
+  voiceStatus?: Prisma.SortOrder
+  audioObjectKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioContentType?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrderInput | Prisma.SortOrder
+  transcriptionError?: Prisma.SortOrderInput | Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrderInput | Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  pauseCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
   rubric?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationFeedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationRubric?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   session?: Prisma.MockInterviewSessionOrderByWithRelationInput
@@ -302,6 +452,7 @@ export type MockInterviewTurnOrderByWithRelationInput = {
 
 export type MockInterviewTurnWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  audioObjectKey?: string
   sessionId_position?: Prisma.MockInterviewTurnSessionIdPositionCompoundUniqueInput
   AND?: Prisma.MockInterviewTurnWhereInput | Prisma.MockInterviewTurnWhereInput[]
   OR?: Prisma.MockInterviewTurnWhereInput[]
@@ -313,13 +464,26 @@ export type MockInterviewTurnWhereUniqueInput = Prisma.AtLeast<{
   question?: Prisma.StringFilter<"MockInterviewTurn"> | string
   isFollowUp?: Prisma.BoolFilter<"MockInterviewTurn"> | boolean
   candidateAnswer?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  rawTranscript?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFilter<"MockInterviewTurn"> | $Enums.MockInterviewVoiceStatus
+  audioContentType?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  audioSizeBytes?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  audioDurationMs?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  transcriptionError?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  wordsPerMinute?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  fillerWordCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  pauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  longPauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   feedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
   score?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   rubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  communicationFeedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  communicationRubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewTurn"> | Date | string
   answeredAt?: Prisma.DateTimeNullableFilter<"MockInterviewTurn"> | Date | string | null
   session?: Prisma.XOR<Prisma.MockInterviewSessionScalarRelationFilter, Prisma.MockInterviewSessionWhereInput>
-}, "id" | "sessionId_position">
+}, "id" | "audioObjectKey" | "sessionId_position">
 
 export type MockInterviewTurnOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -330,9 +494,23 @@ export type MockInterviewTurnOrderByWithAggregationInput = {
   question?: Prisma.SortOrder
   isFollowUp?: Prisma.SortOrder
   candidateAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawTranscript?: Prisma.SortOrderInput | Prisma.SortOrder
+  voiceStatus?: Prisma.SortOrder
+  audioObjectKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioContentType?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrderInput | Prisma.SortOrder
+  transcriptionError?: Prisma.SortOrderInput | Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrderInput | Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  pauseCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
   rubric?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationFeedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  communicationRubric?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MockInterviewTurnCountOrderByAggregateInput
@@ -354,9 +532,23 @@ export type MockInterviewTurnScalarWhereWithAggregatesInput = {
   question?: Prisma.StringWithAggregatesFilter<"MockInterviewTurn"> | string
   isFollowUp?: Prisma.BoolWithAggregatesFilter<"MockInterviewTurn"> | boolean
   candidateAnswer?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  rawTranscript?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusWithAggregatesFilter<"MockInterviewTurn"> | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  audioContentType?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  audioSizeBytes?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  audioDurationMs?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  transcriptionError?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  wordsPerMinute?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  fillerWordCount?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  pauseCount?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  longPauseCount?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
   feedback?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
   score?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
   rubric?: Prisma.JsonNullableWithAggregatesFilter<"MockInterviewTurn">
+  communicationScore?: Prisma.IntNullableWithAggregatesFilter<"MockInterviewTurn"> | number | null
+  communicationFeedback?: Prisma.StringNullableWithAggregatesFilter<"MockInterviewTurn"> | string | null
+  communicationRubric?: Prisma.JsonNullableWithAggregatesFilter<"MockInterviewTurn">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MockInterviewTurn"> | Date | string
   answeredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MockInterviewTurn"> | Date | string | null
 }
@@ -369,9 +561,23 @@ export type MockInterviewTurnCreateInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
   session: Prisma.MockInterviewSessionCreateNestedOneWithoutTurnsInput
@@ -386,9 +592,23 @@ export type MockInterviewTurnUncheckedCreateInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
 }
@@ -401,9 +621,23 @@ export type MockInterviewTurnUpdateInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session?: Prisma.MockInterviewSessionUpdateOneRequiredWithoutTurnsNestedInput
@@ -418,9 +652,23 @@ export type MockInterviewTurnUncheckedUpdateInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -434,9 +682,23 @@ export type MockInterviewTurnCreateManyInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
 }
@@ -449,9 +711,23 @@ export type MockInterviewTurnUpdateManyMutationInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -465,9 +741,23 @@ export type MockInterviewTurnUncheckedUpdateManyInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -496,16 +786,37 @@ export type MockInterviewTurnCountOrderByAggregateInput = {
   question?: Prisma.SortOrder
   isFollowUp?: Prisma.SortOrder
   candidateAnswer?: Prisma.SortOrder
+  rawTranscript?: Prisma.SortOrder
+  voiceStatus?: Prisma.SortOrder
+  audioObjectKey?: Prisma.SortOrder
+  audioContentType?: Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrder
+  transcriptionError?: Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrder
+  pauseCount?: Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
   score?: Prisma.SortOrder
   rubric?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
+  communicationFeedback?: Prisma.SortOrder
+  communicationRubric?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
 
 export type MockInterviewTurnAvgOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrder
+  pauseCount?: Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
 }
 
 export type MockInterviewTurnMaxOrderByAggregateInput = {
@@ -517,8 +828,21 @@ export type MockInterviewTurnMaxOrderByAggregateInput = {
   question?: Prisma.SortOrder
   isFollowUp?: Prisma.SortOrder
   candidateAnswer?: Prisma.SortOrder
+  rawTranscript?: Prisma.SortOrder
+  voiceStatus?: Prisma.SortOrder
+  audioObjectKey?: Prisma.SortOrder
+  audioContentType?: Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrder
+  transcriptionError?: Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrder
+  pauseCount?: Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
+  communicationFeedback?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
@@ -532,15 +856,35 @@ export type MockInterviewTurnMinOrderByAggregateInput = {
   question?: Prisma.SortOrder
   isFollowUp?: Prisma.SortOrder
   candidateAnswer?: Prisma.SortOrder
+  rawTranscript?: Prisma.SortOrder
+  voiceStatus?: Prisma.SortOrder
+  audioObjectKey?: Prisma.SortOrder
+  audioContentType?: Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrder
+  transcriptionError?: Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrder
+  pauseCount?: Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
+  communicationFeedback?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
 
 export type MockInterviewTurnSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  audioSizeBytes?: Prisma.SortOrder
+  audioDurationMs?: Prisma.SortOrder
+  wordsPerMinute?: Prisma.SortOrder
+  fillerWordCount?: Prisma.SortOrder
+  pauseCount?: Prisma.SortOrder
+  longPauseCount?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  communicationScore?: Prisma.SortOrder
 }
 
 export type MockInterviewTurnCreateNestedManyWithoutSessionInput = {
@@ -589,6 +933,10 @@ export type EnumMockInterviewDifficultyFieldUpdateOperationsInput = {
   set?: $Enums.MockInterviewDifficulty
 }
 
+export type EnumMockInterviewVoiceStatusFieldUpdateOperationsInput = {
+  set?: $Enums.MockInterviewVoiceStatus
+}
+
 export type MockInterviewTurnCreateWithoutSessionInput = {
   id?: string
   position: number
@@ -597,9 +945,23 @@ export type MockInterviewTurnCreateWithoutSessionInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
 }
@@ -612,9 +974,23 @@ export type MockInterviewTurnUncheckedCreateWithoutSessionInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
 }
@@ -657,9 +1033,23 @@ export type MockInterviewTurnScalarWhereInput = {
   question?: Prisma.StringFilter<"MockInterviewTurn"> | string
   isFollowUp?: Prisma.BoolFilter<"MockInterviewTurn"> | boolean
   candidateAnswer?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  rawTranscript?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFilter<"MockInterviewTurn"> | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  audioContentType?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  audioSizeBytes?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  audioDurationMs?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  transcriptionError?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  wordsPerMinute?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  fillerWordCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  pauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  longPauseCount?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   feedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
   score?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
   rubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
+  communicationScore?: Prisma.IntNullableFilter<"MockInterviewTurn"> | number | null
+  communicationFeedback?: Prisma.StringNullableFilter<"MockInterviewTurn"> | string | null
+  communicationRubric?: Prisma.JsonNullableFilter<"MockInterviewTurn">
   createdAt?: Prisma.DateTimeFilter<"MockInterviewTurn"> | Date | string
   answeredAt?: Prisma.DateTimeNullableFilter<"MockInterviewTurn"> | Date | string | null
 }
@@ -672,9 +1062,23 @@ export type MockInterviewTurnCreateManySessionInput = {
   question: string
   isFollowUp?: boolean
   candidateAnswer?: string | null
+  rawTranscript?: string | null
+  voiceStatus?: $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: string | null
+  audioContentType?: string | null
+  audioSizeBytes?: number | null
+  audioDurationMs?: number | null
+  transcriptionError?: string | null
+  wordsPerMinute?: number | null
+  fillerWordCount?: number | null
+  pauseCount?: number | null
+  longPauseCount?: number | null
   feedback?: string | null
   score?: number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: number | null
+  communicationFeedback?: string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   answeredAt?: Date | string | null
 }
@@ -687,9 +1091,23 @@ export type MockInterviewTurnUpdateWithoutSessionInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -702,9 +1120,23 @@ export type MockInterviewTurnUncheckedUpdateWithoutSessionInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -717,9 +1149,23 @@ export type MockInterviewTurnUncheckedUpdateManyWithoutSessionInput = {
   question?: Prisma.StringFieldUpdateOperationsInput | string
   isFollowUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   candidateAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawTranscript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceStatus?: Prisma.EnumMockInterviewVoiceStatusFieldUpdateOperationsInput | $Enums.MockInterviewVoiceStatus
+  audioObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioContentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  audioDurationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  transcriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wordsPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fillerWordCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  longPauseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  communicationFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationRubric?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -735,9 +1181,23 @@ export type MockInterviewTurnSelect<ExtArgs extends runtime.Types.Extensions.Int
   question?: boolean
   isFollowUp?: boolean
   candidateAnswer?: boolean
+  rawTranscript?: boolean
+  voiceStatus?: boolean
+  audioObjectKey?: boolean
+  audioContentType?: boolean
+  audioSizeBytes?: boolean
+  audioDurationMs?: boolean
+  transcriptionError?: boolean
+  wordsPerMinute?: boolean
+  fillerWordCount?: boolean
+  pauseCount?: boolean
+  longPauseCount?: boolean
   feedback?: boolean
   score?: boolean
   rubric?: boolean
+  communicationScore?: boolean
+  communicationFeedback?: boolean
+  communicationRubric?: boolean
   createdAt?: boolean
   answeredAt?: boolean
   session?: boolean | Prisma.MockInterviewSessionDefaultArgs<ExtArgs>
@@ -752,9 +1212,23 @@ export type MockInterviewTurnSelectCreateManyAndReturn<ExtArgs extends runtime.T
   question?: boolean
   isFollowUp?: boolean
   candidateAnswer?: boolean
+  rawTranscript?: boolean
+  voiceStatus?: boolean
+  audioObjectKey?: boolean
+  audioContentType?: boolean
+  audioSizeBytes?: boolean
+  audioDurationMs?: boolean
+  transcriptionError?: boolean
+  wordsPerMinute?: boolean
+  fillerWordCount?: boolean
+  pauseCount?: boolean
+  longPauseCount?: boolean
   feedback?: boolean
   score?: boolean
   rubric?: boolean
+  communicationScore?: boolean
+  communicationFeedback?: boolean
+  communicationRubric?: boolean
   createdAt?: boolean
   answeredAt?: boolean
   session?: boolean | Prisma.MockInterviewSessionDefaultArgs<ExtArgs>
@@ -769,9 +1243,23 @@ export type MockInterviewTurnSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   question?: boolean
   isFollowUp?: boolean
   candidateAnswer?: boolean
+  rawTranscript?: boolean
+  voiceStatus?: boolean
+  audioObjectKey?: boolean
+  audioContentType?: boolean
+  audioSizeBytes?: boolean
+  audioDurationMs?: boolean
+  transcriptionError?: boolean
+  wordsPerMinute?: boolean
+  fillerWordCount?: boolean
+  pauseCount?: boolean
+  longPauseCount?: boolean
   feedback?: boolean
   score?: boolean
   rubric?: boolean
+  communicationScore?: boolean
+  communicationFeedback?: boolean
+  communicationRubric?: boolean
   createdAt?: boolean
   answeredAt?: boolean
   session?: boolean | Prisma.MockInterviewSessionDefaultArgs<ExtArgs>
@@ -786,14 +1274,28 @@ export type MockInterviewTurnSelectScalar = {
   question?: boolean
   isFollowUp?: boolean
   candidateAnswer?: boolean
+  rawTranscript?: boolean
+  voiceStatus?: boolean
+  audioObjectKey?: boolean
+  audioContentType?: boolean
+  audioSizeBytes?: boolean
+  audioDurationMs?: boolean
+  transcriptionError?: boolean
+  wordsPerMinute?: boolean
+  fillerWordCount?: boolean
+  pauseCount?: boolean
+  longPauseCount?: boolean
   feedback?: boolean
   score?: boolean
   rubric?: boolean
+  communicationScore?: boolean
+  communicationFeedback?: boolean
+  communicationRubric?: boolean
   createdAt?: boolean
   answeredAt?: boolean
 }
 
-export type MockInterviewTurnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sessionId" | "position" | "topic" | "difficulty" | "question" | "isFollowUp" | "candidateAnswer" | "feedback" | "score" | "rubric" | "createdAt" | "answeredAt", ExtArgs["result"]["mockInterviewTurn"]>
+export type MockInterviewTurnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sessionId" | "position" | "topic" | "difficulty" | "question" | "isFollowUp" | "candidateAnswer" | "rawTranscript" | "voiceStatus" | "audioObjectKey" | "audioContentType" | "audioSizeBytes" | "audioDurationMs" | "transcriptionError" | "wordsPerMinute" | "fillerWordCount" | "pauseCount" | "longPauseCount" | "feedback" | "score" | "rubric" | "communicationScore" | "communicationFeedback" | "communicationRubric" | "createdAt" | "answeredAt", ExtArgs["result"]["mockInterviewTurn"]>
 export type MockInterviewTurnInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session?: boolean | Prisma.MockInterviewSessionDefaultArgs<ExtArgs>
 }
@@ -818,9 +1320,23 @@ export type $MockInterviewTurnPayload<ExtArgs extends runtime.Types.Extensions.I
     question: string
     isFollowUp: boolean
     candidateAnswer: string | null
+    rawTranscript: string | null
+    voiceStatus: $Enums.MockInterviewVoiceStatus
+    audioObjectKey: string | null
+    audioContentType: string | null
+    audioSizeBytes: number | null
+    audioDurationMs: number | null
+    transcriptionError: string | null
+    wordsPerMinute: number | null
+    fillerWordCount: number | null
+    pauseCount: number | null
+    longPauseCount: number | null
     feedback: string | null
     score: number | null
     rubric: runtime.JsonValue | null
+    communicationScore: number | null
+    communicationFeedback: string | null
+    communicationRubric: runtime.JsonValue | null
     createdAt: Date
     answeredAt: Date | null
   }, ExtArgs["result"]["mockInterviewTurn"]>
@@ -1255,9 +1771,23 @@ export interface MockInterviewTurnFieldRefs {
   readonly question: Prisma.FieldRef<"MockInterviewTurn", 'String'>
   readonly isFollowUp: Prisma.FieldRef<"MockInterviewTurn", 'Boolean'>
   readonly candidateAnswer: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly rawTranscript: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly voiceStatus: Prisma.FieldRef<"MockInterviewTurn", 'MockInterviewVoiceStatus'>
+  readonly audioObjectKey: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly audioContentType: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly audioSizeBytes: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly audioDurationMs: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly transcriptionError: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly wordsPerMinute: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly fillerWordCount: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly pauseCount: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly longPauseCount: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
   readonly feedback: Prisma.FieldRef<"MockInterviewTurn", 'String'>
   readonly score: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
   readonly rubric: Prisma.FieldRef<"MockInterviewTurn", 'Json'>
+  readonly communicationScore: Prisma.FieldRef<"MockInterviewTurn", 'Int'>
+  readonly communicationFeedback: Prisma.FieldRef<"MockInterviewTurn", 'String'>
+  readonly communicationRubric: Prisma.FieldRef<"MockInterviewTurn", 'Json'>
   readonly createdAt: Prisma.FieldRef<"MockInterviewTurn", 'DateTime'>
   readonly answeredAt: Prisma.FieldRef<"MockInterviewTurn", 'DateTime'>
 }

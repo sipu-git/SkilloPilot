@@ -1,10 +1,10 @@
 import { AIMessage, SystemMessage } from "@langchain/core/messages";
-import {END,MessagesAnnotation,START,StateGraph,} from "@langchain/langgraph";
+import { END, MessagesAnnotation, START, StateGraph, } from "@langchain/langgraph";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
-import { chatModel } from "../rag-integration/generations/chat-model.service.js";
 import { analyzeJobDescriptionTool } from "./job-analysis.tool.js";
+import { geminiModel } from "../../core/llm-models/gemini-model.js";
 
-const modelWithJobAnalysisTool = chatModel.bindTools([
+const modelWithJobAnalysisTool = geminiModel.bindTools([
   analyzeJobDescriptionTool,
 ]);
 
