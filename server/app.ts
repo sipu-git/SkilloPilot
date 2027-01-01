@@ -7,9 +7,12 @@ import cookieParser from "cookie-parser";
 
 export const app = express();
 
+const allowedOrigins: string[] = [env.WEB_ORIGIN, ...(process.env.PRODUCTION_URL ? [process.env.PRODUCTION_URL] : []),
+];
+
 app.disable("x-powered-by");
 app.use(helmet());
-app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 
 app.use(cookieParser());
