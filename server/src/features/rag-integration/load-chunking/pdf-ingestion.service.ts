@@ -1,5 +1,6 @@
-import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
+import { Document } from "@langchain/core/documents";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { PDFParse } from "pdf-parse";
 
 export interface IngestedResumeChunk {
   chunkIndex: number;
@@ -24,8 +25,19 @@ function getPageNumber(metadata: Record<string, unknown>): number | null {
 }
 
 export async function loadAndChunkResume(blob: Blob): Promise<IngestedResume> {
-  const loader = new PDFLoader(blob, { splitPages: true });
-  const pageDocuments = await loader.load();
+  const parser = new PDFParse({ data: new Uint8Array(await blob.arrayBuffer()) });
+  let pageDocuments: Document[];
+
+  try {
+    const result = await parser.getText();
+    pageDocuments = result.pages.map((page) => new Document({
+      pageContent: page.text,
+      metadata: { loc: { pageNumber: page.num } },
+    }));
+  } finally {
+    await parser.destroy();
+  }
+
   const readablePages = pageDocuments.filter((document) => document.pageContent.trim().length > 0);
 
   if (readablePages.length === 0) {
