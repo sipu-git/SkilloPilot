@@ -8,7 +8,7 @@ import cookieParser from "cookie-parser";
 export const app = express();
 
 const allowedOrigins: string[] = [env.WEB_ORIGIN, ...(process.env.PRODUCTION_URL ? [process.env.PRODUCTION_URL] : []),
-];
+...(process.env.RENDER_URL ? [process.env.RENDER_URL] : [])];
 
 app.disable("x-powered-by");
 app.use(helmet());
